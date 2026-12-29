@@ -14,11 +14,14 @@ import {
   Rocket,
   Search,
   Share2,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  UserCheck,
   X,
 } from 'lucide-react';
 import { api, type JobQuery } from '../services/api';
+import { hasConfiguredProfile } from '../services/staticEngine';
 import type { Facets, HealthSummary, Job, RecommendationsData } from '../types';
 import {
   annualizeSalaryINR,
@@ -41,6 +44,7 @@ interface DiscoverViewProps {
   onSelectJob: (id: string) => void;
   onChanged: () => void;
   onGoSources: () => void;
+  onGoProfile: () => void;
 }
 
 const ROLE_TABS = [
@@ -69,10 +73,12 @@ export default function DiscoverView({
   onSelectJob,
   onChanged,
   onGoSources,
+  onGoProfile,
 }: DiscoverViewProps) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [allPool, setAllPool] = useState<Job[]>([]);
   const [recs, setRecs] = useState<RecommendationsData | null>(null);
+  const [hasProfile, setHasProfile] = useState(false);
   const [total, setTotal] = useState(0);
   const [facets, setFacets] = useState<Facets | null>(null);
   const [loading, setLoading] = useState(true);
@@ -105,7 +111,15 @@ export default function DiscoverView({
 
   useEffect(() => {
     api.facets().then(setFacets).catch(() => {});
-    api.recommendations().then((r) => setRecs(r.data)).catch(() => {});
+    api.profile().then((p) => {
+      const configured = hasConfiguredProfile(p.data);
+      setHasProfile(configured);
+      if (configured) {
+        api.recommendations().then((r) => setRecs(r.data)).catch(() => {});
+      } else {
+        setRecs(null);
+      }
+    }).catch(() => setHasProfile(false));
     // Pull rich pool (up to 200 per slice) for High Pay, Best Roles, Top MNCs, Top Startups sections
     api.jobs({ limit: 200, sort: 'fit' }).then((r) => setAllPool(r.data)).catch(() => {});
     // In static mode, pull full catalogue too for accurate MNC/HighPay ranking
@@ -580,14 +594,14 @@ export default function DiscoverView({
         </div>
       </section>
 
-      {/* ===== 2. OBSIDIAN RADIAL TOP 5 PICKS (3 IT + 2 NON-IT) ===== */}
-      {orderedPicks.length > 0 && (
+      {/* ===== 2. OBSIDIAN RADIAL TOP 5 PICKS (SHOWN ONLY WHEN PROFILE IS SET) ===== */}
+      {hasProfile && orderedPicks.length > 0 ? (
         <section className="bg-[#050505] text-[#F4F1EA] py-14 px-5 sm:px-8 border-y border-white/10">
           <div className="max-w-[1380px] mx-auto space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#2FD47A] mb-2">
-                  CURATED DAILY · 3 IT + 2 NON-IT
+                  PERSONALIZED FOR YOUR PROFILE · 3 IT + 2 NON-IT
                 </div>
                 <h2 className="font-sans font-light tracking-[-0.045em] text-3xl sm:text-5xl leading-[0.98]">
                   Today’s five{' '}
@@ -599,10 +613,10 @@ export default function DiscoverView({
                   {recs?.counts.it_total ?? 0} IT · {recs?.counts.non_it_total ?? 0} NON-IT
                 </span>
                 <button
-                  onClick={onGoSources}
+                  onClick={onGoProfile}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 text-[12px] font-medium text-[#F4F1EA] hover:bg-white/10 transition"
                 >
-                  Add career page <ArrowRight className="w-3.5 h-3.5" />
+                  Edit Profile <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -649,6 +663,33 @@ export default function DiscoverView({
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+      ) : (
+        <section className="max-w-[1380px] mx-auto px-5 sm:px-8 pt-8">
+          <div className="rounded-[22px] bg-[#07140D] text-[#F4F1EA] border border-[#2FD47A]/25 px-6 py-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#2FD47A]/15 text-[#2FD47A] flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-sm sm:text-base font-bold text-white">
+                  Update your profile for personalized Top 5 matches (3 IT + 2 Non-IT)
+                </div>
+                <p className="text-xs text-[#F4F1EA]/70 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#2FD47A] shrink-0" />
+                  <span>
+                    Privacy first: your profile, resume &amp; optional API keys stay strictly inside <strong>your own browser</strong> — never stored in our database.
+                  </span>
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={onGoProfile}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2FD47A] hover:brightness-110 text-[#04140B] text-xs font-extrabold transition shrink-0"
+            >
+              Update Profile <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
       )}

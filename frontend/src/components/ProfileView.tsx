@@ -3,21 +3,26 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   FileText,
   KeyRound,
   Mail,
   Phone,
   RefreshCw,
   Save,
+  ShieldCheck,
   Sparkles,
+  Trash2,
   Upload,
   X,
 } from 'lucide-react';
 import { api } from '../services/api';
-import { STORAGE_GROQ_KEY } from '../services/staticEngine';
+import {
+  clearAllBrowserUserData,
+  STORAGE_GEMINI_KEY,
+  STORAGE_GROQ_KEY,
+} from '../services/staticEngine';
 import type { UserProfile } from '../types';
-
-const IS_STATIC = import.meta.env.VITE_STATIC_MODE === 'true';
 
 interface ProfileViewProps {
   onSaved: () => void;
@@ -38,7 +43,7 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
   const [profile, setProfile] = useState<UserProfile>({
     name: '',
     degree: null,
-    batch_year: 2027,
+    batch_year: null,
     skills: [],
     preferred_locations: [],
     target_role_types: ['internship', 'fresher', 'graduate', 'undergrad'],
@@ -52,15 +57,24 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
   const [useAi, setUseAi] = useState(true);
   const [dragging, setDragging] = useState(false);
   const [showPasteBox, setShowPasteBox] = useState(false);
+  const [showKeyGuide, setShowKeyGuide] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [byokKey, setByokKey] = useState(() => {
+
+  const [groqKey, setGroqKey] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_GROQ_KEY) || '';
     } catch {
       return '';
     }
   });
-  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [geminiKey, setGeminiKey] = useState(() => {
+    try {
+      return localStorage.getItem(STORAGE_GEMINI_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+
   const [uploadSummary, setUploadSummary] = useState<{
     filename: string;
     parser_mode: string;
@@ -80,6 +94,18 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
     });
   }, []);
 
+  const hasAnyKey = groqKey.trim().startsWith('gsk_') || geminiKey.trim().startsWith('AIza');
+
+  function updateStoredKey(storageKey: string, val: string, setter: (v: string) => void) {
+    setter(val);
+    try {
+      if (val.trim()) localStorage.setItem(storageKey, val.trim());
+      else localStorage.removeItem(storageKey);
+    } catch {
+      /* ignore */
+    }
+  }
+
   async function processUploadedFile(file: File) {
     setUploading(true);
     setSavedMsg(null);
@@ -98,9 +124,9 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
       });
       setSavedMsg({
         type: 'ok',
-        text: `Auto-filled & saved from "${filename}" (${extracted.skills_count} skills${
+        text: `Auto-filled & saved privately in your browser from "${filename}" (${extracted.skills_count} skills${
           extracted.degree ? `, ${extracted.degree}` : ''
-        }${extracted.batch_year ? `, Batch ${extracted.batch_year}` : ''}). All job fit scores updated!`,
+        }${extracted.batch_year ? `, Batch ${extracted.batch_year}` : ''}). Personalized Top 5 matches are now unlocked!`,
       });
       onSaved();
     } catch (err) {
@@ -165,12 +191,33 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
       setProfile(res.data);
       setSavedMsg({
         type: 'ok',
-        text: 'Profile saved! Every job & Top 5 Pick has been re-scored against your skills and eligibility.',
+        text: 'Profile saved privately in your browser! Your personalized Top 5 picks and all job fit scores have updated.',
       });
       onSaved();
     } finally {
       setSaving(false);
     }
+  }
+
+  function handleClearLocal() {
+    clearAllBrowserUserData();
+    setProfile({
+      name: '',
+      degree: null,
+      batch_year: null,
+      skills: [],
+      preferred_locations: [],
+      target_role_types: ['internship', 'fresher', 'graduate', 'undergrad'],
+      resume_text: '',
+    });
+    setGroqKey('');
+    setGeminiKey('');
+    setUploadSummary(null);
+    setSavedMsg({
+      type: 'ok',
+      text: 'Cleared all your saved profile data, tracker items, and API keys from this browser.',
+    });
+    onSaved();
   }
 
   function addSkill(sk: string) {
@@ -194,17 +241,40 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
 
   return (
     <div className="space-y-6">
+      {/* High-Visibility Privacy & Security Notice */}
+      <div className="rounded-[20px] bg-gradient-to-r from-[#07140D] via-[#0E261B] to-[#1A442F] text-[#F4F1EA] border border-[#2FD47A]/35 px-5 py-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#2FD47A]/20 text-[#2FD47A] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-xs sm:text-sm font-extrabold text-[#2FD47A] uppercase tracking-wider font-mono">
+              High Security &amp; Privacy Guarantee
+            </div>
+            <p className="text-xs sm:text-sm text-[#F4F1EA]/90 mt-0.5 leading-relaxed">
+              Your resume, profile details, tracker, and optional API keys are <strong>NOT stored in our database</strong>. Everything stays strictly inside <strong>your own browser</strong> — never uploaded to our servers or visible to anyone else.
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={handleClearLocal}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-rose-500/25 border border-white/20 text-[11px] font-bold text-[#F4F1EA] transition shrink-0"
+        >
+          <Trash2 className="w-3.5 h-3.5" /> Clear My Browser Data
+        </button>
+      </div>
+
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1A5D47] font-semibold mb-1">
-            SMART RESUME AUTO-FILL
+            PERSONALIZED RANKING · BROWSER ONLY
           </div>
           <h1 className="font-display font-light text-4xl sm:text-5xl text-[#141414] leading-none">
             Student <span className="text-[#1A5D47]">Profile</span>
           </h1>
           <p className="text-sm text-[#5C5850] mt-2">
-            Upload your resume (PDF, DOCX, or TXT) to automatically extract your skills, degree, batch &amp; preferred cities — <strong>100% private to your own browser</strong> (never shared with other visitors).
+            Update your profile or upload your resume to unlock <strong>Today’s five strongest matches</strong> (3 IT + 2 Non-IT) personalized just for you.
           </p>
         </div>
         <button
@@ -231,13 +301,13 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* LEFT: Upload Resume Card (Studlyf obsidian-emerald accented dropzone) */}
+        {/* LEFT: Upload Resume + Bring Your Own AI Key Setup */}
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-[24px] bg-[#07140D] text-[#F4F1EA] p-6 border border-[#2FD47A]/20 shadow-xl space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#2FD47A]">
-                  INSTANT PARSER
+                  INSTANT IN-BROWSER PARSER
                 </div>
                 <h2 className="font-sans text-lg font-bold tracking-[-0.02em] mt-0.5">
                   Upload Your Resume
@@ -250,7 +320,7 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
                   onChange={(e) => setUseAi(e.target.checked)}
                   className="accent-[#2FD47A] rounded"
                 />
-                Ollama AI
+                Use my AI key
               </label>
             </div>
 
@@ -278,9 +348,11 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
               {uploading ? (
                 <div className="space-y-2.5">
                   <RefreshCw className="w-8 h-8 text-[#2FD47A] mx-auto animate-spin" />
-                  <div className="text-sm font-bold text-white">Reading &amp; auto-filling details...</div>
+                  <div className="text-sm font-bold text-white">Extracting details in your browser...</div>
                   <div className="font-mono text-[11px] text-[#F4F1EA]/55">
-                    {useAi ? 'Running local PDF/DOCX + Ollama Qwen3 extractor' : 'Running fast deterministic parser'}
+                    {useAi && hasAnyKey
+                      ? 'Parsing PDF/DOCX + enhancing with your AI key'
+                      : 'Running private client-side PDF.js / DOCX parser'}
                   </div>
                 </div>
               ) : (
@@ -333,48 +405,120 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
                 </div>
               </div>
             )}
+          </div>
 
-            <p className="font-mono text-[10px] text-[#F4F1EA]/45">
-              100% private — your resume is parsed directly inside your browser (PDF.js / DOCX).
+          {/* Bring Your Own API Key (Browser-Side Smart Routing) */}
+          <div className="rounded-[22px] bg-[#FFFEFA] border border-[#141414]/12 p-5 space-y-3.5 shadow-sm">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-lg bg-[#E8F6EE] text-[#1A5D47] flex items-center justify-center">
+                  <KeyRound className="w-4 h-4" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#141414]">Optional: Configure Your Own AI Keys</h3>
+                  <p className="text-[11px] text-[#7A766E]">
+                    Browser-side smart routing with auto 429 failover
+                  </p>
+                </div>
+              </div>
+              <span
+                className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${
+                  hasAnyKey
+                    ? 'bg-[#E8F6EE] text-[#14533C]'
+                    : 'bg-[#F2EFE8] text-[#7A766E]'
+                }`}
+              >
+                {hasAnyKey ? 'ACTIVE' : 'OPTIONAL'}
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              <div>
+                <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C5850] block mb-1">
+                  Provider 1 Key (Primary · Fast)
+                </label>
+                <input
+                  type="password"
+                  value={groqKey}
+                  onChange={(e) => updateStoredKey(STORAGE_GROQ_KEY, e.target.value, setGroqKey)}
+                  placeholder="Paste key starting with gsk_... (stored only in this browser)"
+                  className="w-full px-3 py-2 rounded-xl border border-[#141414]/12 bg-[#FBF9F3] text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2DC68F]"
+                />
+              </div>
+              <div>
+                <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C5850] block mb-1">
+                  Provider 2 Key (Automatic Backup on Rate Limit)
+                </label>
+                <input
+                  type="password"
+                  value={geminiKey}
+                  onChange={(e) => updateStoredKey(STORAGE_GEMINI_KEY, e.target.value, setGeminiKey)}
+                  placeholder="Paste key starting with AIza... (stored only in this browser)"
+                  className="w-full px-3 py-2 rounded-xl border border-[#141414]/12 bg-[#FBF9F3] text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2DC68F]"
+                />
+              </div>
+            </div>
+
+            <p className="text-[11px] text-[#5C5850] leading-relaxed bg-[#F6F4EE] rounded-xl p-2.5 border border-[#141414]/8">
+              <strong>How browser routing works:</strong> Requests go directly from your browser to the AI provider using <em>your</em> key. If Provider 1 hits a rate limit (HTTP 429), it automatically fails over to Provider 2 — and if neither key is added, built-in smart matching works seamlessly.
             </p>
 
-            {IS_STATIC && (
-              <div className="pt-2 border-t border-white/10">
-                <button
-                  onClick={() => setShowKeyBox(!showKeyBox)}
-                  className="w-full flex items-center justify-between text-[11px] font-mono text-[#A7F3D0] hover:text-[#2FD47A] transition"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <KeyRound className="w-3.5 h-3.5" />
-                    {byokKey.startsWith('gsk_')
-                      ? 'Groq AI Key Active (stored locally)'
-                      : 'Optional: Enable Groq AI (BYOK)'}
-                  </span>
-                  {showKeyBox ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                </button>
-                {showKeyBox && (
-                  <div className="mt-2.5 space-y-2">
-                    <input
-                      type="password"
-                      value={byokKey}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setByokKey(val);
-                        try {
-                          if (val.trim()) localStorage.setItem(STORAGE_GROQ_KEY, val.trim());
-                          else localStorage.removeItem(STORAGE_GROQ_KEY);
-                        } catch {
-                          /* ignore */
-                        }
-                      }}
-                      placeholder="Paste your Groq key (gsk_...) — saved only in this browser"
-                      className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-[#2FD47A]"
-                    />
-                    <p className="font-mono text-[10px] text-white/45 leading-relaxed">
-                      Static Spaces have no server, so HF Secrets cannot run here. Your key stays strictly in your own browser for AI Search, Resume Extraction &amp; Career Coaching.
-                    </p>
+            {/* Step-by-Step Key Generation Guide */}
+            <button
+              onClick={() => setShowKeyGuide(!showKeyGuide)}
+              className="w-full flex items-center justify-between text-xs font-bold text-[#1A5D47] hover:underline pt-1"
+            >
+              <span>How to generate a free API key (2-minute guide)</span>
+              {showKeyGuide ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {showKeyGuide && (
+              <div className="space-y-3 pt-2 border-t border-[#141414]/10 text-xs text-[#3D3A34]">
+                <div className="space-y-1">
+                  <div className="font-bold text-[#141414] flex items-center gap-1.5">
+                    1. Free Key Option A (Fast — starts with <code>gsk_</code>)
                   </div>
-                )}
+                  <ol className="list-decimal pl-5 space-y-0.5 text-[#5C5850]">
+                    <li>
+                      Open{' '}
+                      <a
+                        href="https://console.groq.com/keys"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#1A5D47] font-semibold inline-flex items-center gap-0.5 hover:underline"
+                      >
+                        console.groq.com/keys <ExternalLink className="w-3 h-3" />
+                      </a>{' '}
+                      and sign in free.
+                    </li>
+                    <li>Click <strong>Create API Key</strong>, give it any name, and copy it.</li>
+                    <li>Paste it into <strong>Provider 1 Key</strong> above.</li>
+                  </ol>
+                </div>
+                <div className="space-y-1">
+                  <div className="font-bold text-[#141414] flex items-center gap-1.5">
+                    2. Free Key Option B (Backup — starts with <code>AIza</code>)
+                  </div>
+                  <ol className="list-decimal pl-5 space-y-0.5 text-[#5C5850]">
+                    <li>
+                      Open{' '}
+                      <a
+                        href="https://aistudio.google.com/apikey"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#1A5D47] font-semibold inline-flex items-center gap-0.5 hover:underline"
+                      >
+                        aistudio.google.com/apikey <ExternalLink className="w-3 h-3" />
+                      </a>{' '}
+                      with your Google account.
+                    </li>
+                    <li>Click <strong>Create API Key</strong> and copy it.</li>
+                    <li>Paste it into <strong>Provider 2 Key</strong> above for automatic failover.</li>
+                  </ol>
+                </div>
+                <p className="text-[11px] text-[#7A766E]">
+                  Your keys are stored exclusively inside <code>localStorage</code> on this device — never sent to our servers.
+                </p>
               </div>
             )}
           </div>
@@ -467,15 +611,13 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
 
           {/* Skills */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A766E]">
-                Extracted Skills ({profile.skills.length})
-              </label>
-            </div>
+            <label className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#7A766E] block">
+              Your Skills ({profile.skills.length})
+            </label>
             <div className="flex flex-wrap gap-1.5 min-h-[44px] p-3 rounded-2xl bg-[#F6F4EE] border border-[#141414]/10">
               {profile.skills.length === 0 ? (
                 <span className="text-xs text-[#8A867C]">
-                  Upload a resume or add skills below to personalize fit scores.
+                  Upload a resume or add skills below to unlock personalized Top 5 matches.
                 </span>
               ) : (
                 profile.skills.map((s) => (
@@ -505,7 +647,7 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
                     addSkill(skillInput);
                   }
                 }}
-                placeholder="Add skill (React, Python, SQL, Financial Modeling...) & press Enter"
+                placeholder="Add skill (React, Python, SQL, Marketing, Finance...) & press Enter"
                 className="flex-1 px-3.5 py-2 rounded-xl border border-[#141414]/12 bg-[#FFFEFA] text-xs focus:outline-none focus:ring-2 focus:ring-[#2DC68F]"
               />
               <button

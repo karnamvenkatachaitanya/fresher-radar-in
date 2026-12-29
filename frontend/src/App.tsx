@@ -166,6 +166,7 @@ export default function App() {
             onSelectJob={setSelectedJobId}
             onChanged={triggerRefresh}
             onGoSources={() => setTab('scraper')}
+            onGoProfile={() => setTab('profile')}
           />
         )}
         {tab !== 'discover' && (

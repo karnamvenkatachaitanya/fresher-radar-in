@@ -22,6 +22,7 @@ const STORAGE_APPS = 'fresher_radar_apps_v1';
 const STORAGE_REPORTS = 'fresher_radar_reports_v1';
 const STORAGE_CUSTOM = 'fresher_radar_custom_v1';
 export const STORAGE_GROQ_KEY = 'fresher_radar_byok_groq_key';
+export const STORAGE_GEMINI_KEY = 'fresher_radar_byok_gemini_key';
 
 function getByokGroqKey(): string | null {
   try {
@@ -32,40 +33,136 @@ function getByokGroqKey(): string | null {
   }
 }
 
-async function callByokGroq(
-  models: string[],
+function getByokGeminiKey(): string | null {
+  try {
+    const k = (localStorage.getItem(STORAGE_GEMINI_KEY) || '').trim();
+    return k.startsWith('AIza') ? k : null;
+  } catch {
+    return null;
+  }
+}
+
+export function hasConfiguredProfile(p: UserProfile | null | undefined): boolean {
+  if (!p) return false;
+  return Boolean(
+    (p.skills && p.skills.length > 0) ||
+      (p.degree && p.degree.trim()) ||
+      p.batch_year
+  );
+}
+
+// Browser-side rate-limit cooldown tracker (key -> unix ms)
+const browserCooldowns = new Map<string, number>();
+
+function isBrowserCooling(key: string): boolean {
+  const until = browserCooldowns.get(key) || 0;
+  if (until <= Date.now()) {
+    browserCooldowns.delete(key);
+    return false;
+  }
+  return true;
+}
+
+type BrowserRoute = { provider: 'groq' | 'gemini'; model: string };
+
+const BROWSER_TASK_ROUTES: Record<'fast' | 'smart', BrowserRoute[]> = {
+  fast: [
+    { provider: 'groq', model: 'llama-3.1-8b-instant' },
+    { provider: 'gemini', model: 'gemini-2.0-flash' },
+    { provider: 'groq', model: 'llama-3.3-70b-versatile' },
+  ],
+  smart: [
+    { provider: 'groq', model: 'llama-3.3-70b-versatile' },
+    { provider: 'gemini', model: 'gemini-2.0-flash' },
+    { provider: 'groq', model: 'llama-3.1-8b-instant' },
+  ],
+};
+
+async function routeBrowserAI(
+  tier: 'fast' | 'smart',
   systemPrompt: string,
   userPrompt: string
 ): Promise<{ model: string; data: Record<string, unknown> } | null> {
-  const key = getByokGroqKey();
-  if (!key) return null;
-  for (const model of models) {
+  const groqKey = getByokGroqKey();
+  const geminiKey = getByokGeminiKey();
+  if (!groqKey && !geminiKey) return null;
+
+  for (const route of BROWSER_TASK_ROUTES[tier]) {
+    const routeKey = `${route.provider}:${route.model}`;
+    if (route.provider === 'groq' && !groqKey) continue;
+    if (route.provider === 'gemini' && !geminiKey) continue;
+    if (isBrowserCooling(routeKey)) continue;
+
     try {
-      const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${key}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model,
-          temperature: 0.2,
-          response_format: { type: 'json_object' },
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt },
-          ],
-        }),
-      });
-      if (resp.status === 429 || !resp.ok) continue; // automatic rate-limit failover to next model
-      const json = (await resp.json()) as { choices?: { message?: { content?: string } }[] };
-      const content = json.choices?.[0]?.message?.content || '{}';
-      return { model: `groq:${model}`, data: JSON.parse(content) as Record<string, unknown> };
+      if (route.provider === 'groq') {
+        const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${groqKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: route.model,
+            temperature: 0.2,
+            response_format: { type: 'json_object' },
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt },
+            ],
+          }),
+        });
+        if (resp.status === 429) {
+          browserCooldowns.set(routeKey, Date.now() + 90_000);
+          continue;
+        }
+        if (!resp.ok) continue;
+        const json = (await resp.json()) as { choices?: { message?: { content?: string } }[] };
+        const content = json.choices?.[0]?.message?.content || '{}';
+        return { model: routeKey, data: JSON.parse(content) as Record<string, unknown> };
+      }
+
+      if (route.provider === 'gemini') {
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${route.model}:generateContent?key=${encodeURIComponent(geminiKey!)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
+              generationConfig: {
+                temperature: 0.2,
+                responseMimeType: 'application/json',
+              },
+            }),
+          }
+        );
+        if (resp.status === 429) {
+          browserCooldowns.set(routeKey, Date.now() + 90_000);
+          continue;
+        }
+        if (!resp.ok) continue;
+        const json = (await resp.json()) as {
+          candidates?: { content?: { parts?: { text?: string }[] } }[];
+        };
+        const content = json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        return { model: routeKey, data: JSON.parse(content) as Record<string, unknown> };
+      }
     } catch {
+      browserCooldowns.set(routeKey, Date.now() + 30_000);
       continue;
     }
   }
   return null;
+}
+
+export function clearAllBrowserUserData(): void {
+  try {
+    [STORAGE_PROFILE, STORAGE_APPS, STORAGE_REPORTS, STORAGE_CUSTOM, STORAGE_GROQ_KEY, STORAGE_GEMINI_KEY].forEach(
+      (k) => localStorage.removeItem(k)
+    );
+  } catch {
+    /* ignore */
+  }
 }
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -457,9 +554,9 @@ export const staticApi = {
     let finalLocs = parsed.detected_locations;
     let finalRoles = parsed.detected_role_types;
 
-    if (useAi && getByokGroqKey()) {
-      const aiRes = await callByokGroq(
-        ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+    if (useAi && (getByokGroqKey() || getByokGeminiKey())) {
+      const aiRes = await routeBrowserAI(
+        'smart',
         'Extract student resume details as strict JSON only. Never invent fields.',
         `Resume:\n${cleanText.slice(0, 4500)}\nReturn JSON keys: name, degree (one of "B.Tech / B.E.", "M.Tech / M.E.", "MCA", "BCA", "B.Sc", "M.Sc", "MBA", "PhD" or null), batch_year (int or null), skills (string[]), preferred_locations (string[]), target_role_types (string[]).`
       );
@@ -613,20 +710,23 @@ export const staticApi = {
     },
   }),
   aiStatus: async (): Promise<{ data: OllamaStatus }> => {
-    const byok = Boolean(getByokGroqKey());
+    const models: string[] = [];
+    if (getByokGroqKey()) models.push('groq:llama-3.3-70b-versatile', 'groq:llama-3.1-8b-instant');
+    if (getByokGeminiKey()) models.push('gemini:gemini-2.0-flash');
+    const byok = models.length > 0;
     return {
       data: {
         available: byok,
-        url: byok ? 'https://api.groq.com/openai/v1' : '',
-        models: byok ? ['groq:llama-3.3-70b-versatile', 'groq:llama-3.1-8b-instant'] : [],
-        recommended_model: byok ? 'groq:llama-3.3-70b-versatile (BYOK)' : 'browser-pdfjs-mode',
+        url: '',
+        models,
+        recommended_model: byok ? `${models[0]} (Your Key)` : 'browser-local-mode',
       },
     };
   },
   aiSearch: async (query: string) => {
-    const aiRes = await callByokGroq(
-      ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'],
-      'Return strict JSON only with keys: q, role_type, category, work_mode, location, batch, summary.',
+    const aiRes = await routeBrowserAI(
+      'fast',
+      'Return strict JSON only with keys: q, domain ("IT"|"Non-IT"|""), role_type, category, work_mode, location, batch, summary.',
       `Convert Indian job query to filters JSON: "${query}"`
     );
     if (aiRes) {
@@ -660,8 +760,8 @@ export const staticApi = {
   aiAdvise: async (jobId: string): Promise<{ data: { model: string; advice: AIAdvice } }> => {
     const detail = (await staticApi.jobDetail(jobId)).data;
     const profile = readJson<UserProfile>(STORAGE_PROFILE, DEFAULT_PROFILE);
-    const aiRes = await callByokGroq(
-      ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+    const aiRes = await routeBrowserAI(
+      'smart',
       'You are an expert Indian fresher career coach. Reply with strict JSON only.',
       `Candidate: ${profile.name}, ${profile.degree || 'Student'}, batch ${profile.batch_year || 'any'}, skills: ${profile.skills.join(', ')}.\nJob: ${detail.title} at ${detail.company} (${detail.locations.join(', ')}). Skills: ${detail.skills.join(', ')}.\nReturn JSON keys: verdict (string), strengths (string[3]), gaps_to_close (string[3]), resume_bullets (string[3]), interview_questions (string[3]).`
     );

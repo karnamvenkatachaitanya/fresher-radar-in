@@ -95,7 +95,7 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
       const res = await api.aiAdvise(job.id);
       setAiAdvice(res.data);
     } catch (err) {
-      setAiError(err instanceof Error ? err.message : 'Ollama AI unavailable');
+      setAiError(err instanceof Error ? err.message : 'AI Career Coach unavailable');
     } finally {
       setAiLoading(false);
     }
@@ -270,12 +270,12 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
                 )}
               </div>
 
-              {/* Local Ollama AI Career Coach */}
+              {/* AI Career Coach */}
               <div className="p-4 rounded-xl border border-[#B6E0C6] bg-gradient-to-br from-[#E8F6EE] to-white space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-bold text-[#141414] flex items-center gap-1.5">
                     <Bot className="w-4 h-4 text-[#1A5D47]" />
-                    Local AI Career Coach (Ollama)
+                    AI Career Coach
                   </h3>
                   <button
                     onClick={handleAskAi}
@@ -283,7 +283,7 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A442F] text-white text-xs font-semibold hover:bg-[#103020] disabled:opacity-50 transition"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    {aiLoading ? 'Analyzing...' : aiAdvice ? 'Refresh Advice' : 'Ask Local AI'}
+                    {aiLoading ? 'Analyzing...' : aiAdvice ? 'Refresh Advice' : 'Get AI Advice'}
                   </button>
                 </div>
                 {aiError && (
@@ -323,7 +323,7 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
                 ) : (
                   !aiLoading && (
                     <p className="text-xs text-[#7A766E]">
-                      Get personalized fit verdict, 3 tailored ATS resume bullets, and 3 likely interview questions generated locally via your installed Ollama model (`qwen3:4b`) — 100% private.
+                      Get a personalized fit verdict, 3 tailored ATS resume bullets, and 3 likely interview questions. Configure your own free API key inside <strong>Profile</strong> for AI-powered responses — otherwise smart deterministic coaching runs automatically.
                     </p>
                   )
                 )}

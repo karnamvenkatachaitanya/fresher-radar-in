@@ -362,7 +362,7 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
               </p>
             </div>
             <div className="font-mono text-[10px] text-[#1A5D47] font-semibold uppercase tracking-wider">
-              Optional BYOK Groq AI inside Profile
+              Optional BYOK AI Keys inside Profile
             </div>
           </div>
         </div>
