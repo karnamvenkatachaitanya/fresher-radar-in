@@ -392,7 +392,7 @@ async def run_scrape(
                         _CURRENT_RUN["done"] = stats["done"]
 
             # 2. Fetch selected company ATS boards concurrently (bounded semaphore)
-            sem = asyncio.Semaphore(6)
+            sem = asyncio.Semaphore(10)
 
             async def _fetch_one(company: Company) -> None:
                 fetcher = get_fetcher(company)

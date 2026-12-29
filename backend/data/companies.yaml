@@ -1,6 +1,7 @@
 # Clean-room public ATS company registry for FresherRadar IN.
-# Contains 100+ live-verified public ATS board identifiers for India-hiring employers.
-# Users can also submit additional company career URLs directly in the SOURCES tab.
+# 189 live-verified public ATS boards across Indian startups, AI/SaaS leaders, and global MNCs.
+# Every entry passed a live HTTP-200 probe with active open roles before inclusion.
+# Users can submit additional career URLs in the SOURCES tab (auto-verified via GitHub Actions).
 
 companies:
 - name: CloudSEK
@@ -1101,4 +1102,666 @@ companies:
   ats_config:
     site: neon
   careers_url: https://jobs.ashbyhq.com/neon
+  enabled: true
+- name: SGS
+  slug: sgs
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: SGS
+  careers_url: https://careers.smartrecruiters.com/SGS
+  enabled: true
+- name: Eurofins
+  slug: eurofins
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Eurofins
+  careers_url: https://careers.smartrecruiters.com/Eurofins
+  enabled: true
+- name: Wabtec
+  slug: wabtec
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Wabtec
+  careers_url: https://careers.smartrecruiters.com/Wabtec
+  enabled: true
+- name: Nagarro
+  slug: nagarro
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Nagarro1
+  careers_url: https://careers.smartrecruiters.com/Nagarro1
+  enabled: true
+- name: Snowflake
+  slug: snowflake
+  tier: 1
+  tag: MNC
+  ats: ashby
+  ats_config:
+    site: snowflake
+  careers_url: https://jobs.ashbyhq.com/snowflake
+  enabled: true
+- name: Braze
+  slug: braze
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: braze
+  careers_url: https://boards.greenhouse.io/braze
+  enabled: true
+- name: Harvey
+  slug: harvey
+  tier: 1
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: harvey
+  careers_url: https://jobs.ashbyhq.com/harvey
+  enabled: true
+- name: Roblox
+  slug: roblox
+  tier: 1
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: roblox
+  careers_url: https://boards.greenhouse.io/roblox
+  enabled: true
+- name: Ubisoft
+  slug: ubisoft
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Ubisoft2
+  careers_url: https://careers.smartrecruiters.com/Ubisoft2
+  enabled: true
+- name: Cadence
+  slug: cadence
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: cadence.wd1.myworkdayjobs.com
+    tenant: cadence
+    site: External_Careers
+  careers_url: https://cadence.wd1.myworkdayjobs.com/External_Careers
+  enabled: true
+- name: Sierra
+  slug: sierra
+  tier: 1
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: sierra
+  careers_url: https://jobs.ashbyhq.com/sierra
+  enabled: true
+- name: Riot Games
+  slug: riotgames
+  tier: 1
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: riotgames
+  careers_url: https://boards.greenhouse.io/riotgames
+  enabled: true
+- name: Intercom
+  slug: intercom
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: intercom
+  careers_url: https://boards.greenhouse.io/intercom
+  enabled: true
+- name: Block
+  slug: block
+  tier: 1
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: block
+  careers_url: https://boards.greenhouse.io/block
+  enabled: true
+- name: Scopely
+  slug: scopely
+  tier: 1
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: scopely
+  careers_url: https://boards.greenhouse.io/scopely
+  enabled: true
+- name: CVS Health
+  slug: cvs
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: cvshealth.wd1.myworkdayjobs.com
+    tenant: cvshealth
+    site: CVS_Health_Careers
+  careers_url: https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers
+  enabled: true
+- name: Box
+  slug: box
+  tier: 1
+  tag: MNC
+  ats: greenhouse
+  ats_config:
+    board_token: boxinc
+  careers_url: https://boards.greenhouse.io/boxinc
+  enabled: true
+- name: Baseten
+  slug: baseten
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: baseten
+  careers_url: https://jobs.ashbyhq.com/baseten
+  enabled: true
+- name: Asana
+  slug: asana
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: asana
+  careers_url: https://boards.greenhouse.io/asana
+  enabled: true
+- name: 3M
+  slug: 3m
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: 3m.wd1.myworkdayjobs.com
+    tenant: 3m
+    site: Search
+  careers_url: https://3m.wd1.myworkdayjobs.com/Search
+  enabled: true
+- name: Klaviyo
+  slug: klaviyo
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: klaviyo
+  careers_url: https://boards.greenhouse.io/klaviyo
+  enabled: true
+- name: Stryker
+  slug: stryker
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: stryker.wd1.myworkdayjobs.com
+    tenant: stryker
+    site: StrykerCareers
+  careers_url: https://stryker.wd1.myworkdayjobs.com/StrykerCareers
+  enabled: true
+- name: Epic Games
+  slug: epicgames
+  tier: 1
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: epicgames
+  careers_url: https://boards.greenhouse.io/epicgames
+  enabled: true
+- name: Tailscale
+  slug: tailscale
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: tailscale
+  careers_url: https://boards.greenhouse.io/tailscale
+  enabled: true
+- name: Fireworks AI
+  slug: fireworks
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: fireworks
+  careers_url: https://jobs.ashbyhq.com/fireworks
+  enabled: true
+- name: Rolls-Royce
+  slug: rolls-royce
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: rollsroyce.wd3.myworkdayjobs.com
+    tenant: rollsroyce
+    site: professional
+  careers_url: https://rollsroyce.wd3.myworkdayjobs.com/professional
+  enabled: true
+- name: Philips
+  slug: philips
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: philips.wd3.myworkdayjobs.com
+    tenant: philips
+    site: jobs-and-careers
+  careers_url: https://philips.wd3.myworkdayjobs.com/jobs-and-careers
+  enabled: true
+- name: Intel
+  slug: intel
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: intel.wd1.myworkdayjobs.com
+    tenant: intel
+    site: External
+  careers_url: https://intel.wd1.myworkdayjobs.com/External
+  enabled: true
+- name: Together AI
+  slug: togetherai
+  tier: 1
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: togetherai
+  careers_url: https://boards.greenhouse.io/togetherai
+  enabled: true
+- name: Wiz
+  slug: wiz
+  tier: 1
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: wizinc
+  careers_url: https://boards.greenhouse.io/wizinc
+  enabled: true
+- name: Analog Devices
+  slug: analog-devices
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: analogdevices.wd1.myworkdayjobs.com
+    tenant: analogdevices
+    site: External
+  careers_url: https://analogdevices.wd1.myworkdayjobs.com/External
+  enabled: true
+- name: Harness
+  slug: harness
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: harnessinc
+  careers_url: https://boards.greenhouse.io/harnessinc
+  enabled: true
+- name: Zenoti
+  slug: zenoti
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: zenoti
+  careers_url: https://boards.greenhouse.io/zenoti
+  enabled: true
+- name: PayPal
+  slug: paypal
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: paypal.wd1.myworkdayjobs.com
+    tenant: paypal
+    site: jobs
+  careers_url: https://paypal.wd1.myworkdayjobs.com/jobs
+  enabled: true
+- name: Render
+  slug: render
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: render
+  careers_url: https://jobs.ashbyhq.com/render
+  enabled: true
+- name: Suno
+  slug: suno
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: suno
+  careers_url: https://jobs.ashbyhq.com/suno
+  enabled: true
+- name: Mixpanel
+  slug: mixpanel
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: mixpanel
+  careers_url: https://boards.greenhouse.io/mixpanel
+  enabled: true
+- name: Deepgram
+  slug: deepgram
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: deepgram
+  careers_url: https://jobs.ashbyhq.com/deepgram
+  enabled: true
+- name: BlackRock
+  slug: blackrock
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: blackrock.wd1.myworkdayjobs.com
+    tenant: blackrock
+    site: BlackRock_Professional
+  careers_url: https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional
+  enabled: true
+- name: Checkr
+  slug: checkr
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: checkr
+  careers_url: https://boards.greenhouse.io/checkr
+  enabled: true
+- name: HubSpot
+  slug: hubspot
+  tier: 1
+  tag: MNC
+  ats: greenhouse
+  ats_config:
+    board_token: hubspotjobs
+  careers_url: https://boards.greenhouse.io/hubspotjobs
+  enabled: true
+- name: LaunchDarkly
+  slug: launchdarkly
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: launchdarkly
+  careers_url: https://boards.greenhouse.io/launchdarkly
+  enabled: true
+- name: WorkOS
+  slug: workos
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: workos
+  careers_url: https://jobs.ashbyhq.com/workos
+  enabled: true
+- name: Alcon
+  slug: alcon
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: alcon.wd5.myworkdayjobs.com
+    tenant: alcon
+    site: careers_alcon
+  careers_url: https://alcon.wd5.myworkdayjobs.com/careers_alcon
+  enabled: true
+- name: Glance
+  slug: glance
+  tier: 1
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: glance
+  careers_url: https://boards.greenhouse.io/glance
+  enabled: true
+- name: Coder
+  slug: coder
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: coder
+  careers_url: https://jobs.ashbyhq.com/coder
+  enabled: true
+- name: Anyscale
+  slug: anyscale
+  tier: 1
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: anyscale
+  careers_url: https://jobs.ashbyhq.com/anyscale
+  enabled: true
+- name: Verizon
+  slug: verizon
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: verizon.wd12.myworkdayjobs.com
+    tenant: verizon
+    site: verizon-careers
+  careers_url: https://verizon.wd12.myworkdayjobs.com/verizon-careers
+  enabled: true
+- name: Resend
+  slug: resend
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: resend
+  careers_url: https://jobs.ashbyhq.com/resend
+  enabled: true
+- name: Fidelity
+  slug: fidelity
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: fmr.wd1.myworkdayjobs.com
+    tenant: fmr
+    site: FidelityCareers
+  careers_url: https://fmr.wd1.myworkdayjobs.com/FidelityCareers
+  enabled: true
+- name: Lattice
+  slug: lattice
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: lattice
+  careers_url: https://boards.greenhouse.io/lattice
+  enabled: true
+- name: Contentful
+  slug: contentful
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: contentful
+  careers_url: https://boards.greenhouse.io/contentful
+  enabled: true
+- name: Airtable
+  slug: airtable
+  tier: 1
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: airtable
+  careers_url: https://boards.greenhouse.io/airtable
+  enabled: true
+- name: Pinecone
+  slug: pinecone
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: pinecone
+  careers_url: https://jobs.ashbyhq.com/pinecone
+  enabled: true
+- name: SigNoz
+  slug: signoz
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: signoz
+  careers_url: https://jobs.ashbyhq.com/signoz
+  enabled: true
+- name: Broadcom
+  slug: broadcom
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: broadcom.wd1.myworkdayjobs.com
+    tenant: broadcom
+    site: External_Career
+  careers_url: https://broadcom.wd1.myworkdayjobs.com/External_Career
+  enabled: true
+- name: Sourcegraph
+  slug: sourcegraph
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: sourcegraph91
+  careers_url: https://boards.greenhouse.io/sourcegraph91
+  enabled: true
+- name: Railway
+  slug: railway
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: railway
+  careers_url: https://jobs.ashbyhq.com/railway
+  enabled: true
+- name: PlanetScale
+  slug: planetscale
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: planetscale
+  careers_url: https://boards.greenhouse.io/planetscale
+  enabled: true
+- name: LlamaIndex
+  slug: llamaindex
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: llamaindex
+  careers_url: https://jobs.ashbyhq.com/llamaindex
+  enabled: true
+- name: Mintlify
+  slug: mintlify
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: mintlify
+  careers_url: https://jobs.ashbyhq.com/mintlify
+  enabled: true
+- name: Rewind
+  slug: rewind
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: rewind
+  careers_url: https://jobs.ashbyhq.com/rewind
+  enabled: true
+- name: Inngest
+  slug: inngest
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: inngest
+  careers_url: https://jobs.ashbyhq.com/inngest
+  enabled: true
+- name: Salesforce Uni
+  slug: salesforce-uni
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: salesforce.wd12.myworkdayjobs.com
+    tenant: salesforce
+    site: Futureforce_NewGradRoles
+  careers_url: https://salesforce.wd12.myworkdayjobs.com/Futureforce_NewGradRoles
+  enabled: true
+- name: Smallest.ai
+  slug: smallest
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: smallest
+  careers_url: https://jobs.ashbyhq.com/smallest
+  enabled: true
+- name: Zapier
+  slug: zapier
+  tier: 1
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: zapier
+  careers_url: https://jobs.ashbyhq.com/zapier
+  enabled: true
+- name: Autodesk
+  slug: autodesk
+  tier: 1
+  tag: MNC
+  ats: workday
+  ats_config:
+    host: autodesk.wd1.myworkdayjobs.com
+    tenant: autodesk
+    site: Ext
+  careers_url: https://autodesk.wd1.myworkdayjobs.com/Ext
+  enabled: true
+- name: Clerk
+  slug: clerk
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: clerk
+  careers_url: https://jobs.ashbyhq.com/clerk
+  enabled: true
+- name: TTEC
+  slug: ttec
+  tier: 1
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: TTEC
+  careers_url: https://careers.smartrecruiters.com/TTEC
+  enabled: true
+- name: Weaviate
+  slug: weaviate
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: weaviate
+  careers_url: https://jobs.ashbyhq.com/weaviate
   enabled: true
