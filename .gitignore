@@ -1,0 +1,20 @@
+# Dependencies & virtualenvs
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds & local runtime state
+frontend/dist/
+backend/data/fresher_radar.db*
+*.log
+
+# Secrets — NEVER commit!
+.env
+**/.env
+*.env.local
+.DS_Store
+Thumbs.db

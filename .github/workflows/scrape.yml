@@ -1,0 +1,29 @@
+# Optional legitimate 12-hour scrape workflow (11:00 AM & 11:00 PM IST = 05:30 & 17:30 UTC)
+# Runs the multi-source scraper independently on GitHub Actions free runners.
+name: Scheduled 12h Scrape
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 11:00 AM IST
+    - cron: "30 17 * * *"  # 11:00 PM IST
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      - name: Run 12-hour IT & Non-IT scrape
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cd backend
+          python -c "import asyncio; from app.services.seed import seed_database; from app.services.scheduler import execute_scheduled_scrape; seed_database(); print(asyncio.run(execute_scheduled_scrape()))"

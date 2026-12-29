@@ -1,0 +1,211 @@
+# Clean-room public ATS company registry for FresherRadar IN.
+# Contains publicly documented ATS board identifiers for India-hiring employers.
+# Users can also add any additional company career URL directly in the UI.
+
+companies:
+  - name: CloudSEK
+    slug: cloudsek
+    tier: 1
+    tag: SaaS
+    ats: greenhouse
+    ats_config: {board_token: cloudsek}
+    careers_url: https://job-boards.greenhouse.io/cloudsek
+    enabled: true
+
+  - name: Enterpret
+    slug: enterpret
+    tier: 1
+    tag: AI
+    ats: greenhouse
+    ats_config: {board_token: enterpret}
+    careers_url: https://job-boards.greenhouse.io/enterpret
+    enabled: true
+
+  - name: Rubrik
+    slug: rubrik
+    tier: 1
+    tag: Big Tech
+    ats: greenhouse
+    ats_config: {board_token: rubrik}
+    careers_url: https://boards.greenhouse.io/rubrik
+    enabled: true
+
+  - name: Stripe
+    slug: stripe
+    tier: 1
+    tag: Fintech
+    ats: greenhouse
+    ats_config: {board_token: stripe}
+    careers_url: https://stripe.com/jobs
+    enabled: true
+
+  - name: Databricks
+    slug: databricks
+    tier: 1
+    tag: AI
+    ats: greenhouse
+    ats_config: {board_token: databricks}
+    careers_url: https://www.databricks.com/company/careers
+    enabled: true
+
+  - name: Razorpay
+    slug: razorpay
+    tier: 1
+    tag: Fintech
+    ats: greenhouse
+    ats_config: {board_token: razorpaysoftwareprivatelimited}
+    careers_url: https://razorpay.com/jobs
+    enabled: true
+
+  - name: Paytm
+    slug: paytm
+    tier: 1
+    tag: Fintech
+    ats: lever
+    ats_config: {site: paytm}
+    careers_url: https://jobs.lever.co/paytm
+    enabled: true
+
+  - name: Meesho
+    slug: meesho
+    tier: 1
+    tag: Consumer
+    ats: lever
+    ats_config: {site: meesho}
+    careers_url: https://jobs.lever.co/meesho
+    enabled: true
+
+  - name: CRED
+    slug: cred
+    tier: 1
+    tag: Fintech
+    ats: lever
+    ats_config: {site: cred}
+    careers_url: https://jobs.lever.co/cred
+    enabled: true
+
+  - name: Certa
+    slug: certa
+    tier: 2
+    tag: SaaS
+    ats: ashby
+    ats_config: {site: certa}
+    careers_url: https://jobs.ashbyhq.com/certa
+    enabled: true
+
+  - name: ServiceNow
+    slug: servicenow
+    tier: 1
+    tag: SaaS
+    ats: smartrecruiters
+    ats_config: {company_id: ServiceNow}
+    careers_url: https://careers.servicenow.com
+    enabled: true
+
+  - name: Richpanel
+    slug: richpanel
+    tier: 2
+    tag: SaaS
+    ats: workable
+    ats_config: {account: richpanel-1}
+    careers_url: https://apply.workable.com/richpanel-1/
+    enabled: true
+
+  - name: GeeksforGeeks
+    slug: geeksforgeeks
+    tier: 1
+    tag: EdTech
+    ats: zoho_recruit
+    ats_config: {host: geeksforgeeks.zohorecruit.in}
+    careers_url: https://geeksforgeeks.zohorecruit.in/jobs/Careers
+    enabled: true
+
+  - name: Quadeye
+    slug: quadeye
+    tier: 1
+    tag: Quant
+    ats: zoho_recruit
+    ats_config: {host: quadeye.zohorecruit.in}
+    careers_url: https://quadeye.zohorecruit.in/jobs/Careers
+    enabled: true
+
+  - name: Enveu
+    slug: enveu
+    tier: 2
+    tag: SaaS
+    ats: keka
+    ats_config: {host: enveu.keka.com}
+    careers_url: https://enveu.keka.com/careers
+    enabled: true
+
+  - name: Minfy
+    slug: minfy
+    tier: 2
+    tag: SaaS
+    ats: keka
+    ats_config: {host: minfy.keka.com}
+    careers_url: https://minfy.keka.com/careers
+    enabled: true
+
+  - name: Salesforce
+    slug: salesforce
+    tier: 1
+    tag: Big Tech
+    ats: workday
+    ats_config: {host: salesforce.wd12.myworkdayjobs.com, tenant: salesforce, site: External_Career_Site}
+    careers_url: https://salesforce.wd12.myworkdayjobs.com/External_Career_Site
+    enabled: true
+
+  - name: Nvidia
+    slug: nvidia
+    tier: 1
+    tag: Semiconductor
+    ats: workday
+    ats_config: {host: nvidia.wd5.myworkdayjobs.com, tenant: nvidia, site: NVIDIAExternalCareerSite}
+    careers_url: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+    enabled: true
+
+  - name: Micron
+    slug: micron
+    tier: 1
+    tag: Semiconductor
+    ats: workday
+    ats_config: {host: micron.wd1.myworkdayjobs.com, tenant: micron, site: External}
+    careers_url: https://micron.wd1.myworkdayjobs.com/External
+    enabled: true
+
+  - name: Hewlett Packard Enterprise
+    slug: hpe
+    tier: 1
+    tag: Big Tech
+    ats: workday
+    ats_config: {host: hpe.wd5.myworkdayjobs.com, tenant: hpe, site: Jobsathpe}
+    careers_url: https://hpe.wd5.myworkdayjobs.com/Jobsathpe
+    enabled: true
+
+  - name: Target
+    slug: target
+    tier: 1
+    tag: Consumer
+    ats: workday
+    ats_config: {host: target.wd5.myworkdayjobs.com, tenant: target, site: targetcareers}
+    careers_url: https://target.wd5.myworkdayjobs.com/targetcareers
+    enabled: true
+
+  - name: Airbus
+    slug: airbus
+    tier: 1
+    tag: Industrial
+    ats: workday
+    ats_config: {host: ag.wd3.myworkdayjobs.com, tenant: ag, site: Airbus}
+    careers_url: https://ag.wd3.myworkdayjobs.com/Airbus
+    enabled: true
+
+  - name: GE Vernova
+    slug: ge-vernova
+    tier: 1
+    tag: Industrial
+    ats: workday
+    ats_config: {host: gevernova.wd5.myworkdayjobs.com, tenant: gevernova, site: Vernova_ExternalSite}
+    careers_url: https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite
+    enabled: true

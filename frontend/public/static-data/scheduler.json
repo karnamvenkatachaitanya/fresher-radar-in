@@ -1,0 +1,1 @@
+{"enabled":true,"schedule_label":"Every 12 hours — 11:00 AM & 11:00 PM IST","hours_ist":[11,23],"timezone":"Asia/Kolkata","next_run_ist":"2026-12-28 11:00 PM IST","next_run_iso":"2026-12-28T23:00:00+05:30","last_run_at":"2026-12-28 11:03 AM IST","last_run_summary":"New: 189 · Updated: 498 · Deduped: 40 · Errors: 2","running_loop":false}

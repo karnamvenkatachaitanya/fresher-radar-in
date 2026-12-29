@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    color: #141414;
+    background:
+      radial-gradient(60% 42% at 15% 0%, rgba(45, 198, 143, 0.16) 0%, transparent 60%),
+      radial-gradient(50% 38% at 88% 4%, rgba(149, 213, 178, 0.28) 0%, transparent 58%),
+      linear-gradient(180deg, #f6fcf8 0%, #edf6f0 32%, #f6f4ee 68%, #f6f4ee 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Explicit typography utilities so fonts render identically in dev & prod */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+.font-sans {
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace !important;
+}
+
+/* Nirvaha-inspired soft aurora backdrop */
+.aurora-canvas {
+  background:
+    radial-gradient(55% 65% at 50% 0%, rgba(82, 183, 136, 0.22) 0%, transparent 65%),
+    radial-gradient(40% 50% at 12% 35%, rgba(45, 198, 143, 0.14) 0%, transparent 60%),
+    radial-gradient(42% 55% at 90% 25%, rgba(212, 175, 55, 0.10) 0%, transparent 62%),
+    linear-gradient(180deg, #f6fcf8 0%, #e8f6ee 52%, #f6f4ee 100%);
+}
+
+/* Studlyf-inspired obsidian radial proof tiles */
+.tile-emerald {
+  background: radial-gradient(80% 80% at 65% 20%, #174630 0%, #07140d 68%, #040906 100%);
+}
+.tile-sapphire {
+  background: radial-gradient(80% 80% at 65% 20%, #123859 0%, #061321 68%, #030911 100%);
+}
+.tile-pine {
+  background: radial-gradient(80% 80% at 30% 25%, #124236 0%, #061713 68%, #030a08 100%);
+}
+.tile-amber {
+  background: radial-gradient(80% 80% at 60% 20%, #44310c 0%, #150e04 68%, #0a0602 100%);
+}
+.tile-lilac {
+  background: radial-gradient(80% 80% at 65% 25%, #2f1a48 0%, #10081c 68%, #07030d 100%);
+}
+
+/* Studlyf-inspired dark frosted glass composer */
+.glass-composer {
+  background: rgba(14, 18, 16, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 28px 64px -20px rgba(4, 20, 11, 0.45);
+}
+
+/* Cream postcard / slip surface */
+.paper-card {
+  background: #fffefa;
+  border: 1px solid rgba(20, 20, 20, 0.09);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.paper-card:hover {
+  border-color: rgba(26, 93, 71, 0.35);
+  box-shadow: 0 26px 52px -24px rgba(11, 61, 46, 0.22);
+  transform: translateY(-3px);
+}
+
+/* Subtle sacred-geometry mandala ring spin */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mandala-spin {
+  animation: slow-spin 90s linear infinite;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 93, 71, 0.25);
+  border-radius: 999px;
+}

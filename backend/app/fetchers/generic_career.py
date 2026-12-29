@@ -1,0 +1,222 @@
+"""Smart generic career-page scraper + ATS URL auto-detector.
+
+Allows users to add ANY company career page URL from the UI:
+1. Auto-detects Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Keka, Zoho Recruit,
+   or Freshteam URLs and routes to the structured official ATS API fetcher.
+2. For custom HTML career pages, extracts postings from:
+   - Schema.org JSON-LD `JobPosting` objects (highest quality)
+   - Semantic job links (`<a>` tags with job/career/opening/role URL paths and titles)
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from datetime import date
+from urllib.parse import urljoin, urlparse
+
+import httpx
+from bs4 import BeautifulSoup
+
+from app.fetchers.base import get_fetcher
+from app.models import AtsType, Company, RawPosting, WorkMode
+
+log = logging.getLogger(__name__)
+
+_WS_RE = re.compile(r"\s+")
+_JOB_HREF_RE = re.compile(
+    r"/(?:job|jobs|career|careers|opening|openings|position|positions|role|roles|intern|vacancy|vacancies|apply|requisition)[s/\-_\?=]",
+    re.IGNORECASE,
+)
+_NOISE_TITLES = re.compile(
+    r"^(?:apply|apply now|learn more|read more|view all|see all|home|about|contact|login|sign in|privacy|terms|cookies|back|next|previous|careers|jobs|search|filter|submit)$",
+    re.IGNORECASE,
+)
+
+
+def _slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")[:60] or "custom-company"
+
+
+def detect_ats_from_url(url: str) -> tuple[str, dict[str, str]]:
+    """Infer ATS provider and config from a pasted careers URL."""
+    parsed = urlparse(url.strip())
+    host = parsed.netloc.lower()
+    path_parts = [p for p in parsed.path.split("/") if p]
+
+    if "greenhouse.io" in host and path_parts:
+        token = path_parts[0]
+        return "greenhouse", {"board_token": token}
+    if "lever.co" in host and path_parts:
+        return "lever", {"site": path_parts[0]}
+    if "ashbyhq.com" in host and path_parts:
+        return "ashby", {"site": path_parts[0]}
+    if "smartrecruiters.com" in host and path_parts:
+        return "smartrecruiters", {"company_id": path_parts[0]}
+    if "workable.com" in host and path_parts:
+        return "workable", {"account": path_parts[0]}
+    if host.endswith(".keka.com"):
+        return "keka", {"host": host}
+    if "zohorecruit." in host:
+        return "zoho_recruit", {"host": host}
+    if host.endswith(".freshteam.com"):
+        return "freshteam", {"host": host}
+    return "generic_html", {}
+
+
+def _extract_jsonld_jobs(soup: BeautifulSoup, page_url: str, company_name: str, company_slug: str) -> list[RawPosting]:
+    results: list[RawPosting] = []
+    for script in soup.find_all("script", type="application/ld+json"):
+        raw_json = script.string or ""
+        if not raw_json.strip():
+            continue
+        try:
+            data = json.loads(raw_json)
+        except json.JSONDecodeError:
+            continue
+        nodes = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            ntype = node.get("@type")
+            if ntype != "JobPosting" and not (isinstance(ntype, list) and "JobPosting" in ntype):
+                continue
+            title = _WS_RE.sub(" ", str(node.get("title") or "")).strip()
+            if not title:
+                continue
+            jurl = str(node.get("url") or page_url).strip()
+            if not jurl.startswith("http"):
+                jurl = urljoin(page_url, jurl)
+            desc = BeautifulSoup(str(node.get("description") or ""), "lxml").get_text(" ", strip=True)
+            loc_str = "India"
+            jl = node.get("jobLocation")
+            if isinstance(jl, dict):
+                addr = jl.get("address") or {}
+                loc_str = ", ".join(filter(None, [addr.get("addressLocality"), addr.get("addressRegion"), addr.get("addressCountry")])) or "India"
+            elif isinstance(jl, list) and jl and isinstance(jl[0], dict):
+                addr = jl[0].get("address") or {}
+                loc_str = ", ".join(filter(None, [addr.get("addressLocality"), addr.get("addressRegion"), addr.get("addressCountry")])) or "India"
+            is_remote = "TELECOMMUTE" in str(node.get("jobLocationType") or "").upper() or "remote" in loc_str.lower()
+            dp_raw = str(node.get("datePosted") or "")
+            dp = None
+            if len(dp_raw) >= 10:
+                try:
+                    dp = date.fromisoformat(dp_raw[:10])
+                except ValueError:
+                    dp = None
+            results.append(
+                RawPosting(
+                    company_slug=company_slug,
+                    company_name=company_name,
+                    source="custom",
+                    external_id=f"jsonld-{_slugify(title)}-{_slugify(jurl)[-16:]}",
+                    title=title,
+                    locations=[loc_str],
+                    is_remote=is_remote,
+                    work_mode=WorkMode.remote if is_remote else WorkMode.unknown,
+                    url=jurl,
+                    date_posted=dp,
+                    description=desc[:6000] or None,
+                )
+            )
+    return results
+
+
+def _extract_anchor_jobs(soup: BeautifulSoup, page_url: str, company_name: str, company_slug: str) -> list[RawPosting]:
+    results: list[RawPosting] = []
+    seen_urls: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        href = str(a["href"]).strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        full_url = urljoin(page_url, href)
+        if full_url in seen_urls or not full_url.startswith("http"):
+            continue
+        if not _JOB_HREF_RE.search(full_url):
+            continue
+        text = _WS_RE.sub(" ", a.get_text(" ", strip=True)).strip()
+        if len(text) < 5 or len(text) > 120 or _NOISE_TITLES.match(text):
+            continue
+        # Must look like a job title or contain role nouns
+        low = text.lower()
+        if not any(
+            k in low
+            for k in (
+                "engineer", "developer", "intern", "analyst", "designer", "manager",
+                "associate", "executive", "trainee", "specialist", "scientist", "architect",
+                "coordinator", "consultant", "marketing", "finance", "hr", "sales",
+                "operations", "account", "graduate", "fresher", "apprentice", "qa", "devops",
+                "product", "data", "security", "cloud", "support", "writer", "recruiter",
+            )
+        ):
+            continue
+        seen_urls.add(full_url)
+        results.append(
+            RawPosting(
+                company_slug=company_slug,
+                company_name=company_name,
+                source="custom",
+                external_id=f"link-{_slugify(text)[:36]}-{abs(hash(full_url)) % 100000}",
+                title=text,
+                locations=["India"],
+                is_remote="remote" in low,
+                work_mode=WorkMode.remote if "remote" in low else WorkMode.unknown,
+                url=full_url,
+                date_posted=date.today(),
+                description=f"{text} opening found directly on {company_name}'s official career page ({page_url}).",
+            )
+        )
+        if len(results) >= 40:
+            break
+    return results
+
+
+async def fetch_custom_career_page(
+    client: httpx.AsyncClient,
+    *,
+    name: str,
+    url: str,
+    ats_hint: str = "auto",
+) -> tuple[list[RawPosting], str]:
+    """Scrape any user-added career page URL (auto-detecting ATS or falling back to HTML/JSON-LD)."""
+    slug = _slugify(name)
+    detected_ats, cfg = detect_ats_from_url(url) if ats_hint == "auto" else (ats_hint, detect_ats_from_url(url)[1])
+
+    # Route known ATS platforms to our structured fetchers
+    if detected_ats != "generic_html" and detected_ats in AtsType._value2member_map_ and cfg:
+        try:
+            company = Company(
+                name=name,
+                slug=slug,
+                tier=2,
+                ats=AtsType(detected_ats),
+                ats_config=cfg,
+                careers_url=url,
+                enabled=True,
+            )
+            fetcher = get_fetcher(company)
+            if fetcher is not None:
+                postings = await fetcher(company, client)
+                return postings, f"ats:{detected_ats}"
+        except Exception as exc:
+            log.warning("Custom ATS route %s failed for %s, falling back to generic HTML: %s", detected_ats, url, exc)
+
+    # Generic HTML + JSON-LD JobPosting fallback
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    resp = await client.get(url, headers=headers, follow_redirects=True, timeout=22.0)
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code} from {urlparse(url).netloc}")
+    soup = BeautifulSoup(resp.text, "lxml")
+
+    jsonld = _extract_jsonld_jobs(soup, url, name, slug)
+    if jsonld:
+        return jsonld, "jsonld"
+    anchors = _extract_anchor_jobs(soup, url, name, slug)
+    return anchors, "generic_html"

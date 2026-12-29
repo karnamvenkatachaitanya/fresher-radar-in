@@ -1,0 +1,10 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/.venv/
+backend/__pycache__/
+backend/data/fresher_radar.db*
+.env
+**/.env
+*.log
+.git/
