@@ -459,7 +459,7 @@ export default function JobDrawer({ jobId, onClose, onChanged, onGoProfile }: Jo
             <div className="text-xs text-[#7A766E]">
               {job.is_direct_ats
                 ? 'Direct link to company’s official ATS portal.'
-                : 'Public Unstop opportunity link — verify details before applying.'}
+                : `Public ${job.source.charAt(0).toUpperCase() + job.source.slice(1)} opportunity link — verify details before applying.`}
             </div>
             <div className="inline-flex items-stretch rounded-full overflow-hidden bg-[#1A442F] text-[#FFFEFA] shadow-sm shrink-0">
               <a

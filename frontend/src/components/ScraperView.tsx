@@ -225,22 +225,62 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
     }
   }
 
+  function buildSubmissionIssueUrl(name: string, url: string, domain: 'IT' | 'Non-IT', tag: string): string {
+    const title = `[Career Page] ${name.trim()}`;
+    const body = [
+      `Company: ${name.trim()}`,
+      `URL: ${url.trim()}`,
+      `Domain: ${domain}`,
+      `Sector: ${tag.trim() || 'Community'}`,
+      '',
+      'Submitted from FresherRadar IN (auto-verified by GitHub Actions Career Page Agent).',
+    ].join('\n');
+    const params = new URLSearchParams({
+      title,
+      body,
+      labels: 'career-page-submission',
+    });
+    return `https://github.com/karnamvenkatachaitanya/fresher-radar-in/issues/new?${params.toString()}`;
+  }
+
   async function handleAddCustom(e: React.FormEvent) {
     e.preventDefault();
     setFormMsg(null);
+    const submittedName = newName.trim();
+    const submittedUrl = newUrl.trim();
+    const submittedDomain = newDomain;
+    const submittedTag = newTag.trim() || 'Community';
     try {
       const created = await api.addCustomSource({
-        name: newName,
-        url: newUrl,
-        tag: newTag,
-        domain: newDomain,
+        name: submittedName,
+        url: submittedUrl,
+        tag: submittedTag,
+        domain: submittedDomain,
         ats_hint: newAts,
       });
       setNewName('');
       setNewUrl('');
+
+      if (isStatic) {
+        const issueUrl = buildSubmissionIssueUrl(submittedName, submittedUrl, submittedDomain, submittedTag);
+        setFormMsg({
+          type: 'ok',
+          text: `Saved "${created.data.name}" locally (${created.data.detected_ats}). Click "Verify & Submit to Database" below — our automated agent verifies if it is a real career page (skips if not) and adds it to our shared 12-hour scraper!`,
+        });
+        setActionBanner({
+          type: 'info',
+          text: `Ready to verify "${submittedName}" for everyone in our database? Our agent automatically checks if the URL is a real career page before adding it.`,
+          linkUrl: issueUrl,
+          linkLabel: 'Verify & Submit to Shared DB',
+        });
+        await loadAll();
+        onRefreshGlobal();
+        return;
+      }
+
       setFormMsg({
         type: 'ok',
-        text: `Added "${created.data.name}" (detected: ${created.data.detected_ats}). Scraping now...`,
+        text: `Verified & added "${created.data.name}" (detected: ${created.data.detected_ats}). Scraping now...`,
       });
       await loadAll();
       setScrapingId(created.data.id);
@@ -254,7 +294,7 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
     } catch (err) {
       setFormMsg({
         type: 'err',
-        text: err instanceof Error ? err.message : 'Failed to add career page.',
+        text: err instanceof Error ? err.message : 'Failed to verify career page.',
       });
     } finally {
       setScrapingId(null);
@@ -444,16 +484,24 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
         </div>
       )}
 
-      {/* Row 2: Add Your Own Custom Career Page (local mode only) */}
-      {!isStatic && (
+      {/* Row 2: Add Your Own Career Page (Available in BOTH Public & Local Mode) */}
       <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 shadow-sm p-5 space-y-4">
-        <div>
-          <h3 className="text-base font-bold text-[#141414] flex items-center gap-2">
-            <Link2 className="w-4 h-4 text-[#1A5D47]" /> Add Your Own Career Page
-          </h3>
-          <p className="text-xs text-[#7A766E]">
-            Paste ANY company’s career portal URL. FresherRadar auto-detects Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Keka, Zoho, or Freshteam — or scrapes JSON-LD / HTML job links automatically!
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 className="text-base font-bold text-[#141414] flex items-center gap-2">
+              <Link2 className="w-4 h-4 text-[#1A5D47]" /> Add a Career Page
+            </h3>
+            <p className="text-xs text-[#7A766E]">
+              {isStatic
+                ? 'Paste any company career page or ATS link. Our automated verification agent checks if it is a real career page (skips non-career links automatically) and adds verified pages to our shared database scraped every 12 hours.'
+                : 'Paste ANY company’s career portal URL. Our verification agent checks if it is a real career page, auto-detects Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Keka, Zoho, or Freshteam — or scrapes JSON-LD / HTML job links automatically!'}
+            </p>
+          </div>
+          {isStatic && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E8F6EE] text-[#14533C] font-mono text-[10px] font-bold shrink-0">
+              ● Agent Auto-Verified
+            </span>
+          )}
         </div>
 
         <form onSubmit={handleAddCustom} className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
@@ -493,7 +541,7 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
             disabled={scrapingId !== null}
             className="md:col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#1A442F] text-white text-xs font-bold hover:bg-[#103020] disabled:opacity-50 transition"
           >
-            <Plus className="w-4 h-4" /> Add &amp; Scrape
+            <Plus className="w-4 h-4" /> {isStatic ? 'Verify & Add' : 'Add & Scrape'}
           </button>
         </form>
 
@@ -540,18 +588,29 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    onClick={() => handleScrapeOne(src.id, src.name)}
-                    disabled={scrapingId === src.id}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B120E] text-white text-xs font-semibold hover:bg-[#1A442F] disabled:opacity-50 transition"
-                  >
-                    {scrapingId === src.id ? (
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Play className="w-3 h-3" />
-                    )}
-                    Scrape
-                  </button>
+                  {isStatic ? (
+                    <a
+                      href={buildSubmissionIssueUrl(src.name, src.url, src.domain, src.tag || 'Community')}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1A442F] text-white text-xs font-semibold hover:bg-[#103020] transition"
+                    >
+                      <ExternalLink className="w-3 h-3" /> Submit for Auto-Verify
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => handleScrapeOne(src.id, src.name)}
+                      disabled={scrapingId === src.id}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B120E] text-white text-xs font-semibold hover:bg-[#1A442F] disabled:opacity-50 transition"
+                    >
+                      {scrapingId === src.id ? (
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Play className="w-3 h-3" />
+                      )}
+                      Scrape
+                    </button>
+                  )}
                   <button
                     onClick={() => handleDeleteCustom(src.id)}
                     className="p-1.5 rounded-lg border border-[#141414]/12 text-slate-400 hover:text-rose-600 hover:border-rose-200"
@@ -565,7 +624,6 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
           </div>
         )}
       </div>
-      )}
 
       {/* Row 3: Manual Multi-Source Scrape Triggers (local mode only) */}
       {!isStatic && (

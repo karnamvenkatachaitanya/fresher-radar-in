@@ -1,0 +1,93 @@
+name: Verify Submitted Career Page
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  verify:
+    if: contains(github.event.issue.labels.*.name, 'career-page-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Career Page Verification Agent
+        id: agent
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          cd backend
+          python -m scripts.verify_submit_source
+
+      - name: Commit verified source & trigger immediate scrape
+        if: steps.agent.outputs.accepted == 'true'
+        env:
+          COMPANY_NAME: ${{ steps.agent.outputs.company_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/community_sources.yaml
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified community career page: ${COMPANY_NAME}"
+            git push origin main
+          fi
+
+      - name: Dispatch Scrape & Deploy workflow
+        if: steps.agent.outputs.accepted == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'scrape.yml',
+              ref: 'main',
+            });
+
+      - name: Comment result, label & close issue
+        uses: actions/github-script@v7
+        env:
+          COMMENT_BODY: ${{ steps.agent.outputs.comment }}
+          RESULT_LABEL: ${{ steps.agent.outputs.label }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const label = process.env.RESULT_LABEL || 'reviewed';
+            const body = process.env.COMMENT_BODY || 'Verification completed.';
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: label,
+                color: label === 'verified-added' ? '1A5D47' : label === 'duplicate' ? '6B4E08' : 'A12B1C',
+              });
+            } catch (_) {
+              // label already exists
+            }
+
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [label] });
+            await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            await github.rest.issues.update({ owner, repo, issue_number, state: 'closed' });

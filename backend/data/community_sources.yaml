@@ -1,0 +1,5 @@
+# Verified community-submitted career pages.
+# Managed automatically by .github/workflows/verify-career-page.yml
+# Each entry is verified by backend/app/fetchers/generic_career.py:verify_career_page()
+# before being added and scraped every 12 hours (11:00 AM & 11:00 PM IST).
+sources: []

@@ -694,15 +694,66 @@ export const staticApi = {
   },
   addCustomSource: async (payload: { name: string; url: string; tag: string; domain: 'IT' | 'Non-IT'; ats_hint: string }) => {
     const d = await loadAll();
+    const cleanUrl = payload.url.trim();
+    const cleanName = payload.name.trim();
     const list = readJson<CustomSource[]>(STORAGE_CUSTOM, d.customSources);
+
+    // Client-side pre-validation before saving or sending to verification agent
+    let parsed: URL;
+    try {
+      parsed = new URL(cleanUrl);
+    } catch {
+      throw new Error('Please enter a valid http:// or https:// career page URL.');
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol)) {
+      throw new Error('Only http:// or https:// URLs are allowed.');
+    }
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    const blocked = [
+      'youtube.com', 'youtu.be', 'instagram.com', 'facebook.com', 'twitter.com', 'x.com',
+      'tiktok.com', 'reddit.com', 'wikipedia.org', 'pinterest.com', 'medium.com',
+      'amazon.in', 'amazon.com', 'flipkart.com', 'netflix.com', 'spotify.com',
+      'whatsapp.com', 't.me', 'telegram.org', 'docs.google.com', 'drive.google.com',
+    ];
+    if (blocked.some((b) => host === b || host.endsWith(`.${b}`))) {
+      throw new Error(`Skipped — ${host} is not a company career page.`);
+    }
+    const norm = `${host}${parsed.pathname.replace(/\/+$/, '').toLowerCase()}`;
+    const dupLocal = list.find((s) => {
+      try {
+        const u = new URL(s.url);
+        return `${u.hostname.toLowerCase().replace(/^www\./, '')}${u.pathname.replace(/\/+$/, '').toLowerCase()}` === norm;
+      } catch {
+        return false;
+      }
+    });
+    if (dupLocal) {
+      throw new Error(`This career page is already in your list (${dupLocal.name}).`);
+    }
+
+    const atsPatterns: [string, RegExp][] = [
+      ['ats:greenhouse', /greenhouse\.io/i],
+      ['ats:lever', /lever\.co/i],
+      ['ats:ashby', /ashbyhq\.com/i],
+      ['ats:smartrecruiters', /smartrecruiters\.com/i],
+      ['ats:workable', /workable\.com/i],
+      ['ats:workday', /myworkdayjobs\.com/i],
+      ['ats:keka', /\.keka\.com/i],
+      ['ats:zoho_recruit', /zohorecruit\./i],
+      ['ats:freshteam', /\.freshteam\.com/i],
+    ];
+    const matchedAts = atsPatterns.find(([, re]) => re.test(cleanUrl))?.[0];
+    const looksCareerPath = /\/(?:career|careers|jobs?|openings?|vacanc(?:y|ies)|opportunities|hiring|join-us|join|work-with-us|positions?|campus|internships?|recruitment)(?:[/?#\-_]|$)/i.test(parsed.pathname);
+    const detected = matchedAts || (looksCareerPath ? 'pending-verification' : 'needs-check');
+
     const created: CustomSource = {
       id: Date.now(),
-      name: payload.name,
-      url: payload.url,
-      tag: payload.tag || 'Custom',
+      name: cleanName,
+      url: cleanUrl,
+      tag: payload.tag.trim() || 'Community',
       domain: payload.domain,
       ats_hint: payload.ats_hint,
-      detected_ats: 'saved-for-next-sync',
+      detected_ats: detected,
       enabled: 1,
       last_scraped_at: null,
       last_count: 0,

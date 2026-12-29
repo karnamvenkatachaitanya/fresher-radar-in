@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.db import DB_PATH, get_conn, init_db, row_to_job_dict, upsert_job
-from app.fetchers.generic_career import detect_ats_from_url, fetch_custom_career_page
+from app.fetchers.generic_career import detect_ats_from_url, fetch_custom_career_page, verify_career_page
 from app.http import make_client
 from app.models import ApplicationStage
 from app.services.ghost import (
@@ -921,22 +921,41 @@ def list_custom_sources():
 
 
 @app.post("/api/custom-sources")
-def add_custom_source(payload: CustomSourceCreate):
-    detected, _ = detect_ats_from_url(payload.url)
-    now_iso = datetime.now(UTC).isoformat()
+async def add_custom_source(payload: CustomSourceCreate):
+    clean_url = payload.url.strip()
+    clean_name = payload.name.strip()
     with get_conn(DB_PATH) as conn:
-        existing = conn.execute("SELECT id FROM custom_sources WHERE url = ?", (payload.url,)).fetchone()
+        existing = conn.execute("SELECT id FROM custom_sources WHERE url = ?", (clean_url,)).fetchone()
         if existing:
             raise HTTPException(status_code=409, detail="This career page URL is already added.")
+
+    async with make_client(delay=0.2, backoff=0.4, timeout=20.0) as client:
+        verdict = await verify_career_page(
+            client,
+            name=clean_name,
+            url=clean_url,
+            ats_hint=payload.ats_hint,
+        )
+    if not verdict["is_career_page"]:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Skipped — not verified as a career page: {verdict['reason']}",
+        )
+
+    detected = str(verdict["detected_ats"] or detect_ats_from_url(clean_url)[0])
+    now_iso = datetime.now(UTC).isoformat()
+    with get_conn(DB_PATH) as conn:
         cur = conn.execute(
             """
             INSERT INTO custom_sources (name, url, tag, domain, ats_hint, detected_ats, enabled, created_at)
             VALUES (?, ?, ?, ?, ?, ?, 1, ?)
             """,
-            (payload.name.strip(), payload.url.strip(), payload.tag.strip() or "Custom", payload.domain, payload.ats_hint, detected, now_iso),
+            (clean_name, clean_url, payload.tag.strip() or "Custom", payload.domain, payload.ats_hint, detected, now_iso),
         )
         row = conn.execute("SELECT * FROM custom_sources WHERE id = ?", (cur.lastrowid,)).fetchone()
-    return {"data": dict(row)}
+    out = dict(row)
+    out["verification"] = verdict
+    return {"data": out}
 
 
 @app.post("/api/custom-sources/{source_id}/scrape")
