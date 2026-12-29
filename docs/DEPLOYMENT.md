@@ -39,7 +39,29 @@ Compatible with any Docker host (Render, Koyeb, Railway, Fly.io, VPS, or Hugging
 
 ---
 
-## 3. Free Hugging Face Static Space Deployment
+## 3. GitHub Pages + Custom Subdomain (`careers.chaitanya.qzz.io`)
+
+This repository is pre-configured for **free GitHub Pages hosting** with automatic **11:00 AM & 11:00 PM IST** refreshes via [.github/workflows/scrape.yml](../.github/workflows/scrape.yml) and [CNAME](../frontend/public/CNAME).
+
+### Step 1 — DNS Record (at your `chaitanya.qzz.io` DNS provider)
+Add this DNS record:
+
+| Type | Name / Host | Target / Value | Proxy / TTL |
+| :--- | :--- | :--- | :--- |
+| `CNAME` | `careers` | `karnamvenkatachaitanya.github.io` | DNS only (gray cloud if Cloudflare) / Auto |
+
+### Step 2 — GitHub Repository Settings
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Under **Custom domain**, enter `careers.chaitanya.qzz.io` (auto-detected from `dist/CNAME` after first workflow run).
+4. Once DNS propagates, check **Enforce HTTPS**.
+
+### Step 3 — Automatic Updates
+Every day at **11:00 AM & 11:00 PM IST** (and on every push to `main` or manual click under **Actions → Scrape & Deploy GitHub Pages → Run workflow**), GitHub Actions scrapes fresh IT & Non-IT jobs, exports `static-data/*.json`, builds `frontend/dist/`, and redeploys live.
+
+---
+
+## 4. Free Hugging Face Static Space Deployment
 
 Because free Hugging Face accounts host Static Spaces (no server backend), export your latest SQLite snapshot into JSON and build with `VITE_STATIC_MODE=true`:
 
