@@ -22,6 +22,7 @@ import { api } from '../services/api';
 import { inferWorkMode, shareJob } from '../services/shareFormatter';
 import type { AIAdvice, ApplicationStage, Job } from '../types';
 import { CATEGORY_LABELS, FitScoreBadge, GhostBadge, RoleBadge, SourceBadge, WorkModeBadge } from './badges';
+import RoleOverview from './RoleOverview';
 
 interface JobDrawerProps {
   jobId: string | null;
@@ -397,9 +398,7 @@ export default function JobDrawer({ jobId, onClose, onChanged, onGoProfile }: Jo
               {/* Description */}
               <div>
                 <h3 className="text-sm font-bold text-[#141414] mb-2">Role Overview</h3>
-                <div className="p-4 rounded-xl bg-[#F6F4EE] border border-[#141414]/10 text-sm text-[#3D3A34] leading-relaxed whitespace-pre-wrap">
-                  {job.description || 'Visit the official career page for the complete job description.'}
-                </div>
+                <RoleOverview description={job.description} />
               </div>
 
               {/* Tracker Controls */}

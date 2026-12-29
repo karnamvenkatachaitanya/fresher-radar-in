@@ -41,10 +41,26 @@ def get_fetcher(company: Company) -> FetchFn | None:
     return FETCHERS.get(company.ats)
 
 
+_BLOCK_BREAK_RE = re.compile(r"</?(?:p|div|h[1-6]|br|tr|section|article)\b[^>]*>", re.IGNORECASE)
+_LI_OPEN_RE = re.compile(r"<li\b[^>]*>", re.IGNORECASE)
+
+
 def strip_html(raw: str | None) -> str:
     if not raw:
         return ""
-    return _WS_RE.sub(" ", unescape(_HTML_TAG_RE.sub(" ", raw))).strip()
+    text = raw
+    # Unescape twice to handle double-escaped ATS HTML (e.g. Greenhouse &lt;p&gt;...&amp;nbsp;)
+    for _ in range(2):
+        un = unescape(text)
+        if un == text:
+            break
+        text = un
+    text = _LI_OPEN_RE.sub("\n• ", text)
+    text = _BLOCK_BREAK_RE.sub("\n", text)
+    text = _HTML_TAG_RE.sub(" ", text)
+    text = unescape(text).replace("\xa0", " ")
+    lines = [_WS_RE.sub(" ", ln).strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln).strip()
 
 
 def parse_iso_date(value: Any) -> date | None:
