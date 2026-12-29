@@ -1,7 +1,10 @@
 import React from 'react';
 import {
   AlertTriangle,
+  Building2,
   CheckCircle2,
+  Globe,
+  Laptop,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
@@ -53,6 +56,32 @@ export function RoleBadge({ role }: { role: string }) {
   return (
     <span className="inline-flex items-center px-2 py-0.5 rounded-full font-mono text-[10px] font-medium tracking-wide bg-[#F2EFE8] text-[#4A4741] border border-[#E2DDD2]">
       {ROLE_LABELS[role] || role}
+    </span>
+  );
+}
+
+export function WorkModeBadge({ mode }: { mode: 'remote' | 'hybrid' | 'onsite' | null }) {
+  if (!mode) return null;
+  if (mode === 'remote') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-[#E6F5EC] text-[#14533C] border border-[#B6E0C6]">
+        <Globe className="w-2.5 h-2.5" />
+        Remote
+      </span>
+    );
+  }
+  if (mode === 'hybrid') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold bg-[#EEF3F8] text-[#1D3557] border border-[#CBD8E6]">
+        <Laptop className="w-2.5 h-2.5" />
+        Hybrid
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] font-medium bg-[#F4F1EA] text-[#5C5850] border border-[#E2DDD2]">
+      <Building2 className="w-2.5 h-2.5" />
+      Onsite
     </span>
   );
 }

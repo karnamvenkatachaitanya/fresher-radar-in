@@ -96,6 +96,65 @@ export async function shareJob(job: Job): Promise<'shared' | 'copied'> {
 }
 
 /**
+ * Infer clean work mode from structured fields or explicit location/title text.
+ * Returns null if the posting genuinely does not specify remote/hybrid/onsite.
+ */
+export function inferWorkMode(job: Job): 'remote' | 'hybrid' | 'onsite' | null {
+  const wm = (job.work_mode || '').toLowerCase();
+  if (wm === 'remote' || wm === 'hybrid' || wm === 'onsite') return wm;
+  if (job.is_remote) return 'remote';
+
+  const loc = (job.locations || []).join(' ').toLowerCase();
+  const title = (job.title || '').toLowerCase();
+  const combined = `${title} ${loc}`;
+
+  if (/\b(?:remote|work from home|wfh)\b/.test(combined)) return 'remote';
+  if (/\bhybrid\b/.test(combined)) return 'hybrid';
+  if (/\b(?:on[- ]?site|in[- ]?office|work from office|wfo)\b/.test(combined)) return 'onsite';
+
+  const descHead = (job.description || '').slice(0, 350).toLowerCase();
+  if (/\b(?:100% remote|fully remote|work from home)\b/.test(descHead)) return 'remote';
+  if (/\bhybrid\b/.test(descHead)) return 'hybrid';
+  if (/\b(?:on[- ]?site|in[- ]?office|work from office)\b/.test(descHead)) return 'onsite';
+
+  return null;
+}
+
+/**
+ * Format location cleanly without awkward mid-word truncation.
+ */
+export function formatLocationShort(job: Job): { primary: string; extra: number; full: string } {
+  const list = (job.locations || []).map((l) => l.trim()).filter(Boolean);
+  if (list.length === 0) {
+    return job.is_remote
+      ? { primary: 'Remote, India', extra: 0, full: 'Remote, India' }
+      : { primary: 'India', extra: 0, full: 'India' };
+  }
+  const primary = list[0].replace(/,\s*India$/i, '').trim() || list[0];
+  return { primary, extra: Math.max(0, list.length - 1), full: list.join(', ') };
+}
+
+const SENIOR_TITLE_RE =
+  /\b(?:head of|vp\b|vice president|director|distinguished|principal|staff engineer|staff software|staff developer|senior\b|sr\.?\s|chief\b|avp\b|general manager|senior manager|regional manager|finance controller|architect\b|lead engineer|tech lead|engineering lead|team lead|country head|founding engineer)\b/i;
+
+const EARLY_ALLOW_RE = /\b(?:intern|internship|trainee|apprentice|fresher|new grad|graduate|undergrad|campus)\b/i;
+
+/**
+ * Exclude senior/executive roles from curated fresher/early-career collections.
+ */
+export function isEarlyCareerRole(job: Job): boolean {
+  if (EARLY_ALLOW_RE.test(job.title || '')) return true;
+  if (job.role_type === 'internship' || job.role_type === 'fresher' || job.role_type === 'graduate' || job.role_type === 'undergrad' || job.role_type === 'apprentice') {
+    if (SENIOR_TITLE_RE.test(job.title || '')) return false;
+    if (job.experience_min !== null && job.experience_min >= 3) return false;
+    return true;
+  }
+  if (SENIOR_TITLE_RE.test(job.title || '')) return false;
+  if (job.experience_min !== null && job.experience_min >= 3) return false;
+  return true;
+}
+
+/**
  * Annualize INR salary/stipend for apples-to-apples "High Pay" ranking.
  */
 export function annualizeSalaryINR(job: Job): number {

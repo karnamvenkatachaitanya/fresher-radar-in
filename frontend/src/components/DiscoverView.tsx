@@ -25,6 +25,9 @@ import { hasConfiguredProfile } from '../services/staticEngine';
 import type { Facets, HealthSummary, Job, RecommendationsData } from '../types';
 import {
   annualizeSalaryINR,
+  formatLocationShort,
+  inferWorkMode,
+  isEarlyCareerRole,
   isTopMNC,
   isTopStartup,
   shareJob,
@@ -36,6 +39,7 @@ import {
   GhostBadge,
   RoleBadge,
   SourceBadge,
+  WorkModeBadge,
 } from './badges';
 
 interface DiscoverViewProps {
@@ -91,6 +95,7 @@ export default function DiscoverView({
   const [activeSection, setActiveSection] = useState<SectionKey | 'all'>('all');
 
   const resultsRef = useRef<HTMLElement | null>(null);
+  const debounceRef = useRef<number | null>(null);
 
   const [query, setQuery] = useState<JobQuery>({
     q: '',
@@ -105,7 +110,7 @@ export default function DiscoverView({
     company_tag: '',
     work_mode: '',
     ghost_filter: '',
-    sort: 'fit',
+    sort: 'newest',
     limit: 60,
   });
 
@@ -140,7 +145,7 @@ export default function DiscoverView({
           setTotal(res.meta.total);
         })
         .finally(() => active && setLoading(false));
-    }, 120);
+    }, 80);
     return () => {
       active = false;
       clearTimeout(timer);
@@ -149,21 +154,45 @@ export default function DiscoverView({
 
   // Keep live typing synced directly into query.q so search ALWAYS responds immediately
   useEffect(() => {
-    const t = setTimeout(() => {
-      setQuery((prev) => (prev.q === searchInput ? prev : { ...prev, q: searchInput }));
+    if (debounceRef.current) window.clearTimeout(debounceRef.current);
+    debounceRef.current = window.setTimeout(() => {
+      const clean = searchInput.trim();
+      setQuery((prev) => (prev.q === clean ? prev : { ...prev, q: clean }));
     }, 180);
-    return () => clearTimeout(t);
+    return () => {
+      if (debounceRef.current) window.clearTimeout(debounceRef.current);
+    };
   }, [searchInput]);
 
   function scrollToResults() {
     setTimeout(() => {
       resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
+    }, 60);
   }
 
-  function runInstantSearch() {
+  function runInstantSearch(e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    if (debounceRef.current) window.clearTimeout(debounceRef.current);
+    const clean = searchInput.trim();
     setAiNote(null);
-    setQuery((prev) => ({ ...prev, q: searchInput }));
+    setActiveSection('all');
+    setQuery((prev) => ({ ...prev, q: clean }));
+    if (clean) scrollToResults();
+  }
+
+  function applyQuickChip(chip: { q?: string; work_mode?: string; role_type?: string; location?: string }) {
+    if (debounceRef.current) window.clearTimeout(debounceRef.current);
+    setAiNote(null);
+    setActiveSection('all');
+    if (chip.q !== undefined) setSearchInput(chip.q);
+    else setSearchInput('');
+    setQuery((prev) => ({
+      ...prev,
+      q: chip.q || '',
+      work_mode: chip.work_mode || '',
+      role_type: chip.role_type || '',
+      location: chip.location || '',
+    }));
     scrollToResults();
   }
 
@@ -236,6 +265,7 @@ export default function DiscoverView({
   }
 
   function resetFilters() {
+    if (debounceRef.current) window.clearTimeout(debounceRef.current);
     setSearchInput('');
     setAiNote(null);
     setQuery({
@@ -251,7 +281,7 @@ export default function DiscoverView({
       company_tag: '',
       work_mode: '',
       ghost_filter: '',
-      sort: 'fit',
+      sort: hasProfile ? 'fit' : 'newest',
       limit: 60,
     });
   }
@@ -274,34 +304,37 @@ export default function DiscoverView({
   };
 
   const curated = useMemo(() => {
-    const clean = allPool.filter((j) => j.ghost_signal?.level !== 'likely');
-    const highPay = pickDiverse(
-      [...clean]
+    const cleanAll = allPool.filter((j) => j.ghost_signal?.level !== 'likely');
+    const earlyOnly = cleanAll.filter(isEarlyCareerRole);
+    const base = earlyOnly.length >= 12 ? earlyOnly : cleanAll;
+
+    const highPayEarly = pickDiverse(
+      [...base]
         .filter((j) => annualizeSalaryINR(j) > 0)
         .sort((a, b) => annualizeSalaryINR(b) - annualizeSalaryINR(a)),
       4
     );
     const bestRoles = pickDiverse(
-      [...clean].sort((a, b) => {
-        const sA = (a.match.score || 0) + (a.is_direct_ats ? 10 : 0) + (a.stipend_label ? 5 : 0) - Math.min(20, a.age_days * 0.3);
-        const sB = (b.match.score || 0) + (b.is_direct_ats ? 10 : 0) + (b.stipend_label ? 5 : 0) - Math.min(20, b.age_days * 0.3);
+      [...base].sort((a, b) => {
+        const sA = (a.match.score ?? 50) + (a.is_direct_ats ? 10 : 0) + (a.stipend_label ? 6 : 0) - Math.min(20, a.age_days * 0.4);
+        const sB = (b.match.score ?? 50) + (b.is_direct_ats ? 10 : 0) + (b.stipend_label ? 6 : 0) - Math.min(20, b.age_days * 0.4);
         return sB - sA;
       }),
       4
     );
     const topMncs = pickDiverse(
-      clean
+      base
         .filter(isTopMNC)
-        .sort((a, b) => (b.match.score || 0) + (b.is_direct_ats ? 8 : 0) - ((a.match.score || 0) + (a.is_direct_ats ? 8 : 0))),
+        .sort((a, b) => (b.match.score ?? 50) + (b.is_direct_ats ? 8 : 0) - a.age_days * 0.2 - ((a.match.score ?? 50) + (a.is_direct_ats ? 8 : 0) - b.age_days * 0.2)),
       4
     );
     const topStartups = pickDiverse(
-      clean
+      base
         .filter(isTopStartup)
-        .sort((a, b) => (b.match.score || 0) + (b.stipend_label ? 6 : 0) - ((a.match.score || 0) + (a.stipend_label ? 6 : 0))),
+        .sort((a, b) => (b.match.score ?? 50) + (b.stipend_label ? 6 : 0) - ((a.match.score ?? 50) + (a.stipend_label ? 6 : 0))),
       4
     );
-    return { highPay, bestRoles, topMncs, topStartups };
+    return { highPay: highPayEarly, bestRoles, topMncs, topStartups };
   }, [allPool]);
 
   const orderedPicks: { job: Job; tag: string; idx: string; tile: (typeof OBSIDIAN_TILES)[0] }[] = [];
@@ -330,9 +363,11 @@ export default function DiscoverView({
   const SplitApplyShare = ({
     job,
     variant = 'dark',
+    fullWidth = false,
   }: {
     job: Job;
     variant?: 'dark' | 'light';
+    fullWidth?: boolean;
   }) => {
     const isCopied = copiedId === job.id;
     const isDark = variant === 'dark';
@@ -341,7 +376,7 @@ export default function DiscoverView({
         className={`inline-flex items-stretch rounded-full overflow-hidden border ${
           isDark
             ? 'w-full bg-[#FFFEFA] border-white/10 text-[#141414]'
-            : 'bg-[#1A442F] border-[#1A442F] text-[#FFFEFA]'
+            : `${fullWidth ? 'w-full' : 'flex-1'} bg-[#1A442F] border-[#1A442F] text-[#FFFEFA]`
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -349,18 +384,18 @@ export default function DiscoverView({
           href={job.url}
           target="_blank"
           rel="noreferrer"
-          className={`flex-1 inline-flex items-center justify-center gap-1 font-bold transition ${
+          className={`flex-1 inline-flex items-center justify-center gap-1 font-bold transition whitespace-nowrap ${
             isDark
               ? 'py-2.5 px-3 text-xs hover:bg-[#E8F6EE]'
-              : 'py-2 px-3.5 text-xs hover:bg-[#103020]'
+              : 'py-2.5 px-3.5 text-xs hover:bg-[#103020]'
           }`}
         >
-          {isDark ? 'Apply Direct' : 'Apply'} <ArrowUpRight className="w-3.5 h-3.5" />
+          Apply Direct <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
         <span className={isDark ? 'w-[1px] bg-[#141414]/15' : 'w-[1px] bg-white/20'} />
         <button
           onClick={(e) => handleShare(e, job)}
-          className={`inline-flex items-center justify-center gap-1 px-3 font-bold text-xs transition shrink-0 ${
+          className={`inline-flex items-center justify-center gap-1 px-3.5 font-bold text-xs transition shrink-0 ${
             isCopied
               ? 'bg-[#2FD47A] text-[#04140B]'
               : isDark
@@ -389,11 +424,11 @@ export default function DiscoverView({
     return (
       <div className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${accentBadge}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${accentBadge}`}>
               {icon}
             </span>
-            <div>
+            <div className="min-w-0">
               <h3 className="font-sans font-bold tracking-[-0.025em] text-xl text-[#141414]">
                 {title}
               </h3>
@@ -403,51 +438,84 @@ export default function DiscoverView({
           <button
             onClick={() => {
               if (key === 'high_pay') setQuery((p) => ({ ...p, sort: 'salary' }));
-              else if (key === 'best_roles') setQuery((p) => ({ ...p, sort: 'fit' }));
+              else if (key === 'best_roles') setQuery((p) => ({ ...p, sort: hasProfile ? 'fit' : 'newest' }));
               else if (key === 'top_mncs') setQuery((p) => ({ ...p, company_tag: 'Big Tech' }));
               else if (key === 'top_startups') setQuery((p) => ({ ...p, source: 'instahyre' }));
               scrollToResults();
             }}
-            className="font-mono text-[11px] font-semibold text-[#1A5D47] hover:underline inline-flex items-center gap-1"
+            className="font-mono text-[11px] font-semibold text-[#1A5D47] hover:underline inline-flex items-center gap-1 shrink-0"
           >
             VIEW ALL <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {items.map((job) => (
-            <article
-              key={`${key}-${job.id}`}
-              onClick={() => onSelectJob(job.id)}
-              className="paper-card group rounded-[20px] p-4 cursor-pointer flex flex-col justify-between gap-3.5"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1">
-                    <DomainBadge domain={job.domain} />
+          {items.map((job) => {
+            const loc = formatLocationShort(job);
+            const wm = inferWorkMode(job);
+            return (
+              <article
+                key={`${key}-${job.id}`}
+                onClick={() => onSelectJob(job.id)}
+                className="paper-card group rounded-[22px] p-5 cursor-pointer flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  {/* Top meta badges */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <DomainBadge domain={job.domain} />
+                      <RoleBadge role={job.role_type} />
+                      <WorkModeBadge mode={wm} />
+                    </div>
+                    {hasProfile && job.match.score !== null && (
+                      <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
+                    )}
                   </div>
-                  <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold text-[#1A5D47] truncate">{job.company}</div>
-                  <h4 className="font-sans font-semibold text-[15px] leading-snug text-[#141414] group-hover:text-[#1A5D47] line-clamp-2 mt-0.5">
-                    {job.title}
-                  </h4>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] text-[#5C5850]">
-                  <span className="truncate max-w-[120px]">{(job.locations || ['India'])[0]}</span>
-                  {job.stipend_label && (
-                    <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-1.5 py-0.5 rounded-full">
-                      {job.stipend_label}
+
+                  {/* Company & Title */}
+                  <div>
+                    <div className="text-[11px] font-bold text-[#1A5D47] truncate">{job.company}</div>
+                    <h4 className="font-sans font-semibold text-[15px] leading-snug text-[#141414] group-hover:text-[#1A5D47] line-clamp-2 mt-0.5 min-h-[2.6em]">
+                      {job.title}
+                    </h4>
+                  </div>
+
+                  {/* Location + Pay + Age */}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[10px] text-[#5C5850]">
+                    <span className="inline-flex items-center gap-1 min-w-0 max-w-full" title={loc.full}>
+                      <MapPin className="w-3 h-3 text-[#1A5D47] shrink-0" />
+                      <span className="truncate">{loc.primary}</span>
+                      {loc.extra > 0 && (
+                        <span className="px-1 py-0 rounded bg-[#F2EFE8] text-[#5C5850] font-semibold shrink-0">
+                          +{loc.extra}
+                        </span>
+                      )}
                     </span>
-                  )}
+                    {job.stipend_label && (
+                      <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-2 py-0.5 rounded-full">
+                        {job.stipend_label}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <div className="pt-2.5 border-t border-dashed border-[#141414]/12">
-                <SplitApplyShare job={job} variant="light" />
-              </div>
-            </article>
-          ))}
+
+                {/* Source + Balanced Full-Width CTA */}
+                <div className="pt-3 border-t border-dashed border-[#141414]/12 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <SourceBadge
+                      source={job.source}
+                      isDirect={job.is_direct_ats}
+                      alsoSeenOn={job.also_seen_on}
+                    />
+                    <span className="font-mono text-[10px] text-[#8A867C] shrink-0">
+                      {job.age_days === 0 ? 'TODAY' : `${job.age_days}D`}
+                    </span>
+                  </div>
+                  <SplitApplyShare job={job} variant="light" fullWidth />
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     );
@@ -505,12 +573,15 @@ export default function DiscoverView({
 
           <p className="max-w-2xl mx-auto font-sans text-base sm:text-lg text-[#1A442F]/80 italic font-normal leading-relaxed">
             Every Indian internship, fresher &amp; graduate opening — pulled straight from
-            LinkedIn, Indeed, Naukri, Internshala, Unstop &amp; 243+ official company portals.
+            LinkedIn, Indeed, Naukri, Internshala, Unstop &amp; {health?.companies_enabled ?? 23}+ official company portals.
           </p>
 
-          {/* Glass Composer with Instant Search + Clear + AI Filter */}
+          {/* Glass Composer with Instant Form Submit + Clear + AI Filter */}
           <div className="max-w-3xl mx-auto pt-2">
-            <div className="glass-composer rounded-[22px] p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <form
+              onSubmit={runInstantSearch}
+              className="glass-composer rounded-[22px] p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+            >
               <div className="flex items-center gap-1 bg-white/5 rounded-2xl p-1 shrink-0">
                 {[
                   { k: '', l: 'All' },
@@ -519,6 +590,7 @@ export default function DiscoverView({
                 ].map((d) => (
                   <button
                     key={d.k}
+                    type="button"
                     onClick={() => setQuery({ ...query, domain: d.k })}
                     className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-semibold transition ${
                       (query.domain || '') === d.k
@@ -532,24 +604,25 @@ export default function DiscoverView({
               </div>
 
               <div className="relative flex-1 flex items-center">
-                <Search className="w-4 h-4 text-[#F4F1EA]/40 ml-2.5 shrink-0" />
+                <Search className="w-4 h-4 text-[#F4F1EA]/45 ml-2.5 shrink-0" />
                 <input
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') runInstantSearch();
-                  }}
-                  placeholder='Search "python", "google", "marketing", "bangalore"...'
-                  className="w-full bg-transparent px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/40 focus:outline-none"
+                  placeholder='Try "python", "remote", "marketing", "bengaluru"...'
+                  aria-label="Search jobs"
+                  className="w-full bg-transparent px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/45 focus:outline-none"
                 />
                 {searchInput && (
                   <button
+                    type="button"
                     onClick={() => {
+                      if (debounceRef.current) window.clearTimeout(debounceRef.current);
                       setSearchInput('');
+                      setAiNote(null);
                       setQuery((p) => ({ ...p, q: '' }));
                     }}
-                    className="p-1 text-[#F4F1EA]/50 hover:text-white mr-1"
+                    className="p-1 text-[#F4F1EA]/55 hover:text-white mr-1"
                     title="Clear search"
                   >
                     <X className="w-4 h-4" />
@@ -559,12 +632,13 @@ export default function DiscoverView({
 
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
-                  onClick={runInstantSearch}
-                  className="px-4 py-2.5 rounded-[14px] bg-white/10 hover:bg-white/20 text-[#F4F1EA] font-semibold text-[13px] transition"
+                  type="submit"
+                  className="px-4 py-2.5 rounded-[14px] bg-white/15 hover:bg-white/25 text-[#F4F1EA] font-semibold text-[13px] transition"
                 >
                   Search
                 </button>
                 <button
+                  type="button"
                   onClick={handleAiSearch}
                   disabled={aiParsing || !searchInput.trim()}
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[14px] bg-[#2FD47A] hover:brightness-110 text-[#04140B] font-bold text-[13px] disabled:opacity-50 transition"
@@ -573,29 +647,57 @@ export default function DiscoverView({
                   {aiParsing ? 'Thinking...' : 'AI Filter'}
                 </button>
               </div>
+            </form>
+
+            {/* Quick-Search Suggestion Chips */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#1A5D47]/70 mr-1">
+                Try:
+              </span>
+              {[
+                { label: 'Python', chip: { q: 'python' } },
+                { label: 'Remote', chip: { work_mode: 'remote' } },
+                { label: 'Hybrid', chip: { work_mode: 'hybrid' } },
+                { label: 'Data Analyst', chip: { q: 'data analyst' } },
+                { label: 'Marketing', chip: { q: 'marketing' } },
+                { label: 'Bengaluru', chip: { location: 'Bengaluru' } },
+                { label: 'Internships', chip: { role_type: 'internship' } },
+              ].map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => applyQuickChip(s.chip)}
+                  className="px-3 py-1 rounded-full bg-white/75 hover:bg-white border border-[#1A5D47]/15 hover:border-[#1A5D47] font-mono text-[10px] font-semibold text-[#1A442F] transition backdrop-blur-sm"
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              {aiNote && (
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A442F] text-[#A7F3D0] font-mono text-[11px]">
-                  <Sparkles className="w-3 h-3" /> {aiNote}
-                </span>
-              )}
-              {hasActiveFilter && !loading && (
-                <button
-                  onClick={scrollToResults}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 border border-[#1A5D47]/25 text-[#14533C] font-mono text-[11px] font-bold hover:bg-white transition"
-                >
-                  {total} MATCHING ROLES ↓
-                </button>
-              )}
-            </div>
+            {(aiNote || (hasActiveFilter && !loading)) && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                {aiNote && (
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A442F] text-[#A7F3D0] font-mono text-[11px]">
+                    <Sparkles className="w-3 h-3" /> {aiNote}
+                  </span>
+                )}
+                {hasActiveFilter && !loading && (
+                  <button
+                    type="button"
+                    onClick={scrollToResults}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#1A5D47]/30 text-[#14533C] font-mono text-[11px] font-bold shadow-sm hover:bg-[#E8F6EE] transition"
+                  >
+                    {total} MATCHING {total === 1 ? 'ROLE' : 'ROLES'} ↓
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* ===== 2. OBSIDIAN RADIAL TOP 5 PICKS (SHOWN ONLY WHEN PROFILE IS SET) ===== */}
-      {hasProfile && orderedPicks.length > 0 ? (
+      {/* ===== 2. OBSIDIAN RADIAL TOP 5 PICKS (SHOWN ONLY WHEN PROFILE IS SET & NOT SEARCHING) ===== */}
+      {!hasActiveFilter && (hasProfile && orderedPicks.length > 0 ? (
         <section className="bg-[#050505] text-[#F4F1EA] py-14 px-5 sm:px-8 border-y border-white/10">
           <div className="max-w-[1380px] mx-auto space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -692,10 +794,10 @@ export default function DiscoverView({
             </button>
           </div>
         </section>
-      )}
+      ))}
 
-      {/* ===== 3. CURATED SECTIONS: HIGH PAY, BEST ROLES, TOP MNCs, TOP STARTUPS ===== */}
-      {allPool.length > 0 && (
+      {/* ===== 3. CURATED SECTIONS: HIDDEN DURING ACTIVE SEARCH SO RESULTS APPEAR IMMEDIATELY ===== */}
+      {!hasActiveFilter && allPool.length > 0 && (
         <section className="max-w-[1380px] mx-auto px-5 sm:px-8 pt-12 space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#141414]/10 pb-4">
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1A5D47] font-semibold">
@@ -781,14 +883,25 @@ export default function DiscoverView({
             ))}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 flex-wrap">
             <select
-              value={query.sort || 'fit'}
+              value={query.work_mode || ''}
+              onChange={(e) => setQuery({ ...query, work_mode: e.target.value })}
+              className="px-3.5 py-1.5 rounded-full border border-[#141414]/15 bg-[#FFFEFA] text-xs font-semibold text-[#141414] focus:outline-none"
+            >
+              <option value="">Work Mode: All</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">Onsite</option>
+            </select>
+
+            <select
+              value={query.sort || (hasProfile ? 'fit' : 'newest')}
               onChange={(e) => setQuery({ ...query, sort: e.target.value })}
               className="px-3.5 py-1.5 rounded-full border border-[#141414]/15 bg-[#FFFEFA] text-xs font-semibold text-[#141414] focus:outline-none"
             >
-              <option value="fit">Sort: Best Fit</option>
               <option value="newest">Sort: Newest</option>
+              <option value="fit">{hasProfile ? 'Sort: Best Fit' : 'Sort: Best Fit (set profile)'}</option>
               <option value="salary">Sort: Highest Pay</option>
               <option value="trust">Sort: Most Trusted</option>
             </select>
@@ -886,14 +999,49 @@ export default function DiscoverView({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#7A766E]">
-          <span>
-            SHOWING {jobs.length} OF {total} OPEN OPPORTUNITIES
-            {query.q ? ` · QUERY "${query.q.toUpperCase()}"` : ''}
-            {query.domain ? ` · ${query.domain.toUpperCase()}` : ''}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[11px] font-semibold text-[#5C5850]">
+              {loading ? 'SEARCHING...' : `SHOWING ${jobs.length} OF ${total} OPEN ROLES`}
+            </span>
+            {query.q && (
+              <button
+                onClick={() => {
+                  setSearchInput('');
+                  setQuery((p) => ({ ...p, q: '' }));
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1A442F] text-[#F4F1EA] font-mono text-[10px] font-semibold"
+              >
+                &ldquo;{query.q}&rdquo; <X className="w-3 h-3" />
+              </button>
+            )}
+            {query.domain && (
+              <button
+                onClick={() => setQuery((p) => ({ ...p, domain: '' }))}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F6EE] text-[#14533C] font-mono text-[10px] font-semibold"
+              >
+                {query.domain} <X className="w-3 h-3" />
+              </button>
+            )}
+            {query.work_mode && (
+              <button
+                onClick={() => setQuery((p) => ({ ...p, work_mode: '' }))}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EEF3F8] text-[#1D3557] font-mono text-[10px] font-semibold uppercase"
+              >
+                {query.work_mode} <X className="w-3 h-3" />
+              </button>
+            )}
+            {query.location && (
+              <button
+                onClick={() => setQuery((p) => ({ ...p, location: '' }))}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F2EFE8] text-[#141414] font-mono text-[10px] font-semibold"
+              >
+                {query.location} <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
           {hasActiveFilter && (
-            <button onClick={resetFilters} className="text-[#1A5D47] font-semibold hover:underline">
+            <button onClick={resetFilters} className="font-mono text-[11px] text-[#1A5D47] font-bold hover:underline">
               RESET ALL FILTERS
             </button>
           )}
@@ -923,107 +1071,119 @@ export default function DiscoverView({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {jobs.map((job) => (
-              <article
-                key={job.id}
-                onClick={() => onSelectJob(job.id)}
-                className="paper-card group rounded-[22px] p-6 cursor-pointer flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <DomainBadge domain={job.domain} />
-                      <RoleBadge role={job.role_type} />
-                    </div>
-                    <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
-                  </div>
-
-                  <div>
-                    <div className="font-sans text-[12px] font-semibold text-[#1A5D47] truncate">
-                      {job.company}
-                      {job.company_tag ? (
-                        <span className="text-[#8A867C] font-normal"> · {job.company_tag}</span>
-                      ) : null}
-                    </div>
-                    <h3 className="font-sans font-semibold tracking-[-0.02em] text-[18px] leading-[1.25] text-[#141414] group-hover:text-[#1A5D47] transition mt-1 line-clamp-2">
-                      {job.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-[11px] text-[#5C5850]">
-                    <span className="inline-flex items-center gap-1 max-w-[170px] truncate">
-                      <MapPin className="w-3 h-3 text-[#1A5D47] shrink-0" />
-                      {(job.locations || ['India'])[0]}
-                    </span>
-                    {job.stipend_label && (
-                      <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-2 py-0.5 rounded-full">
-                        {job.stipend_label}
-                      </span>
-                    )}
-                    {job.eligible_batches.length > 0 && (
-                      <span className="inline-flex items-center gap-1">
-                        <GraduationCap className="w-3 h-3" />
-                        {job.eligible_batches.join('/')}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 text-[#8A867C]">
-                      <Clock className="w-3 h-3" />
-                      {job.age_days === 0 ? 'TODAY' : `${job.age_days}D`}
-                    </span>
-                  </div>
-
-                  {job.skills.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {job.skills.slice(0, 4).map((s) => {
-                        const matched = job.match.matched_skills.includes(s);
-                        return (
-                          <span
-                            key={s}
-                            className={`px-2 py-0.5 rounded-md font-mono text-[10px] ${
-                              matched
-                                ? 'bg-[#E6F5EC] text-[#14533C] font-semibold'
-                                : 'bg-[#F4F1EA] text-[#5C5850]'
-                            }`}
-                          >
-                            {matched ? '✓ ' : ''}
-                            {s}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-4 border-t border-dashed border-[#141414]/15 flex items-center justify-between gap-2">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <SourceBadge
-                      source={job.source}
-                      isDirect={job.is_direct_ats}
-                      alsoSeenOn={job.also_seen_on}
-                    />
-                    <GhostBadge signal={job.ghost_signal} />
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      onClick={(e) => toggleSave(e, job)}
-                      className={`p-2 rounded-full border transition ${
-                        job.application_stage
-                          ? 'bg-[#E8F6EE] border-[#2DC68F] text-[#14533C]'
-                          : 'border-[#141414]/15 text-[#5C5850] hover:border-[#1A5D47]'
-                      }`}
-                      title={job.application_stage ? `Saved (${job.application_stage})` : 'Save'}
-                    >
-                      {job.application_stage ? (
-                        <BookmarkCheck className="w-4 h-4" />
-                      ) : (
-                        <Bookmark className="w-4 h-4" />
+            {jobs.map((job) => {
+              const loc = formatLocationShort(job);
+              const wm = inferWorkMode(job);
+              return (
+                <article
+                  key={job.id}
+                  onClick={() => onSelectJob(job.id)}
+                  className="paper-card group rounded-[22px] p-6 cursor-pointer flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <DomainBadge domain={job.domain} />
+                        <RoleBadge role={job.role_type} />
+                        <WorkModeBadge mode={wm} />
+                      </div>
+                      {hasProfile && job.match.score !== null && (
+                        <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
                       )}
-                    </button>
-                    <SplitApplyShare job={job} variant="light" />
+                    </div>
+
+                    <div>
+                      <div className="font-sans text-[12px] font-semibold text-[#1A5D47] truncate">
+                        {job.company}
+                        {job.company_tag ? (
+                          <span className="text-[#8A867C] font-normal"> · {job.company_tag}</span>
+                        ) : null}
+                      </div>
+                      <h3 className="font-sans font-semibold tracking-[-0.02em] text-[18px] leading-[1.25] text-[#141414] group-hover:text-[#1A5D47] transition mt-1 line-clamp-2 min-h-[2.5em]">
+                        {job.title}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11px] text-[#5C5850]">
+                      <span className="inline-flex items-center gap-1 max-w-[180px]" title={loc.full}>
+                        <MapPin className="w-3 h-3 text-[#1A5D47] shrink-0" />
+                        <span className="truncate">{loc.primary}</span>
+                        {loc.extra > 0 && (
+                          <span className="px-1.5 py-0 rounded bg-[#F2EFE8] text-[#5C5850] text-[10px] font-semibold shrink-0">
+                            +{loc.extra}
+                          </span>
+                        )}
+                      </span>
+                      {job.stipend_label && (
+                        <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-2 py-0.5 rounded-full">
+                          {job.stipend_label}
+                        </span>
+                      )}
+                      {job.eligible_batches.length > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <GraduationCap className="w-3 h-3" />
+                          {job.eligible_batches.join('/')}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-[#8A867C]">
+                        <Clock className="w-3 h-3" />
+                        {job.age_days === 0 ? 'TODAY' : `${job.age_days}D`}
+                      </span>
+                    </div>
+
+                    {job.skills.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {job.skills.slice(0, 4).map((s) => {
+                          const matched = hasProfile && job.match.matched_skills.includes(s);
+                          return (
+                            <span
+                              key={s}
+                              className={`px-2 py-0.5 rounded-md font-mono text-[10px] ${
+                                matched
+                                  ? 'bg-[#E6F5EC] text-[#14533C] font-semibold'
+                                  : 'bg-[#F4F1EA] text-[#5C5850]'
+                              }`}
+                            >
+                              {matched ? '✓ ' : ''}
+                              {s}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                </div>
-              </article>
-            ))}
+
+                  <div className="pt-3.5 border-t border-dashed border-[#141414]/15 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <SourceBadge
+                        source={job.source}
+                        isDirect={job.is_direct_ats}
+                        alsoSeenOn={job.also_seen_on}
+                      />
+                      <GhostBadge signal={job.ghost_signal} />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={(e) => toggleSave(e, job)}
+                        className={`p-2.5 rounded-full border transition shrink-0 ${
+                          job.application_stage
+                            ? 'bg-[#E8F6EE] border-[#2DC68F] text-[#14533C]'
+                            : 'border-[#141414]/15 text-[#5C5850] hover:border-[#1A5D47]'
+                        }`}
+                        title={job.application_stage ? `Saved (${job.application_stage})` : 'Save role'}
+                      >
+                        {job.application_stage ? (
+                          <BookmarkCheck className="w-4 h-4" />
+                        ) : (
+                          <Bookmark className="w-4 h-4" />
+                        )}
+                      </button>
+                      <SplitApplyShare job={job} variant="light" fullWidth />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </section>

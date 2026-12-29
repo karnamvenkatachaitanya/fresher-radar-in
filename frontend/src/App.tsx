@@ -211,6 +211,10 @@ export default function App() {
         jobId={selectedJobId}
         onClose={() => setSelectedJobId(null)}
         onChanged={triggerRefresh}
+        onGoProfile={() => {
+          setSelectedJobId(null);
+          setTab('profile');
+        }}
       />
     </div>
   );

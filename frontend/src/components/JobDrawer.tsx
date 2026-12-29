@@ -19,14 +19,15 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../services/api';
-import { shareJob } from '../services/shareFormatter';
+import { inferWorkMode, shareJob } from '../services/shareFormatter';
 import type { AIAdvice, ApplicationStage, Job } from '../types';
-import { CATEGORY_LABELS, FitScoreBadge, GhostBadge, RoleBadge, SourceBadge } from './badges';
+import { CATEGORY_LABELS, FitScoreBadge, GhostBadge, RoleBadge, SourceBadge, WorkModeBadge } from './badges';
 
 interface JobDrawerProps {
   jobId: string | null;
   onClose: () => void;
   onChanged: () => void;
+  onGoProfile?: () => void;
 }
 
 const STAGES: { value: ApplicationStage; label: string }[] = [
@@ -39,7 +40,7 @@ const STAGES: { value: ApplicationStage; label: string }[] = [
   { value: 'ghosted', label: 'Ghosted' },
 ];
 
-export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps) {
+export default function JobDrawer({ jobId, onClose, onChanged, onGoProfile }: JobDrawerProps) {
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(false);
   const [stage, setStage] = useState<ApplicationStage>('saved');
@@ -146,7 +147,10 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
             <>
               {/* Quick stats */}
               <div className="flex items-center gap-2 flex-wrap">
-                <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
+                {job.match.score !== null && (
+                  <FitScoreBadge score={job.match.score} label={job.match.fit_label} />
+                )}
+                <WorkModeBadge mode={inferWorkMode(job)} />
                 <GhostBadge signal={job.ghost_signal} />
                 <SourceBadge source={job.source} isDirect={job.is_direct_ats} alsoSeenOn={job.also_seen_on} />
               </div>
@@ -210,65 +214,86 @@ export default function JobDrawer({ jobId, onClose, onChanged }: JobDrawerProps)
                 </div>
               )}
 
-              {/* Match Breakdown */}
-              <div className="p-4 rounded-xl border border-[#D6ECE0] bg-[#F0FAF4] space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-[#141414]">
-                    Deterministic Fit Analysis — {job.match.fit_label}
-                  </h3>
-                  <span className="text-lg font-extrabold text-[#1A5D47]">
-                    {job.match.score ?? '—'}%
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {Object.entries(job.match.breakdown || {}).map(([key, item]) => (
-                    <div key={key} className="bg-white rounded-lg p-2 border border-[#141414]/10">
-                      <div className="flex justify-between text-[11px] font-medium text-[#5C5850] mb-1">
-                        <span className="capitalize">{key.replace('_', ' ')}</span>
-                        <span>
-                          {item.score}/{item.max}
-                        </span>
-                      </div>
-                      <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-[#1A442F] rounded-full"
-                          style={{ width: `${Math.min(100, (item.score / item.max) * 100)}%` }}
-                        />
-                      </div>
+              {/* Match Breakdown — hidden fake score when no profile is configured */}
+              {job.match.score === null ? (
+                <div className="p-4 rounded-xl bg-[#07140D] text-[#F4F1EA] border border-[#2FD47A]/25 flex flex-wrap items-center justify-between gap-3">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="text-xs font-bold text-[#2FD47A] uppercase tracking-wider font-mono">
+                      Personalized Fit Score Locked
                     </div>
-                  ))}
-                </div>
-                {(job.match.matched_skills.length > 0 || job.match.missing_skills.length > 0) && (
-                  <div className="pt-1 space-y-2">
-                    {job.match.matched_skills.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-semibold text-[#14533C] mr-1">Matched:</span>
-                        {job.match.matched_skills.map((s) => (
-                          <span
-                            key={s}
-                            className="px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800"
-                          >
-                            ✓ {s}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    {job.match.missing_skills.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-semibold text-amber-700 mr-1">Skill Gaps:</span>
-                        {job.match.missing_skills.map((s) => (
-                          <span
-                            key={s}
-                            className="px-2 py-0.5 rounded-md text-xs font-medium bg-amber-100 text-amber-900"
-                          >
-                            + {s}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                    <p className="text-xs text-[#F4F1EA]/75">
+                      Set your skills, degree, or batch inside <strong>Profile</strong> (stored only in your browser) to unlock your exact match %.
+                    </p>
                   </div>
-                )}
-              </div>
+                  {onGoProfile && (
+                    <button
+                      onClick={onGoProfile}
+                      className="px-4 py-1.5 rounded-full bg-[#2FD47A] text-[#04140B] text-xs font-bold hover:brightness-110 transition shrink-0"
+                    >
+                      Update Profile →
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="p-4 rounded-xl border border-[#D6ECE0] bg-[#F0FAF4] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-bold text-[#141414]">
+                      Deterministic Fit Analysis — {job.match.fit_label}
+                    </h3>
+                    <span className="text-lg font-extrabold text-[#1A5D47]">
+                      {job.match.score}%
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    {Object.entries(job.match.breakdown || {}).map(([key, item]) => (
+                      <div key={key} className="bg-white rounded-lg p-2 border border-[#141414]/10">
+                        <div className="flex justify-between text-[11px] font-medium text-[#5C5850] mb-1">
+                          <span className="capitalize">{key.replace('_', ' ')}</span>
+                          <span>
+                            {item.score}/{item.max}
+                          </span>
+                        </div>
+                        <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#1A442F] rounded-full"
+                            style={{ width: `${Math.min(100, (item.score / item.max) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {(job.match.matched_skills.length > 0 || job.match.missing_skills.length > 0) && (
+                    <div className="pt-1 space-y-2">
+                      {job.match.matched_skills.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#14533C] mr-1">Matched:</span>
+                          {job.match.matched_skills.map((s) => (
+                            <span
+                              key={s}
+                              className="px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800"
+                            >
+                              ✓ {s}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {job.match.missing_skills.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-semibold text-amber-700 mr-1">Skill Gaps:</span>
+                          {job.match.missing_skills.map((s) => (
+                            <span
+                              key={s}
+                              className="px-2 py-0.5 rounded-md text-xs font-medium bg-amber-100 text-amber-900"
+                            >
+                              + {s}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* AI Career Coach */}
               <div className="p-4 rounded-xl border border-[#B6E0C6] bg-gradient-to-br from-[#E8F6EE] to-white space-y-3">

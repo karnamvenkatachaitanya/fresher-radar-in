@@ -16,6 +16,7 @@ import type {
 } from '../types';
 import type { JobQuery } from './api';
 import { extractTextFromResumeFile, parseResumeDetailsClient } from './browserResumeParser';
+import { inferWorkMode } from './shareFormatter';
 
 const STORAGE_PROFILE = 'fresher_radar_profile_v1';
 const STORAGE_APPS = 'fresher_radar_apps_v1';
@@ -281,6 +282,17 @@ function writeJson(key: string, val: unknown): void {
 }
 
 function computeClientMatch(profile: UserProfile, job: Job): Job['match'] {
+  if (!hasConfiguredProfile(profile)) {
+    return {
+      score: null,
+      fit_label: 'Set profile to score',
+      matched_skills: [],
+      missing_skills: [],
+      batch_match: false,
+      degree_match: false,
+      breakdown: {},
+    };
+  }
   const userLow = new Set((profile.skills || []).map((s) => s.toLowerCase()));
   const jobSkills = job.skills || [];
   const matched: string[] = [];
@@ -465,13 +477,24 @@ export const staticApi = {
     const d = await loadAll();
     let list = hydrateJobs(d.jobs);
     if (query.q?.trim()) {
+      const stopWords = new Set(['in', 'at', 'for', 'and', 'the', 'job', 'jobs', 'role', 'roles', 'of', 'to', 'with', 'or']);
       const tokens = query.q
         .trim()
         .toLowerCase()
-        .split(/\s+/)
-        .filter((t) => t.length >= 2 && !['in', 'at', 'for', 'and', 'the', 'job', 'jobs', 'role', 'roles'].includes(t));
+        .split(/[\s,]+/)
+        .map((t) => t.trim())
+        .filter((t) => t.length >= 1 && !stopWords.has(t));
       if (tokens.length > 0) {
+        const matchers = tokens.map((tk) => {
+          const escaped = tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          // Word-boundary match for very short terms (e.g. "ai", "c", "hr", "ml", "r") so they don't match inside "email"/"main"
+          if (tk.length <= 2 && /^[a-z0-9]+$/.test(tk)) {
+            return new RegExp(`\\b${escaped}\\b`, 'i');
+          }
+          return new RegExp(escaped, 'i');
+        });
         list = list.filter((j) => {
+          const mode = inferWorkMode(j) || '';
           const hay = [
             j.title,
             j.company,
@@ -480,13 +503,13 @@ export const staticApi = {
             j.role_type,
             j.domain,
             j.source,
+            mode,
+            j.is_remote ? 'remote wfh' : '',
             (j.locations || []).join(' '),
             j.skills.join(' '),
             (j.description || '').slice(0, 1500),
-          ]
-            .join(' ')
-            .toLowerCase();
-          return tokens.every((tk) => hay.includes(tk));
+          ].join(' ');
+          return matchers.every((re) => re.test(hay));
         });
       }
     }
@@ -497,13 +520,20 @@ export const staticApi = {
     if (query.location) list = list.filter((j) => (j.locations || []).join(' ').toLowerCase().includes(query.location!.toLowerCase()));
     if (query.batch) list = list.filter((j) => (j.eligible_batches || []).includes(Number(query.batch)));
     if (query.company_tag) list = list.filter((j) => j.company_tag === query.company_tag);
-    if (query.work_mode) list = list.filter((j) => j.work_mode === query.work_mode);
+    if (query.work_mode) list = list.filter((j) => inferWorkMode(j) === query.work_mode);
     if (query.ghost_filter === 'clean') list = list.filter((j) => j.ghost_signal.level === 'none');
     if (query.ghost_filter === 'warned') list = list.filter((j) => j.ghost_signal.level !== 'none');
 
     const sort = query.sort || 'fit';
-    if (sort === 'fit') list.sort((a, b) => (b.match.score || 0) - (a.match.score || 0) || a.age_days - b.age_days);
-    else if (sort === 'newest') list.sort((a, b) => (b.date_posted || b.first_seen || '').localeCompare(a.date_posted || a.first_seen || ''));
+    if (sort === 'fit') {
+      list.sort((a, b) => {
+        const diff = (b.match.score ?? -1) - (a.match.score ?? -1);
+        if (diff !== 0) return diff;
+        const trustDiff = (b.is_direct_ats ? 1 : 0) - (a.is_direct_ats ? 1 : 0);
+        if (trustDiff !== 0) return trustDiff;
+        return a.age_days - b.age_days;
+      });
+    } else if (sort === 'newest') list.sort((a, b) => (b.date_posted || b.first_seen || '').localeCompare(a.date_posted || a.first_seen || ''));
     else if (sort === 'salary') list.sort((a, b) => (b.salary_max || b.salary_min || 0) - (a.salary_max || a.salary_min || 0));
     else if (sort === 'trust') list.sort((a, b) => b.ghost_signal.trust_score - a.ghost_signal.trust_score);
 
