@@ -198,7 +198,9 @@ export default function App() {
             </span>
           </div>
           <div className="font-mono text-[11px] text-[#F4F1EA]/50">
-            Auto-scrapes 11:00 AM &amp; 11:00 PM IST · Local AI powered by Ollama (qwen3:4b)
+            {import.meta.env.VITE_STATIC_MODE === 'true'
+              ? 'Auto-updated 11:00 AM & 11:00 PM IST · Profiles stay private in your browser'
+              : 'Auto-scrapes 11:00 AM & 11:00 PM IST · Local AI powered by Ollama / Groq'}
           </div>
         </div>
       </footer>

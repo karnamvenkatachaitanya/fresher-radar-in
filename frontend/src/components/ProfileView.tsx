@@ -204,7 +204,7 @@ export default function ProfileView({ onSaved }: ProfileViewProps) {
             Student <span className="text-[#1A5D47]">Profile</span>
           </h1>
           <p className="text-sm text-[#5C5850] mt-2">
-            Upload your resume (PDF, DOCX, or TXT) to automatically extract your details, skills, degree, batch &amp; preferred cities — powering every fit score.
+            Upload your resume (PDF, DOCX, or TXT) to automatically extract your skills, degree, batch &amp; preferred cities — <strong>100% private to your own browser</strong> (never shared with other visitors).
           </p>
         </div>
         <button

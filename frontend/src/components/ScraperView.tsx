@@ -324,84 +324,128 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
         </div>
       )}
 
-      {/* Row 1: 12-Hour Scheduler + Ollama Status */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-gradient-to-br from-[#07140D] to-[#0E261B] text-white rounded-[22px] p-5 shadow-md flex flex-col justify-between gap-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2FD47A]">
-                <CalendarClock className="w-4 h-4" /> Automated 12-Hour Trigger
+      {/* Row 1: Public Freshness Banner OR Admin Scheduler + Ollama Status */}
+      {isStatic ? (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 bg-gradient-to-br from-[#07140D] to-[#0E261B] text-white rounded-[22px] p-6 shadow-md flex flex-col justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#2FD47A]">
+                <CalendarClock className="w-4 h-4" /> Public Career Portal Directory
               </div>
-              <h2 className="text-lg font-extrabold">
-                11:00 AM &amp; 11:00 PM IST Daily
+              <h2 className="text-xl font-extrabold">
+                Updated Twice Daily · 11:00 AM &amp; 11:00 PM IST
               </h2>
-              <p className="text-xs text-slate-300">
-                Automatically scrapes IT &amp; Non-IT roles from Unstop, Internshala, LinkedIn, Indeed, Naukri, Startups, Direct ATS, and all your custom career pages.
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Aggregating verified IT &amp; Non-IT internships, fresher openings, and graduate roles directly from official company career pages, Unstop, Internshala, LinkedIn, Indeed, Naukri, Glassdoor, and Instahyre.
               </p>
             </div>
-            <button
-              onClick={handleToggleScheduler}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
-                scheduler?.enabled
-                  ? 'bg-[#2DC68F]/20 text-emerald-300 border-emerald-400/40'
-                  : 'bg-[#4A4741] text-slate-300 border-slate-600'
-              }`}
-            >
-              {scheduler?.enabled ? '● Auto-Run ON' : '○ Auto-Run PAUSED'}
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs">
-            <div className="space-x-4 text-slate-300">
-              <span>
-                Next Run:{' '}
-                <strong className="text-white">{scheduler?.next_run_ist || 'Calculating...'}</strong>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs">
+              <div className="text-slate-300 font-mono text-[11px]">
+                <strong className="text-[#2FD47A]">{health?.open_jobs ?? 0}</strong> live roles ·{' '}
+                <strong className="text-white">{health?.distinct_sources ?? 0}</strong> platforms ·{' '}
+                <strong className="text-white">{health?.companies_enabled ?? 0}</strong> company boards
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2FD47A]/15 text-[#2FD47A] font-mono text-[11px] font-bold border border-[#2FD47A]/30">
+                ● Live · Free Forever
               </span>
-              {scheduler?.last_run_at && (
-                <span>
-                  Last: <strong className="text-emerald-300">{scheduler.last_run_at}</strong>
-                </span>
-              )}
             </div>
-            <button
-              onClick={handleRunScheduledNow}
-              disabled={runningNow}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#141414] font-bold hover:bg-emerald-400 disabled:opacity-50 transition"
-            >
-              <Play className="w-3.5 h-3.5" /> Run Full Cycle Now
-            </button>
+          </div>
+
+          <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 p-6 flex flex-col justify-between gap-3">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-[#E8F6EE] text-[#1A5D47] flex items-center justify-center">
+                <Bot className="w-5 h-5" />
+              </div>
+              <div className="text-sm font-bold text-[#141414]">Private Client-Side Profile</div>
+              <p className="text-xs text-[#5C5850] leading-relaxed">
+                Your resume, skills, saved jobs, and tracker stay strictly in <strong>your own browser</strong> — zero login required and zero data shared with anyone else.
+              </p>
+            </div>
+            <div className="font-mono text-[10px] text-[#1A5D47] font-semibold uppercase tracking-wider">
+              Optional BYOK Groq AI inside Profile
+            </div>
           </div>
         </div>
-
-        <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 p-5 flex flex-col justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                ollama?.available ? 'bg-[#E8F6EE] text-[#1A5D47]' : 'bg-slate-100 text-slate-400'
-              }`}
-            >
-              <Bot className="w-5 h-5" />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 bg-gradient-to-br from-[#07140D] to-[#0E261B] text-white rounded-[22px] p-5 shadow-md flex flex-col justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2FD47A]">
+                  <CalendarClock className="w-4 h-4" /> Automated 12-Hour Trigger
+                </div>
+                <h2 className="text-lg font-extrabold">
+                  11:00 AM &amp; 11:00 PM IST Daily
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Automatically scrapes IT &amp; Non-IT roles from Unstop, Internshala, LinkedIn, Indeed, Naukri, Startups, Direct ATS, and all your custom career pages.
+                </p>
+              </div>
+              <button
+                onClick={handleToggleScheduler}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                  scheduler?.enabled
+                    ? 'bg-[#2DC68F]/20 text-emerald-300 border-emerald-400/40'
+                    : 'bg-[#4A4741] text-slate-300 border-slate-600'
+                }`}
+              >
+                {scheduler?.enabled ? '● Auto-Run ON' : '○ Auto-Run PAUSED'}
+              </button>
             </div>
-            <div>
-              <div className="text-sm font-bold text-[#141414]">Local Ollama AI</div>
-              <div className="text-xs font-semibold text-[#14533C]">
-                {ollama?.available ? `Active · ${ollama.recommended_model}` : 'Offline'}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs">
+              <div className="space-x-4 text-slate-300">
+                <span>
+                  Next Run:{' '}
+                  <strong className="text-white">{scheduler?.next_run_ist || 'Calculating...'}</strong>
+                </span>
+                {scheduler?.last_run_at && (
+                  <span>
+                    Last: <strong className="text-emerald-300">{scheduler.last_run_at}</strong>
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={handleRunScheduledNow}
+                disabled={runningNow}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#141414] font-bold hover:bg-emerald-400 disabled:opacity-50 transition"
+              >
+                <Play className="w-3.5 h-3.5" /> Run Full Cycle Now
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 p-5 flex flex-col justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  ollama?.available ? 'bg-[#E8F6EE] text-[#1A5D47]' : 'bg-slate-100 text-slate-400'
+                }`}
+              >
+                <Bot className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-sm font-bold text-[#141414]">Local Ollama AI</div>
+                <div className="text-xs font-semibold text-[#14533C]">
+                  {ollama?.available ? `Active · ${ollama.recommended_model}` : 'Offline'}
+                </div>
               </div>
             </div>
-          </div>
-          <div className="text-xs text-[#5C5850] space-y-1">
-            {ollama?.available ? (
-              <>
-                <div>Models: {ollama.models.join(', ')}</div>
-                {ollama.embed_model && <div className="text-[#7A766E]">Embed: {ollama.embed_model}</div>}
-              </>
-            ) : (
-              <div>Run `ollama serve` to enable local AI Search &amp; Career Coach.</div>
-            )}
+            <div className="text-xs text-[#5C5850] space-y-1">
+              {ollama?.available ? (
+                <>
+                  <div>Models: {ollama.models.join(', ')}</div>
+                  {ollama.embed_model && <div className="text-[#7A766E]">Embed: {ollama.embed_model}</div>}
+                </>
+              ) : (
+                <div>Run `ollama serve` to enable local AI Search &amp; Career Coach.</div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Row 2: Add Your Own Custom Career Page */}
+      {/* Row 2: Add Your Own Custom Career Page (local mode only) */}
+      {!isStatic && (
       <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 shadow-sm p-5 space-y-4">
         <div>
           <h3 className="text-base font-bold text-[#141414] flex items-center gap-2">
@@ -521,8 +565,10 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
           </div>
         )}
       </div>
+      )}
 
-      {/* Row 3: Manual Multi-Source Scrape Triggers */}
+      {/* Row 3: Manual Multi-Source Scrape Triggers (local mode only) */}
+      {!isStatic && (
       <div className="bg-[#FFFEFA] rounded-[22px] border border-[#141414]/12 shadow-sm p-5 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
@@ -593,9 +639,10 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
           ))}
         </div>
       </div>
+      )}
 
-      {/* Live Terminal Console */}
-      {latestRun && (
+      {/* Live Terminal Console (local mode only) */}
+      {!isStatic && latestRun && (
         <div className="bg-[#050505] rounded-[22px] border border-slate-800 p-5 text-slate-100 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">

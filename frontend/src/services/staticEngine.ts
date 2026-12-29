@@ -69,11 +69,11 @@ async function callByokGroq(
 }
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Fresher Profile',
+  name: '',
   degree: null,
-  batch_year: 2027,
-  skills: ['Python', 'SQL', 'Git', 'DSA'],
-  preferred_locations: ['Bengaluru', 'Hyderabad', 'Pune', 'Remote'],
+  batch_year: null,
+  skills: [],
+  preferred_locations: [],
   target_role_types: ['internship', 'fresher', 'graduate', 'undergrad'],
   resume_text: '',
 };
