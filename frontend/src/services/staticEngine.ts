@@ -353,7 +353,13 @@ function hydrateJobs(rawJobs: Job[]): Job[] {
   const profile = readJson<UserProfile>(STORAGE_PROFILE, DEFAULT_PROFILE);
   const apps = readJson<Record<string, { stage: ApplicationStage; applied_date: string | null; follow_up_date: string | null; notes: string; created_at: string; updated_at: string }>>(STORAGE_APPS, {});
   const reports = readJson<Record<string, string[]>>(STORAGE_REPORTS, {});
-  return rawJobs.map((j) => {
+  return rawJobs
+    .filter((j) => {
+      if ((j.experience_min ?? 0) >= 3) return false;
+      if (j.url && /[-/](?:[3-9]|[1-3]\d)-to-\d+-years?(?:[-/?#]|$)/i.test(j.url)) return false;
+      return true;
+    })
+    .map((j) => {
     const app = apps[j.id];
     const rList = reports[j.id] || [];
     const ghost =

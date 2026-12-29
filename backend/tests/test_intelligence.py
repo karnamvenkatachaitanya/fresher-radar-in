@@ -71,6 +71,27 @@ def test_role_type_and_early_career_gate():
     )
     assert (enr_url["experience_min"], enr_url["experience_max"]) == (6, 11)
 
+    paytm_3_6 = RawPosting(
+        company_slug="paytm",
+        source="lever",
+        external_id="7",
+        title="Risk Management - BOD/EOD",
+        description="Paytm Money Limited | Risk Management | Mumbai | 3-6 years",
+        url="https://jobs.lever.co/paytm/7",
+    )
+    assert not is_early_career(paytm_3_6)
+
+    founded_ok = RawPosting(
+        company_slug="acme",
+        source="greenhouse",
+        external_id="8",
+        title="Software Engineer Intern",
+        description="Founded 10 years ago, we build cloud tools for developers.",
+        employment_type="internship",
+        url="https://boards.greenhouse.io/acme/jobs/8",
+    )
+    assert is_early_career(founded_ok)
+
 
 def test_enrichment_extracts_batches_degrees_salary_skills():
     enr = enrich_posting(

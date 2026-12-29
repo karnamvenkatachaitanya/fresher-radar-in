@@ -199,7 +199,7 @@ SENIORITY_BLOCK = _words(
 )
 
 HIGH_EXP_RE = re.compile(
-    r"\b(?:[3-9]|[1-3]\d)\s*\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp)\b",
+    r"\b(?:[3-9]|[1-3]\d)\s*(?:\+|[-–]\s*\d+|\s+to\s+\d+)?\s*(?:years?|yrs?)\b",
     re.IGNORECASE,
 )
 URL_HIGH_EXP_RE = re.compile(r"[-/](?:[3-9]|[1-3]\d)-to-\d+-years?(?:[-/?#]|$)", re.IGNORECASE)
@@ -484,14 +484,17 @@ def classify_role_type(
 
 
 def has_high_experience(title: str, description: str | None = None, url: str | None = None) -> bool:
-    """True when posting explicitly requires >= 3 years experience (URL slug, Experience field, or text)."""
+    """True when posting explicitly requires >= 3 years experience (URL slug, Experience field, or range)."""
     if url and URL_HIGH_EXP_RE.search(url):
         return True
-    blob = f"{title}\n{(description or '')[:2000]}"
+    blob = f"{title}\n{(description or '')[:2500]}"
     m = EXPERIENCE_FIELD_RE.search(blob)
     if m and int(m.group(1)) >= 3:
         return True
-    if HIGH_EXP_RE.search(blob):
+    for hit in HIGH_EXP_RE.finditer(blob):
+        ctx = blob[max(0, hit.start() - 30) : min(len(blob), hit.end() + 25)].lower()
+        if any(skip in ctx for skip in ("ago", "founded", "established", "history", "over the last", "next 3", "next 5", "for 5 years", "50 years", "20 years", "100 years", "bond", "agreement")):
+            continue
         return True
     return False
 

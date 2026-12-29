@@ -180,6 +180,11 @@ def _run_ghost_crosscheck() -> int:
     return len(absent_ids)
 
 
+def _is_high_exp_job(job: dict[str, Any]) -> bool:
+    exp_min = job.get("experience_min")
+    return isinstance(exp_min, int) and exp_min >= 3
+
+
 async def run_scrape(
     group: str = "fast_ats",
     *,
@@ -257,8 +262,10 @@ async def run_scrape(
                         for r in raw_unstop:
                             if not is_early_career(r):
                                 continue
-                            kept += 1
                             job = _process_raw_posting(r, r.company_name or r.company_slug, None, today_iso, now_iso)
+                            if _is_high_exp_job(job):
+                                continue
+                            kept += 1
                             outcome = upsert_job(conn, job)
                             stats[f"{outcome}_jobs"] += 1
                     stats["kept_india"] += kept
@@ -278,8 +285,10 @@ async def run_scrape(
                     kept = 0
                     with get_conn(DB_PATH) as conn:
                         for r in raw_is:
-                            kept += 1
                             job = _process_raw_posting(r, r.company_name or r.company_slug, None, today_iso, now_iso)
+                            if _is_high_exp_job(job):
+                                continue
+                            kept += 1
                             outcome = upsert_job(conn, job)
                             stats[f"{outcome}_jobs"] += 1
                     stats["kept_india"] += kept
@@ -350,13 +359,17 @@ async def run_scrape(
                                 if label == "Instahyre":
                                     if has_high_experience(r.title, r.description, r.url) or (SENIORITY_BLOCK.search(r.title) and not INTERN_LAST.search(r.title)):
                                         continue
-                                    kept += 1
                                     job = _process_raw_posting(r, r.company_name or r.company_slug, "Startup", today_iso, now_iso)
+                                    if _is_high_exp_job(job):
+                                        continue
+                                    kept += 1
                                     outcome = upsert_job(conn, job)
                                     stats[f"{outcome}_jobs"] += 1
                                 elif is_early_career(r):
-                                    kept += 1
                                     job = _process_raw_posting(r, r.company_name or r.company_slug, "Startup", today_iso, now_iso)
+                                    if _is_high_exp_job(job):
+                                        continue
+                                    kept += 1
                                     outcome = upsert_job(conn, job)
                                     stats[f"{outcome}_jobs"] += 1
                         stats["kept_india"] += kept
@@ -394,8 +407,10 @@ async def run_scrape(
                                     continue
                                 if not is_early_career(r) and not any(k in r.title.lower() for k in ("intern", "fresher", "trainee", "graduate", "junior", "associate", "sde", "analyst", "developer", "engineer", "marketing", "finance", "hr", "sales", "operations", "executive", "coordinator")):
                                     continue
-                                kept += 1
                                 job = _process_raw_posting(r, r.company_name or r.company_slug, None, today_iso, now_iso)
+                                if _is_high_exp_job(job):
+                                    continue
+                                kept += 1
                                 outcome = upsert_job(conn, job)
                                 stats[f"{outcome}_jobs"] += 1
                         stats["kept_india"] += kept
@@ -429,8 +444,10 @@ async def run_scrape(
                                     continue
                                 if not is_early_career(r):
                                     continue
-                                kept_for_co += 1
                                 job = _process_raw_posting(r, company.name, company.tag, today_iso, now_iso)
+                                if _is_high_exp_job(job):
+                                    continue
+                                kept_for_co += 1
                                 outcome = upsert_job(conn, job)
                                 stats[f"{outcome}_jobs"] += 1
                             conn.execute(
