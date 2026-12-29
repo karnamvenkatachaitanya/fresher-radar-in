@@ -3,21 +3,20 @@ title: Fresher
 emoji: 🚀
 colorFrom: green
 colorTo: gray
-sdk: docker
-app_port: 7860
+sdk: static
 pinned: false
-short_description: Indian fresher, intern & early-career job radar
+short_description: 537+ verified Indian fresher & intern job boards
 ---
 
-# Fresher — FresherRadar IN (v1)
+# FresherRadar IN (Static Mirror)
 
-Intelligent job scraper, ghost-job detector, resume auto-fill matcher, and application tracker for Indian freshers, graduates, and undergraduates.
+Enterprise-grade early-career job intelligence, ghost-job detector, and privacy-first career matcher for Indian freshers, graduates, and undergraduates.
 
-## Required Space Secrets (Settings → Variables and secrets)
+- **Primary Live App (auto-updated every 12h at 11 AM & 11 PM IST):** https://careers.chaitanya.qzz.io/
+- **Source Code (MIT):** https://github.com/karnamvenkatachaitanya/fresher-radar-in
+- **Author:** **Karnam Venkata Chaitanya**
+  - Portfolio: https://chaitanya.qzz.io/
+  - LinkedIn: https://www.linkedin.com/in/venkata-chaitanya-karnam-5849322ba/
+  - GitHub: https://github.com/karnamvenkatachaitanya
 
-- `GROQ_API_KEY` — your **rotated** Groq API key (powers instant AI Search, Resume Auto-Fill & Career Coach)
-- *(Optional)* `GROQ_MODEL` — defaults to `llama-3.3-70b-versatile`
-- *(Optional)* `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` — for live alert digests
-- *(Optional)* `OLLAMA_BASE_URL` — if running an external/local Ollama server
-
-> Never commit or hardcode API keys in code or `README.md`.
+> All user profiles, resumes, trackers, and optional BYOK AI keys stay 100% private inside the visitor's own browser (`localStorage`). Zero shared secrets are embedded.
