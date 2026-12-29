@@ -242,7 +242,7 @@ async def run_scrape(
             "errors": 0,
         }
 
-        async with make_client(delay=0.35, backoff=0.8, timeout=20.0) as client:
+        async with make_client(delay=0.15, backoff=0.6, timeout=18.0) as client:
             # 1. Fetch Unstop if included
             if include_unstop:
                 try:
@@ -392,7 +392,7 @@ async def run_scrape(
                         _CURRENT_RUN["done"] = stats["done"]
 
             # 2. Fetch selected company ATS boards concurrently (bounded semaphore)
-            sem = asyncio.Semaphore(10)
+            sem = asyncio.Semaphore(16)
 
             async def _fetch_one(company: Company) -> None:
                 fetcher = get_fetcher(company)

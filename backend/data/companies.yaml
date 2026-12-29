@@ -1,5 +1,5 @@
 # Clean-room public ATS company registry for FresherRadar IN.
-# 189 live-verified public ATS boards across Indian startups, AI/SaaS leaders, and global MNCs.
+# 500+ live-verified public ATS boards across global MNCs, AI/SaaS leaders, and Indian startups.
 # Every entry passed a live HTTP-200 probe with active open roles before inclusion.
 # Users can submit additional career URLs in the SOURCES tab (auto-verified via GitHub Actions).
 
@@ -1764,4 +1764,3136 @@ companies:
   ats_config:
     site: weaviate
   careers_url: https://jobs.ashbyhq.com/weaviate
+  enabled: true
+- name: AbbVie
+  slug: abbvie
+  tier: 2
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Abbvie
+  careers_url: https://careers.smartrecruiters.com/Abbvie
+  enabled: true
+- name: Veeva
+  slug: veeva
+  tier: 2
+  tag: HealthTech
+  ats: lever
+  ats_config:
+    site: veeva
+  careers_url: https://jobs.lever.co/veeva
+  enabled: true
+- name: Delivery Hero
+  slug: delivery-hero
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: DeliveryHero
+  careers_url: https://careers.smartrecruiters.com/DeliveryHero
+  enabled: true
+- name: Airwallex
+  slug: airwallex
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: airwallex
+  careers_url: https://jobs.ashbyhq.com/airwallex
+  enabled: true
+- name: Lyra Health
+  slug: lyra-health
+  tier: 2
+  tag: HealthTech
+  ats: lever
+  ats_config:
+    site: lyrahealth
+  careers_url: https://jobs.lever.co/lyrahealth
+  enabled: true
+- name: Grab
+  slug: grab
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Grab
+  careers_url: https://careers.smartrecruiters.com/Grab
+  enabled: true
+- name: Verkada
+  slug: verkada
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: verkada
+  careers_url: https://boards.greenhouse.io/verkada
+  enabled: true
+- name: CoreWeave
+  slug: coreweave
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: coreweave
+  careers_url: https://boards.greenhouse.io/coreweave
+  enabled: true
+- name: Waymo
+  slug: waymo
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: waymo
+  careers_url: https://boards.greenhouse.io/waymo
+  enabled: true
+- name: Zoox
+  slug: zoox
+  tier: 2
+  tag: AI
+  ats: lever
+  ats_config:
+    site: zoox
+  careers_url: https://jobs.lever.co/zoox
+  enabled: true
+- name: One Medical
+  slug: one-medical
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: onemedical
+  careers_url: https://boards.greenhouse.io/onemedical
+  enabled: true
+- name: Binance
+  slug: binance
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: binance
+  careers_url: https://boards.greenhouse.io/binance
+  enabled: true
+- name: Crusoe
+  slug: crusoe
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: crusoe
+  careers_url: https://jobs.ashbyhq.com/crusoe
+  enabled: true
+- name: Flexport
+  slug: flexport
+  tier: 2
+  tag: Logistics
+  ats: greenhouse
+  ats_config:
+    board_token: flexport
+  careers_url: https://boards.greenhouse.io/flexport
+  enabled: true
+- name: TripActions
+  slug: tripactions
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: tripactions
+  careers_url: https://boards.greenhouse.io/tripactions
+  enabled: true
+- name: ClickHouse
+  slug: clickhouse
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: clickhouse
+  careers_url: https://jobs.ashbyhq.com/clickhouse
+  enabled: true
+- name: Jane Street
+  slug: jane-street
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: janestreet
+  careers_url: https://boards.greenhouse.io/janestreet
+  enabled: true
+- name: Qualtrics
+  slug: qualtrics
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: qualtrics
+  careers_url: https://boards.greenhouse.io/qualtrics
+  enabled: true
+- name: Point72
+  slug: point72
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: point72
+  careers_url: https://boards.greenhouse.io/point72
+  enabled: true
+- name: Skydio
+  slug: skydio
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: skydio
+  careers_url: https://jobs.ashbyhq.com/skydio
+  enabled: true
+- name: Wolt
+  slug: wolt
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: wolt
+  careers_url: https://boards.greenhouse.io/wolt
+  enabled: true
+- name: Adyen
+  slug: adyen
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: adyen
+  careers_url: https://boards.greenhouse.io/adyen
+  enabled: true
+- name: Sila
+  slug: sila
+  tier: 2
+  tag: DeepTech
+  ats: lever
+  ats_config:
+    site: sila
+  careers_url: https://jobs.lever.co/sila
+  enabled: true
+- name: Cognition
+  slug: cognition
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: cognition
+  careers_url: https://jobs.ashbyhq.com/cognition
+  enabled: true
+- name: Deliveroo
+  slug: deliveroo
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: deliveroo
+  careers_url: https://boards.greenhouse.io/deliveroo
+  enabled: true
+- name: Endava
+  slug: endava
+  tier: 2
+  tag: MNC
+  ats: smartrecruiters
+  ats_config:
+    company_id: Endava
+  careers_url: https://careers.smartrecruiters.com/Endava
+  enabled: true
+- name: Fivetran
+  slug: fivetran
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: fivetran
+  careers_url: https://boards.greenhouse.io/fivetran
+  enabled: true
+- name: Form Energy
+  slug: form-energy
+  tier: 2
+  tag: DeepTech
+  ats: ashby
+  ats_config:
+    site: formenergy
+  careers_url: https://jobs.ashbyhq.com/formenergy
+  enabled: true
+- name: Appian
+  slug: appian
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: appian
+  careers_url: https://boards.greenhouse.io/appian
+  enabled: true
+- name: 1X
+  slug: 1x
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: 1x
+  careers_url: https://jobs.ashbyhq.com/1x
+  enabled: true
+- name: Tenstorrent
+  slug: tenstorrent
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: tenstorrent
+  careers_url: https://boards.greenhouse.io/tenstorrent
+  enabled: true
+- name: Kong
+  slug: kong
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: kong
+  careers_url: https://jobs.ashbyhq.com/kong
+  enabled: true
+- name: Netskope
+  slug: netskope
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: netskope
+  careers_url: https://boards.greenhouse.io/netskope
+  enabled: true
+- name: Etched
+  slug: etched
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: etched
+  careers_url: https://jobs.ashbyhq.com/etched
+  enabled: true
+- name: Mozilla
+  slug: mozilla
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: mozilla
+  careers_url: https://boards.greenhouse.io/mozilla
+  enabled: true
+- name: Plaid
+  slug: plaid
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: plaid
+  careers_url: https://jobs.ashbyhq.com/plaid
+  enabled: true
+- name: Swiggy
+  slug: swiggy
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Swiggy
+  careers_url: https://careers.smartrecruiters.com/Swiggy
+  enabled: true
+- name: Lambda
+  slug: lambda
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: lambda
+  careers_url: https://jobs.ashbyhq.com/lambda
+  enabled: true
+- name: Pigment
+  slug: pigment
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: pigment
+  careers_url: https://jobs.lever.co/pigment
+  enabled: true
+- name: OneTrust
+  slug: onetrust
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: onetrust
+  careers_url: https://boards.greenhouse.io/onetrust
+  enabled: true
+- name: Cerebras
+  slug: cerebras
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: cerebras
+  careers_url: https://jobs.ashbyhq.com/cerebras
+  enabled: true
+- name: Zip
+  slug: zip
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: zip
+  careers_url: https://jobs.ashbyhq.com/zip
+  enabled: true
+- name: SonarSource
+  slug: sonarsource
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: sonarsource
+  careers_url: https://jobs.lever.co/sonarsource
+  enabled: true
+- name: Sophos
+  slug: sophos
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: sophos
+  careers_url: https://jobs.ashbyhq.com/sophos
+  enabled: true
+- name: Ripple
+  slug: ripple
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: ripple
+  careers_url: https://boards.greenhouse.io/ripple
+  enabled: true
+- name: Nuro
+  slug: nuro
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: nuro
+  careers_url: https://boards.greenhouse.io/nuro
+  enabled: true
+- name: Temporal
+  slug: temporal
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: temporal
+  careers_url: https://jobs.ashbyhq.com/temporal
+  enabled: true
+- name: Oura
+  slug: oura
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: oura
+  careers_url: https://boards.greenhouse.io/oura
+  enabled: true
+- name: JFrog
+  slug: jfrog
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: jfrog
+  careers_url: https://boards.greenhouse.io/jfrog
+  enabled: true
+- name: Nubank
+  slug: nubank
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: nubank
+  careers_url: https://jobs.ashbyhq.com/nubank
+  enabled: true
+- name: Justworks
+  slug: justworks
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: justworks
+  careers_url: https://boards.greenhouse.io/justworks
+  enabled: true
+- name: Chainguard
+  slug: chainguard
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: chainguard
+  careers_url: https://boards.greenhouse.io/chainguard
+  enabled: true
+- name: Decagon
+  slug: decagon
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: decagon
+  careers_url: https://jobs.ashbyhq.com/decagon
+  enabled: true
+- name: Gusto
+  slug: gusto
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: gusto
+  careers_url: https://boards.greenhouse.io/gusto
+  enabled: true
+- name: Factory
+  slug: factory
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: factory
+  careers_url: https://jobs.ashbyhq.com/factory
+  enabled: true
+- name: HandShake
+  slug: handshake
+  tier: 2
+  tag: EdTech
+  ats: ashby
+  ats_config:
+    site: handshake
+  careers_url: https://jobs.ashbyhq.com/handshake
+  enabled: true
+- name: n8n
+  slug: n8n
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: n8n
+  careers_url: https://jobs.ashbyhq.com/n8n
+  enabled: true
+- name: WorldQuant
+  slug: worldquant
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: worldquant
+  careers_url: https://boards.greenhouse.io/worldquant
+  enabled: true
+- name: ServiceTitan
+  slug: servicetitan
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: servicetitan
+  careers_url: https://jobs.ashbyhq.com/servicetitan
+  enabled: true
+- name: SoFi
+  slug: sofi
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: sofi
+  careers_url: https://boards.greenhouse.io/sofi
+  enabled: true
+- name: Vultr
+  slug: vultr
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: vultr
+  careers_url: https://jobs.ashbyhq.com/vultr
+  enabled: true
+- name: Tanium
+  slug: tanium
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: tanium
+  careers_url: https://boards.greenhouse.io/tanium
+  enabled: true
+- name: Whoop
+  slug: whoop
+  tier: 2
+  tag: HealthTech
+  ats: ashby
+  ats_config:
+    site: whoop
+  careers_url: https://jobs.ashbyhq.com/whoop
+  enabled: true
+- name: Faire
+  slug: faire
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: faire
+  careers_url: https://boards.greenhouse.io/faire
+  enabled: true
+- name: Waabi
+  slug: waabi
+  tier: 2
+  tag: AI
+  ats: lever
+  ats_config:
+    site: waabi
+  careers_url: https://jobs.lever.co/waabi
+  enabled: true
+- name: Extreme Networks
+  slug: extreme-networks
+  tier: 2
+  tag: MNC
+  ats: lever
+  ats_config:
+    site: extremenetworks
+  careers_url: https://jobs.lever.co/extremenetworks
+  enabled: true
+- name: Socure
+  slug: socure
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: socure
+  careers_url: https://jobs.ashbyhq.com/socure
+  enabled: true
+- name: Cribl
+  slug: cribl
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: cribl
+  careers_url: https://jobs.ashbyhq.com/cribl
+  enabled: true
+- name: Hopper
+  slug: hopper
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: hopper
+  careers_url: https://jobs.ashbyhq.com/hopper
+  enabled: true
+- name: 1Password
+  slug: 1password
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: 1password
+  careers_url: https://jobs.ashbyhq.com/1password
+  enabled: true
+- name: Monzo
+  slug: monzo
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: monzo
+  careers_url: https://boards.greenhouse.io/monzo
+  enabled: true
+- name: Carta
+  slug: carta
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: carta
+  careers_url: https://boards.greenhouse.io/carta
+  enabled: true
+- name: Lovable
+  slug: lovable
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: lovable
+  careers_url: https://boards.greenhouse.io/lovable
+  enabled: true
+- name: Wrike
+  slug: wrike
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: wrike
+  careers_url: https://boards.greenhouse.io/wrike
+  enabled: true
+- name: Jump Trading
+  slug: jump-trading
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: jumptrading
+  careers_url: https://boards.greenhouse.io/jumptrading
+  enabled: true
+- name: Peloton
+  slug: peloton
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: peloton
+  careers_url: https://boards.greenhouse.io/peloton
+  enabled: true
+- name: Helion
+  slug: helion
+  tier: 2
+  tag: DeepTech
+  ats: ashby
+  ats_config:
+    site: helion
+  careers_url: https://jobs.ashbyhq.com/helion
+  enabled: true
+- name: Man Group
+  slug: man-group
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: mangroup
+  careers_url: https://boards.greenhouse.io/mangroup
+  enabled: true
+- name: ASOS
+  slug: asos
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Asos
+  careers_url: https://careers.smartrecruiters.com/Asos
+  enabled: true
+- name: Benchling
+  slug: benchling
+  tier: 2
+  tag: HealthTech
+  ats: ashby
+  ats_config:
+    site: benchling
+  careers_url: https://jobs.ashbyhq.com/benchling
+  enabled: true
+- name: Commvault
+  slug: commvault
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: commvault
+  careers_url: https://boards.greenhouse.io/commvault
+  enabled: true
+- name: Mercury
+  slug: mercury
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: mercury
+  careers_url: https://boards.greenhouse.io/mercury
+  enabled: true
+- name: Lightning AI
+  slug: lightning-ai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: lightningai
+  careers_url: https://boards.greenhouse.io/lightningai
+  enabled: true
+- name: Ro
+  slug: ro
+  tier: 2
+  tag: HealthTech
+  ats: lever
+  ats_config:
+    site: ro
+  careers_url: https://jobs.lever.co/ro
+  enabled: true
+- name: Amplitude
+  slug: amplitude
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: amplitude
+  careers_url: https://jobs.ashbyhq.com/amplitude
+  enabled: true
+- name: Farfetch
+  slug: farfetch
+  tier: 2
+  tag: Consumer
+  ats: lever
+  ats_config:
+    site: farfetch
+  careers_url: https://jobs.lever.co/farfetch
+  enabled: true
+- name: Fastly
+  slug: fastly
+  tier: 2
+  tag: Big Tech
+  ats: greenhouse
+  ats_config:
+    board_token: fastly
+  careers_url: https://boards.greenhouse.io/fastly
+  enabled: true
+- name: Kodiak
+  slug: kodiak
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: kodiak
+  careers_url: https://boards.greenhouse.io/kodiak
+  enabled: true
+- name: Kayak
+  slug: kayak
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: kayak
+  careers_url: https://jobs.ashbyhq.com/kayak
+  enabled: true
+- name: Camunda
+  slug: camunda
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: camunda
+  careers_url: https://jobs.ashbyhq.com/camunda
+  enabled: true
+- name: Rillet
+  slug: rillet
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: rillet
+  careers_url: https://jobs.ashbyhq.com/rillet
+  enabled: true
+- name: Thoughtworks
+  slug: thoughtworks
+  tier: 2
+  tag: MNC
+  ats: ashby
+  ats_config:
+    site: thoughtworks
+  careers_url: https://jobs.ashbyhq.com/thoughtworks
+  enabled: true
+- name: Twitch
+  slug: twitch
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: twitch
+  careers_url: https://boards.greenhouse.io/twitch
+  enabled: true
+- name: Writer
+  slug: writer
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: writer
+  careers_url: https://jobs.ashbyhq.com/writer
+  enabled: true
+- name: Proton
+  slug: proton
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: proton
+  careers_url: https://boards.greenhouse.io/proton
+  enabled: true
+- name: Huntress
+  slug: huntress
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: huntress
+  careers_url: https://boards.greenhouse.io/huntress
+  enabled: true
+- name: Sysdig
+  slug: sysdig
+  tier: 2
+  tag: Security
+  ats: lever
+  ats_config:
+    site: sysdig
+  careers_url: https://jobs.lever.co/sysdig
+  enabled: true
+- name: AQR
+  slug: aqr
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: aqr
+  careers_url: https://boards.greenhouse.io/aqr
+  enabled: true
+- name: FloQast
+  slug: floqast
+  tier: 2
+  tag: Fintech
+  ats: lever
+  ats_config:
+    site: floqast
+  careers_url: https://jobs.lever.co/floqast
+  enabled: true
+- name: Flow Traders
+  slug: flow-traders
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: flowtraders
+  careers_url: https://boards.greenhouse.io/flowtraders
+  enabled: true
+- name: Verint
+  slug: verint
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: verint
+  careers_url: https://jobs.ashbyhq.com/verint
+  enabled: true
+- name: Campfire
+  slug: campfire
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: campfire
+  careers_url: https://jobs.ashbyhq.com/campfire
+  enabled: true
+- name: ClickUp
+  slug: clickup
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: clickup
+  careers_url: https://jobs.ashbyhq.com/clickup
+  enabled: true
+- name: Take-Two
+  slug: take-two
+  tier: 2
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: taketwo
+  careers_url: https://boards.greenhouse.io/taketwo
+  enabled: true
+- name: Hex
+  slug: hex
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: hex
+  careers_url: https://jobs.ashbyhq.com/hex
+  enabled: true
+- name: Physical Intelligence
+  slug: physical-intelligence
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: physicalintelligence
+  careers_url: https://jobs.ashbyhq.com/physicalintelligence
+  enabled: true
+- name: Snorkel AI
+  slug: snorkel-ai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: snorkelai
+  careers_url: https://boards.greenhouse.io/snorkelai
+  enabled: true
+- name: Bandwidth
+  slug: bandwidth
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: bandwidth
+  careers_url: https://boards.greenhouse.io/bandwidth
+  enabled: true
+- name: Coupa
+  slug: coupa
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: coupa
+  careers_url: https://jobs.lever.co/coupa
+  enabled: true
+- name: Flatiron Health
+  slug: flatiron-health
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: flatironhealth
+  careers_url: https://boards.greenhouse.io/flatironhealth
+  enabled: true
+- name: Virtu
+  slug: virtu
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: virtu
+  careers_url: https://boards.greenhouse.io/virtu
+  enabled: true
+- name: Optimizely
+  slug: optimizely
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Optimizely
+  careers_url: https://careers.smartrecruiters.com/Optimizely
+  enabled: true
+- name: Snyk
+  slug: snyk
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: snyk
+  careers_url: https://jobs.ashbyhq.com/snyk
+  enabled: true
+- name: Watershed
+  slug: watershed
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: watershed
+  careers_url: https://jobs.ashbyhq.com/watershed
+  enabled: true
+- name: Ema
+  slug: ema
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: ema
+  careers_url: https://jobs.ashbyhq.com/ema
+  enabled: true
+- name: Mollie
+  slug: mollie
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: mollie
+  careers_url: https://jobs.ashbyhq.com/mollie
+  enabled: true
+- name: WalkMe
+  slug: walkme
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: walkme
+  careers_url: https://jobs.lever.co/walkme
+  enabled: true
+- name: Workato
+  slug: workato
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: workato
+  careers_url: https://boards.greenhouse.io/workato
+  enabled: true
+- name: Abridge
+  slug: abridge
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: abridge
+  careers_url: https://jobs.ashbyhq.com/abridge
+  enabled: true
+- name: Fireblocks
+  slug: fireblocks
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: fireblocks
+  careers_url: https://boards.greenhouse.io/fireblocks
+  enabled: true
+- name: Span
+  slug: span
+  tier: 2
+  tag: Industrial
+  ats: ashby
+  ats_config:
+    site: span
+  careers_url: https://jobs.ashbyhq.com/span
+  enabled: true
+- name: SingleStore
+  slug: singlestore
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: singlestore
+  careers_url: https://boards.greenhouse.io/singlestore
+  enabled: true
+- name: Sanity
+  slug: sanity
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: sanity
+  careers_url: https://jobs.ashbyhq.com/sanity
+  enabled: true
+- name: Sardine
+  slug: sardine
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: sardine
+  careers_url: https://jobs.ashbyhq.com/sardine
+  enabled: true
+- name: New Relic
+  slug: new-relic
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: newrelic
+  careers_url: https://boards.greenhouse.io/newrelic
+  enabled: true
+- name: Akuna Capital
+  slug: akuna-capital
+  tier: 2
+  tag: Quant
+  ats: greenhouse
+  ats_config:
+    board_token: akunacapital
+  careers_url: https://boards.greenhouse.io/akunacapital
+  enabled: true
+- name: Dataiku
+  slug: dataiku
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: dataiku
+  careers_url: https://boards.greenhouse.io/dataiku
+  enabled: true
+- name: Sentry
+  slug: sentry
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: sentry
+  careers_url: https://jobs.ashbyhq.com/sentry
+  enabled: true
+- name: Supercell
+  slug: supercell
+  tier: 2
+  tag: Gaming
+  ats: ashby
+  ats_config:
+    site: supercell
+  careers_url: https://jobs.ashbyhq.com/supercell
+  enabled: true
+- name: AngelList
+  slug: angellist
+  tier: 2
+  tag: Fintech
+  ats: lever
+  ats_config:
+    site: angellist
+  careers_url: https://jobs.lever.co/angellist
+  enabled: true
+- name: SurveyMonkey
+  slug: surveymonkey
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: surveymonkey
+  careers_url: https://jobs.ashbyhq.com/surveymonkey
+  enabled: true
+- name: Canva
+  slug: canva
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Canva
+  careers_url: https://careers.smartrecruiters.com/Canva
+  enabled: true
+- name: Strava
+  slug: strava
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: strava
+  careers_url: https://jobs.ashbyhq.com/strava
+  enabled: true
+- name: LiveKit
+  slug: livekit
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: livekit
+  careers_url: https://jobs.ashbyhq.com/livekit
+  enabled: true
+- name: Alloy
+  slug: alloy
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: alloy
+  careers_url: https://boards.greenhouse.io/alloy
+  enabled: true
+- name: Apollo
+  slug: apollo
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: apollo
+  careers_url: https://jobs.ashbyhq.com/apollo
+  enabled: true
+- name: Gainsight
+  slug: gainsight
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: gainsight
+  careers_url: https://jobs.ashbyhq.com/gainsight
+  enabled: true
+- name: Poshmark
+  slug: poshmark
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: poshmark
+  careers_url: https://jobs.ashbyhq.com/poshmark
+  enabled: true
+- name: Squarespace
+  slug: squarespace
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: squarespace
+  careers_url: https://boards.greenhouse.io/squarespace
+  enabled: true
+- name: Omni
+  slug: omni
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: omni
+  careers_url: https://jobs.ashbyhq.com/omni
+  enabled: true
+- name: Figure
+  slug: figure
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: figure
+  careers_url: https://boards.greenhouse.io/figure
+  enabled: true
+- name: Numeric
+  slug: numeric
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: numeric
+  careers_url: https://jobs.ashbyhq.com/numeric
+  enabled: true
+- name: Qumulo
+  slug: qumulo
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: qumulo
+  careers_url: https://jobs.ashbyhq.com/qumulo
+  enabled: true
+- name: Culture Amp
+  slug: culture-amp
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: cultureamp
+  careers_url: https://boards.greenhouse.io/cultureamp
+  enabled: true
+- name: Vonage
+  slug: vonage
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: vonage
+  careers_url: https://boards.greenhouse.io/vonage
+  enabled: true
+- name: Back Market
+  slug: back-market
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: backmarket
+  careers_url: https://jobs.ashbyhq.com/backmarket
+  enabled: true
+- name: Trulioo
+  slug: trulioo
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: trulioo
+  careers_url: https://jobs.ashbyhq.com/trulioo
+  enabled: true
+- name: Algolia
+  slug: algolia
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: algolia
+  careers_url: https://boards.greenhouse.io/algolia
+  enabled: true
+- name: AssemblyAI
+  slug: assemblyai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: assemblyai
+  careers_url: https://boards.greenhouse.io/assemblyai
+  enabled: true
+- name: Cartesia
+  slug: cartesia
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: cartesia
+  careers_url: https://jobs.ashbyhq.com/cartesia
+  enabled: true
+- name: GoStudent
+  slug: gostudent
+  tier: 2
+  tag: EdTech
+  ats: greenhouse
+  ats_config:
+    board_token: gostudent
+  careers_url: https://boards.greenhouse.io/gostudent
+  enabled: true
+- name: Gorgias
+  slug: gorgias
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: gorgias
+  careers_url: https://jobs.ashbyhq.com/gorgias
+  enabled: true
+- name: Greenhouse
+  slug: greenhouse
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: greenhouse
+  careers_url: https://boards.greenhouse.io/greenhouse
+  enabled: true
+- name: HeyGen
+  slug: heygen
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: heygen
+  careers_url: https://boards.greenhouse.io/heygen
+  enabled: true
+- name: Iterable
+  slug: iterable
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: iterable
+  careers_url: https://jobs.ashbyhq.com/iterable
+  enabled: true
+- name: Lyzr
+  slug: lyzr
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: lyzr
+  careers_url: https://jobs.ashbyhq.com/lyzr
+  enabled: true
+- name: Substack
+  slug: substack
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: substack
+  careers_url: https://jobs.ashbyhq.com/substack
+  enabled: true
+- name: Swoop
+  slug: swoop
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: swoop
+  careers_url: https://jobs.ashbyhq.com/swoop
+  enabled: true
+- name: Bitwarden
+  slug: bitwarden
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: bitwarden
+  careers_url: https://boards.greenhouse.io/bitwarden
+  enabled: true
+- name: Komodo Health
+  slug: komodo-health
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: komodohealth
+  careers_url: https://boards.greenhouse.io/komodohealth
+  enabled: true
+- name: Metabase
+  slug: metabase
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: metabase
+  careers_url: https://jobs.lever.co/metabase
+  enabled: true
+- name: Oscilar
+  slug: oscilar
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: oscilar
+  careers_url: https://jobs.ashbyhq.com/oscilar
+  enabled: true
+- name: Merge
+  slug: merge
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: merge
+  careers_url: https://jobs.ashbyhq.com/merge
+  enabled: true
+- name: Multiverse
+  slug: multiverse
+  tier: 2
+  tag: EdTech
+  ats: ashby
+  ats_config:
+    site: multiverse
+  careers_url: https://jobs.ashbyhq.com/multiverse
+  enabled: true
+- name: Pendo
+  slug: pendo
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: pendo
+  careers_url: https://boards.greenhouse.io/pendo
+  enabled: true
+- name: Axonius
+  slug: axonius
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: axonius
+  careers_url: https://boards.greenhouse.io/axonius
+  enabled: true
+- name: Bazaarvoice
+  slug: bazaarvoice
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: bazaarvoice
+  careers_url: https://jobs.lever.co/bazaarvoice
+  enabled: true
+- name: E2B
+  slug: e2b
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: e2b
+  careers_url: https://jobs.ashbyhq.com/e2b
+  enabled: true
+- name: Gamma
+  slug: gamma
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: gamma
+  careers_url: https://jobs.ashbyhq.com/gamma
+  enabled: true
+- name: Singular
+  slug: singular
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: singular
+  careers_url: https://jobs.ashbyhq.com/singular
+  enabled: true
+- name: Validio
+  slug: validio
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: validio
+  careers_url: https://jobs.ashbyhq.com/validio
+  enabled: true
+- name: Wise
+  slug: wise
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: wise
+  careers_url: https://boards.greenhouse.io/wise
+  enabled: true
+- name: CircleCI
+  slug: circleci
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: circleci
+  careers_url: https://boards.greenhouse.io/circleci
+  enabled: true
+- name: Cube
+  slug: cube
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: cube
+  careers_url: https://jobs.ashbyhq.com/cube
+  enabled: true
+- name: Skyflow
+  slug: skyflow
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: skyflow
+  careers_url: https://jobs.ashbyhq.com/skyflow
+  enabled: true
+- name: Warp
+  slug: warp
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: warp
+  careers_url: https://jobs.ashbyhq.com/warp
+  enabled: true
+- name: Webflow
+  slug: webflow
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: webflow
+  careers_url: https://jobs.ashbyhq.com/webflow
+  enabled: true
+- name: Arize AI
+  slug: arize-ai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: arizeai
+  careers_url: https://boards.greenhouse.io/arizeai
+  enabled: true
+- name: Cloudinary
+  slug: cloudinary
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: cloudinary
+  careers_url: https://jobs.lever.co/cloudinary
+  enabled: true
+- name: HackerOne
+  slug: hackerone
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: hackerone
+  careers_url: https://jobs.ashbyhq.com/hackerone
+  enabled: true
+- name: N26
+  slug: n26
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: n26
+  careers_url: https://boards.greenhouse.io/n26
+  enabled: true
+- name: Oyster
+  slug: oyster
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: oyster
+  careers_url: https://jobs.ashbyhq.com/oyster
+  enabled: true
+- name: Astronomer
+  slug: astronomer
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: astronomer
+  careers_url: https://jobs.ashbyhq.com/astronomer
+  enabled: true
+- name: RunPod
+  slug: runpod
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: runpod
+  careers_url: https://jobs.ashbyhq.com/runpod
+  enabled: true
+- name: TrueFoundry
+  slug: truefoundry
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: truefoundry
+  careers_url: https://boards.greenhouse.io/truefoundry
+  enabled: true
+- name: Alchemy
+  slug: alchemy
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: alchemy
+  careers_url: https://jobs.ashbyhq.com/alchemy
+  enabled: true
+- name: Bland
+  slug: bland
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: bland
+  careers_url: https://jobs.ashbyhq.com/bland
+  enabled: true
+- name: Buildkite
+  slug: buildkite
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: buildkite
+  careers_url: https://boards.greenhouse.io/buildkite
+  enabled: true
+- name: Customer.io
+  slug: customer-io
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: customerio
+  careers_url: https://boards.greenhouse.io/customerio
+  enabled: true
+- name: Descript
+  slug: descript
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: descript
+  careers_url: https://boards.greenhouse.io/descript
+  enabled: true
+- name: Labelbox
+  slug: labelbox
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: labelbox
+  careers_url: https://boards.greenhouse.io/labelbox
+  enabled: true
+- name: Outreach
+  slug: outreach
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: outreach
+  careers_url: https://jobs.lever.co/outreach
+  enabled: true
+- name: Synthesia
+  slug: synthesia
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: synthesia
+  careers_url: https://jobs.ashbyhq.com/synthesia
+  enabled: true
+- name: Zilliz
+  slug: zilliz
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: zilliz
+  careers_url: https://jobs.ashbyhq.com/zilliz
+  enabled: true
+- name: BigID
+  slug: bigid
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: bigid
+  careers_url: https://boards.greenhouse.io/bigid
+  enabled: true
+- name: Demandbase
+  slug: demandbase
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: demandbase
+  careers_url: https://jobs.ashbyhq.com/demandbase
+  enabled: true
+- name: FullStory
+  slug: fullstory
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: fullstory
+  careers_url: https://jobs.ashbyhq.com/fullstory
+  enabled: true
+- name: Honeycomb
+  slug: honeycomb
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: honeycomb
+  careers_url: https://boards.greenhouse.io/honeycomb
+  enabled: true
+- name: Ketch
+  slug: ketch
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: ketch
+  careers_url: https://boards.greenhouse.io/ketch
+  enabled: true
+- name: Lithic
+  slug: lithic
+  tier: 2
+  tag: Fintech
+  ats: greenhouse
+  ats_config:
+    board_token: lithic
+  careers_url: https://boards.greenhouse.io/lithic
+  enabled: true
+- name: Orca Security
+  slug: orca-security
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: orcasecurity
+  careers_url: https://boards.greenhouse.io/orcasecurity
+  enabled: true
+- name: StockX
+  slug: stockx
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: stockx
+  careers_url: https://boards.greenhouse.io/stockx
+  enabled: true
+- name: Udacity
+  slug: udacity
+  tier: 2
+  tag: EdTech
+  ats: greenhouse
+  ats_config:
+    board_token: udacity
+  careers_url: https://boards.greenhouse.io/udacity
+  enabled: true
+- name: Wealthfront
+  slug: wealthfront
+  tier: 2
+  tag: Fintech
+  ats: lever
+  ats_config:
+    site: wealthfront
+  careers_url: https://jobs.lever.co/wealthfront
+  enabled: true
+- name: Domino Data Lab
+  slug: domino-data-lab
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: dominodatalab
+  careers_url: https://boards.greenhouse.io/dominodatalab
+  enabled: true
+- name: Pika
+  slug: pika
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: pika
+  careers_url: https://jobs.ashbyhq.com/pika
+  enabled: true
+- name: Secureframe
+  slug: secureframe
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: secureframe
+  careers_url: https://jobs.ashbyhq.com/secureframe
+  enabled: true
+- name: 100ms
+  slug: 100ms
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: 100ms
+  careers_url: https://jobs.lever.co/100ms
+  enabled: true
+- name: Arcadia
+  slug: arcadia
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: arcadia
+  careers_url: https://jobs.lever.co/arcadia
+  enabled: true
+- name: Infisical
+  slug: infisical
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: infisical
+  careers_url: https://jobs.ashbyhq.com/infisical
+  enabled: true
+- name: Luma AI
+  slug: luma-ai
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: lumaai
+  careers_url: https://jobs.ashbyhq.com/lumaai
+  enabled: true
+- name: Quo
+  slug: quo
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: quo
+  careers_url: https://jobs.ashbyhq.com/quo
+  enabled: true
+- name: SecurityScorecard
+  slug: securityscorecard
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: securityscorecard
+  careers_url: https://boards.greenhouse.io/securityscorecard
+  enabled: true
+- name: Glide
+  slug: glide
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: glide
+  careers_url: https://jobs.ashbyhq.com/glide
+  enabled: true
+- name: Matillion
+  slug: matillion
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: matillion
+  careers_url: https://jobs.lever.co/matillion
+  enabled: true
+- name: Midjourney
+  slug: midjourney
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: midjourney
+  careers_url: https://jobs.ashbyhq.com/midjourney
+  enabled: true
+- name: Osano
+  slug: osano
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: osano
+  careers_url: https://boards.greenhouse.io/osano
+  enabled: true
+- name: Patreon
+  slug: patreon
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: patreon
+  careers_url: https://jobs.ashbyhq.com/patreon
+  enabled: true
+- name: UpGuard
+  slug: upguard
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: upguard
+  careers_url: https://jobs.ashbyhq.com/upguard
+  enabled: true
+- name: Anchorage
+  slug: anchorage
+  tier: 2
+  tag: Fintech
+  ats: lever
+  ats_config:
+    site: anchorage
+  careers_url: https://jobs.lever.co/anchorage
+  enabled: true
+- name: Belvedere Trading
+  slug: belvedere-trading
+  tier: 2
+  tag: Quant
+  ats: lever
+  ats_config:
+    site: belvederetrading
+  careers_url: https://jobs.lever.co/belvederetrading
+  enabled: true
+- name: Bugcrowd
+  slug: bugcrowd
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: bugcrowd
+  careers_url: https://boards.greenhouse.io/bugcrowd
+  enabled: true
+- name: Consensys
+  slug: consensys
+  tier: 2
+  tag: Web3
+  ats: greenhouse
+  ats_config:
+    board_token: consensys
+  careers_url: https://boards.greenhouse.io/consensys
+  enabled: true
+- name: Greenlight
+  slug: greenlight
+  tier: 2
+  tag: Fintech
+  ats: lever
+  ats_config:
+    site: greenlight
+  careers_url: https://jobs.lever.co/greenlight
+  enabled: true
+- name: Ixigo
+  slug: ixigo
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Ixigo
+  careers_url: https://careers.smartrecruiters.com/Ixigo
+  enabled: true
+- name: Karat
+  slug: karat
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: karat
+  careers_url: https://boards.greenhouse.io/karat
+  enabled: true
+- name: Leap
+  slug: leap
+  tier: 2
+  tag: EdTech
+  ats: ashby
+  ats_config:
+    site: leap
+  careers_url: https://jobs.ashbyhq.com/leap
+  enabled: true
+- name: Magic
+  slug: magic
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: magic
+  careers_url: https://jobs.ashbyhq.com/magic
+  enabled: true
+- name: Paradox
+  slug: paradox
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: paradox
+  careers_url: https://jobs.ashbyhq.com/paradox
+  enabled: true
+- name: Persona
+  slug: persona
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: persona
+  careers_url: https://jobs.ashbyhq.com/persona
+  enabled: true
+- name: Airbyte
+  slug: airbyte
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: airbyte
+  careers_url: https://jobs.ashbyhq.com/airbyte
+  enabled: true
+- name: CoderPad
+  slug: coderpad
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: coderpad
+  careers_url: https://jobs.ashbyhq.com/coderpad
+  enabled: true
+- name: Dave
+  slug: dave
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: dave
+  careers_url: https://jobs.ashbyhq.com/dave
+  enabled: true
+- name: Descope
+  slug: descope
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: descope
+  careers_url: https://boards.greenhouse.io/descope
+  enabled: true
+- name: Help Scout
+  slug: help-scout
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: helpscout
+  careers_url: https://jobs.ashbyhq.com/helpscout
+  enabled: true
+- name: Hootsuite
+  slug: hootsuite
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Hootsuite
+  careers_url: https://careers.smartrecruiters.com/Hootsuite
+  enabled: true
+- name: LanceDB
+  slug: lancedb
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: lancedb
+  careers_url: https://jobs.ashbyhq.com/lancedb
+  enabled: true
+- name: LogRocket
+  slug: logrocket
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: logrocket
+  careers_url: https://jobs.lever.co/logrocket
+  enabled: true
+- name: Project44
+  slug: project44
+  tier: 2
+  tag: Logistics
+  ats: greenhouse
+  ats_config:
+    board_token: project44
+  careers_url: https://boards.greenhouse.io/project44
+  enabled: true
+- name: Stream
+  slug: stream
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: stream
+  careers_url: https://jobs.ashbyhq.com/stream
+  enabled: true
+- name: Codat
+  slug: codat
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: codat
+  careers_url: https://jobs.ashbyhq.com/codat
+  enabled: true
+- name: Drata
+  slug: drata
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: drata
+  careers_url: https://jobs.ashbyhq.com/drata
+  enabled: true
+- name: Gong
+  slug: gong
+  tier: 2
+  tag: AI
+  ats: smartrecruiters
+  ats_config:
+    company_id: Gong
+  careers_url: https://careers.smartrecruiters.com/Gong
+  enabled: true
+- name: Material Security
+  slug: material-security
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: materialsecurity
+  careers_url: https://jobs.ashbyhq.com/materialsecurity
+  enabled: true
+- name: SpotDraft
+  slug: spotdraft
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: spotdraft
+  careers_url: https://jobs.ashbyhq.com/spotdraft
+  enabled: true
+- name: Springboard
+  slug: springboard
+  tier: 2
+  tag: EdTech
+  ats: greenhouse
+  ats_config:
+    board_token: springboard
+  careers_url: https://boards.greenhouse.io/springboard
+  enabled: true
+- name: Synack
+  slug: synack
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: synack
+  careers_url: https://boards.greenhouse.io/synack
+  enabled: true
+- name: Ditto
+  slug: ditto
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: ditto
+  careers_url: https://jobs.ashbyhq.com/ditto
+  enabled: true
+- name: Even
+  slug: even
+  tier: 2
+  tag: HealthTech
+  ats: ashby
+  ats_config:
+    site: even
+  careers_url: https://jobs.ashbyhq.com/even
+  enabled: true
+- name: Evervault
+  slug: evervault
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: evervault
+  careers_url: https://jobs.ashbyhq.com/evervault
+  enabled: true
+- name: Immuta
+  slug: immuta
+  tier: 2
+  tag: Security
+  ats: lever
+  ats_config:
+    site: immuta
+  careers_url: https://jobs.lever.co/immuta
+  enabled: true
+- name: Make
+  slug: make
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: make
+  careers_url: https://boards.greenhouse.io/make
+  enabled: true
+- name: Quora
+  slug: quora
+  tier: 2
+  tag: Consumer
+  ats: ashby
+  ats_config:
+    site: quora
+  careers_url: https://jobs.ashbyhq.com/quora
+  enabled: true
+- name: SnapLogic
+  slug: snaplogic
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: snaplogic
+  careers_url: https://jobs.lever.co/snaplogic
+  enabled: true
+- name: Sprig
+  slug: sprig
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: sprig
+  careers_url: https://jobs.ashbyhq.com/sprig
+  enabled: true
+- name: Typeform
+  slug: typeform
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: typeform
+  careers_url: https://boards.greenhouse.io/typeform
+  enabled: true
+- name: 15Five
+  slug: 15five
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: 15five
+  careers_url: https://jobs.lever.co/15five
+  enabled: true
+- name: Brave
+  slug: brave
+  tier: 2
+  tag: Consumer
+  ats: greenhouse
+  ats_config:
+    board_token: brave
+  careers_url: https://boards.greenhouse.io/brave
+  enabled: true
+- name: DataGrail
+  slug: datagrail
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: datagrail
+  careers_url: https://boards.greenhouse.io/datagrail
+  enabled: true
+- name: HireVue
+  slug: hirevue
+  tier: 2
+  tag: AI
+  ats: smartrecruiters
+  ats_config:
+    company_id: Hirevue
+  careers_url: https://careers.smartrecruiters.com/Hirevue
+  enabled: true
+- name: Hume AI
+  slug: hume-ai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: humeai
+  careers_url: https://boards.greenhouse.io/humeai
+  enabled: true
+- name: Kavak
+  slug: kavak
+  tier: 2
+  tag: Consumer
+  ats: lever
+  ats_config:
+    site: kavak
+  careers_url: https://jobs.lever.co/kavak
+  enabled: true
+- name: Khan Academy
+  slug: khan-academy
+  tier: 2
+  tag: EdTech
+  ats: greenhouse
+  ats_config:
+    board_token: khanacademy
+  careers_url: https://boards.greenhouse.io/khanacademy
+  enabled: true
+- name: Modern Health
+  slug: modern-health
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: modernhealth
+  careers_url: https://boards.greenhouse.io/modernhealth
+  enabled: true
+- name: Mosaic
+  slug: mosaic
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: mosaic
+  careers_url: https://jobs.ashbyhq.com/mosaic
+  enabled: true
+- name: Motive
+  slug: motive
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: motive
+  careers_url: https://boards.greenhouse.io/motive
+  enabled: true
+- name: Navi
+  slug: navi
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: navi
+  careers_url: https://jobs.ashbyhq.com/navi
+  enabled: true
+- name: River
+  slug: river
+  tier: 2
+  tag: Industrial
+  ats: ashby
+  ats_config:
+    site: river
+  careers_url: https://jobs.ashbyhq.com/river
+  enabled: true
+- name: Stability AI
+  slug: stability-ai
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: stabilityai
+  careers_url: https://boards.greenhouse.io/stabilityai
+  enabled: true
+- name: Thoropass
+  slug: thoropass
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: thoropass
+  careers_url: https://boards.greenhouse.io/thoropass
+  enabled: true
+- name: Udio
+  slug: udio
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: udio
+  careers_url: https://boards.greenhouse.io/udio
+  enabled: true
+- name: Captain Fresh
+  slug: captain-fresh
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: CaptainFresh
+  careers_url: https://careers.smartrecruiters.com/CaptainFresh
+  enabled: true
+- name: Circle
+  slug: circle
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: circle
+  careers_url: https://jobs.ashbyhq.com/circle
+  enabled: true
+- name: Finch
+  slug: finch
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: finch
+  careers_url: https://jobs.ashbyhq.com/finch
+  enabled: true
+- name: Ghost
+  slug: ghost
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: ghost
+  careers_url: https://boards.greenhouse.io/ghost
+  enabled: true
+- name: Krafton
+  slug: krafton
+  tier: 2
+  tag: Gaming
+  ats: greenhouse
+  ats_config:
+    board_token: krafton
+  careers_url: https://boards.greenhouse.io/krafton
+  enabled: true
+- name: Loop Returns
+  slug: loop-returns
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: loopreturns
+  careers_url: https://jobs.lever.co/loopreturns
+  enabled: true
+- name: Modern Treasury
+  slug: modern-treasury
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: moderntreasury
+  careers_url: https://jobs.ashbyhq.com/moderntreasury
+  enabled: true
+- name: PandaDoc
+  slug: pandadoc
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: pandadoc
+  careers_url: https://jobs.ashbyhq.com/pandadoc
+  enabled: true
+- name: Patch
+  slug: patch
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: patch
+  careers_url: https://jobs.lever.co/patch
+  enabled: true
+- name: Sendbird
+  slug: sendbird
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: sendbird
+  careers_url: https://boards.greenhouse.io/sendbird
+  enabled: true
+- name: Shipsy
+  slug: shipsy
+  tier: 2
+  tag: Logistics
+  ats: smartrecruiters
+  ats_config:
+    company_id: Shipsy
+  careers_url: https://careers.smartrecruiters.com/Shipsy
+  enabled: true
+- name: Unstructured
+  slug: unstructured
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: unstructured
+  careers_url: https://jobs.ashbyhq.com/unstructured
+  enabled: true
+- name: Vapi
+  slug: vapi
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: vapi
+  careers_url: https://jobs.ashbyhq.com/vapi
+  enabled: true
+- name: Doppler
+  slug: doppler
+  tier: 2
+  tag: Security
+  ats: ashby
+  ats_config:
+    site: doppler
+  careers_url: https://jobs.ashbyhq.com/doppler
+  enabled: true
+- name: Expel
+  slug: expel
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: expel
+  careers_url: https://boards.greenhouse.io/expel
+  enabled: true
+- name: FlutterFlow
+  slug: flutterflow
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: flutterflow
+  careers_url: https://jobs.ashbyhq.com/flutterflow
+  enabled: true
+- name: Imbue
+  slug: imbue
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: imbue
+  careers_url: https://boards.greenhouse.io/imbue
+  enabled: true
+- name: Instahyre
+  slug: instahyre
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Instahyre
+  careers_url: https://careers.smartrecruiters.com/Instahyre
+  enabled: true
+- name: Neptune
+  slug: neptune
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: neptune
+  careers_url: https://jobs.ashbyhq.com/neptune
+  enabled: true
+- name: Poolside
+  slug: poolside
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: poolside
+  careers_url: https://jobs.ashbyhq.com/poolside
+  enabled: true
+- name: Prefect
+  slug: prefect
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: prefect
+  careers_url: https://jobs.ashbyhq.com/prefect
+  enabled: true
+- name: PubNub
+  slug: pubnub
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: pubnub
+  careers_url: https://boards.greenhouse.io/pubnub
+  enabled: true
+- name: Reka
+  slug: reka
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: reka
+  careers_url: https://jobs.ashbyhq.com/reka
+  enabled: true
+- name: Runway
+  slug: runway
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: runway
+  careers_url: https://jobs.ashbyhq.com/runway
+  enabled: true
+- name: Scaler
+  slug: scaler
+  tier: 2
+  tag: EdTech
+  ats: ashby
+  ats_config:
+    site: scaler
+  careers_url: https://jobs.ashbyhq.com/scaler
+  enabled: true
+- name: Sisense
+  slug: sisense
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: sisense
+  careers_url: https://jobs.ashbyhq.com/sisense
+  enabled: true
+- name: Skio
+  slug: skio
+  tier: 2
+  tag: SaaS
+  ats: lever
+  ats_config:
+    site: skio
+  careers_url: https://jobs.lever.co/skio
+  enabled: true
+- name: Svix
+  slug: svix
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: svix
+  careers_url: https://jobs.ashbyhq.com/svix
+  enabled: true
+- name: Twingate
+  slug: twingate
+  tier: 2
+  tag: Security
+  ats: lever
+  ats_config:
+    site: twingate
+  careers_url: https://jobs.lever.co/twingate
+  enabled: true
+- name: Unacademy
+  slug: unacademy
+  tier: 2
+  tag: EdTech
+  ats: smartrecruiters
+  ats_config:
+    company_id: Unacademy
+  careers_url: https://careers.smartrecruiters.com/Unacademy
+  enabled: true
+- name: Uniswap
+  slug: uniswap
+  tier: 2
+  tag: Web3
+  ats: ashby
+  ats_config:
+    site: uniswap
+  careers_url: https://jobs.ashbyhq.com/uniswap
+  enabled: true
+- name: Aurora Solar
+  slug: aurora-solar
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: aurorasolar
+  careers_url: https://jobs.ashbyhq.com/aurorasolar
+  enabled: true
+- name: BigCommerce
+  slug: bigcommerce
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Bigcommerce
+  careers_url: https://careers.smartrecruiters.com/Bigcommerce
+  enabled: true
+- name: Calendly
+  slug: calendly
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: calendly
+  careers_url: https://boards.greenhouse.io/calendly
+  enabled: true
+- name: Calm
+  slug: calm
+  tier: 2
+  tag: HealthTech
+  ats: greenhouse
+  ats_config:
+    board_token: calm
+  careers_url: https://boards.greenhouse.io/calm
+  enabled: true
+- name: Chili Piper
+  slug: chili-piper
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: chilipiper
+  careers_url: https://jobs.ashbyhq.com/chilipiper
+  enabled: true
+- name: DevRev
+  slug: devrev
+  tier: 2
+  tag: AI
+  ats: greenhouse
+  ats_config:
+    board_token: devrev
+  careers_url: https://boards.greenhouse.io/devrev
+  enabled: true
+- name: Devoted Health
+  slug: devoted-health
+  tier: 2
+  tag: HealthTech
+  ats: smartrecruiters
+  ats_config:
+    company_id: DevotedHealth
+  careers_url: https://careers.smartrecruiters.com/DevotedHealth
+  enabled: true
+- name: Forethought
+  slug: forethought
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: forethought
+  careers_url: https://jobs.ashbyhq.com/forethought
+  enabled: true
+- name: Guild
+  slug: guild
+  tier: 2
+  tag: EdTech
+  ats: greenhouse
+  ats_config:
+    board_token: guild
+  careers_url: https://boards.greenhouse.io/guild
+  enabled: true
+- name: Ideogram
+  slug: ideogram
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: ideogram
+  careers_url: https://jobs.ashbyhq.com/ideogram
+  enabled: true
+- name: Impulse
+  slug: impulse
+  tier: 2
+  tag: DeepTech
+  ats: ashby
+  ats_config:
+    site: impulse
+  careers_url: https://jobs.ashbyhq.com/impulse
+  enabled: true
+- name: Lightdash
+  slug: lightdash
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: lightdash
+  careers_url: https://jobs.ashbyhq.com/lightdash
+  enabled: true
+- name: Mem0
+  slug: mem0
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: mem0
+  careers_url: https://jobs.ashbyhq.com/mem0
+  enabled: true
+- name: Netlify
+  slug: netlify
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: netlify
+  careers_url: https://boards.greenhouse.io/netlify
+  enabled: true
+- name: Oliver Wyman
+  slug: oliver-wyman
+  tier: 2
+  tag: MNC
+  ats: lever
+  ats_config:
+    site: oliverwyman
+  careers_url: https://jobs.lever.co/oliverwyman
+  enabled: true
+- name: OpenSea
+  slug: opensea
+  tier: 2
+  tag: Web3
+  ats: ashby
+  ats_config:
+    site: opensea
+  careers_url: https://jobs.ashbyhq.com/opensea
+  enabled: true
+- name: Remote
+  slug: remote
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: remote
+  careers_url: https://boards.greenhouse.io/remote
+  enabled: true
+- name: Wistia
+  slug: wistia
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: wistia
+  careers_url: https://jobs.ashbyhq.com/wistia
+  enabled: true
+- name: Anomalo
+  slug: anomalo
+  tier: 2
+  tag: AI
+  ats: ashby
+  ats_config:
+    site: anomalo
+  careers_url: https://jobs.ashbyhq.com/anomalo
+  enabled: true
+- name: Appcues
+  slug: appcues
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: appcues
+  careers_url: https://jobs.ashbyhq.com/appcues
+  enabled: true
+- name: Bird
+  slug: bird
+  tier: 2
+  tag: SaaS
+  ats: greenhouse
+  ats_config:
+    board_token: bird
+  careers_url: https://boards.greenhouse.io/bird
+  enabled: true
+- name: Brilliant
+  slug: brilliant
+  tier: 2
+  tag: EdTech
+  ats: lever
+  ats_config:
+    site: brilliant
+  careers_url: https://jobs.lever.co/brilliant
+  enabled: true
+- name: Bubble
+  slug: bubble
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: bubble
+  careers_url: https://jobs.ashbyhq.com/bubble
+  enabled: true
+- name: Cars24
+  slug: cars24
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Cars24
+  careers_url: https://careers.smartrecruiters.com/Cars24
+  enabled: true
+- name: Dovetail
+  slug: dovetail
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: dovetail
+  careers_url: https://jobs.ashbyhq.com/dovetail
+  enabled: true
+- name: Giskard
+  slug: giskard
+  tier: 2
+  tag: AI
+  ats: workable
+  ats_config:
+    account: giskard
+  careers_url: https://apply.workable.com/giskard/
+  enabled: true
+- name: HiBob
+  slug: hibob
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Hibob
+  careers_url: https://careers.smartrecruiters.com/Hibob
+  enabled: true
+- name: Hightouch
+  slug: hightouch
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: hightouch
+  careers_url: https://jobs.ashbyhq.com/hightouch
+  enabled: true
+- name: Kodo
+  slug: kodo
+  tier: 2
+  tag: Fintech
+  ats: smartrecruiters
+  ats_config:
+    company_id: Kodo
+  careers_url: https://careers.smartrecruiters.com/Kodo
+  enabled: true
+- name: Kore.ai
+  slug: kore-ai
+  tier: 2
+  tag: AI
+  ats: smartrecruiters
+  ats_config:
+    company_id: KoreAi
+  careers_url: https://careers.smartrecruiters.com/KoreAi
+  enabled: true
+- name: Laika
+  slug: laika
+  tier: 2
+  tag: Security
+  ats: greenhouse
+  ats_config:
+    board_token: laika
+  careers_url: https://boards.greenhouse.io/laika
+  enabled: true
+- name: Lendingkart
+  slug: lendingkart
+  tier: 2
+  tag: Fintech
+  ats: smartrecruiters
+  ats_config:
+    company_id: Lendingkart
+  careers_url: https://careers.smartrecruiters.com/Lendingkart
+  enabled: true
+- name: LogiNext
+  slug: loginext
+  tier: 2
+  tag: Logistics
+  ats: smartrecruiters
+  ats_config:
+    company_id: Loginext
+  careers_url: https://careers.smartrecruiters.com/Loginext
+  enabled: true
+- name: Loop Health
+  slug: loop-health
+  tier: 2
+  tag: HealthTech
+  ats: smartrecruiters
+  ats_config:
+    company_id: LoopHealth
+  careers_url: https://careers.smartrecruiters.com/LoopHealth
+  enabled: true
+- name: Mux
+  slug: mux
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: mux
+  careers_url: https://jobs.ashbyhq.com/mux
+  enabled: true
+- name: Newton School
+  slug: newton-school
+  tier: 2
+  tag: EdTech
+  ats: smartrecruiters
+  ats_config:
+    company_id: NewtonSchool
+  careers_url: https://careers.smartrecruiters.com/NewtonSchool
+  enabled: true
+- name: NoBroker
+  slug: nobroker
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Nobroker
+  careers_url: https://careers.smartrecruiters.com/Nobroker
+  enabled: true
+- name: Paragon
+  slug: paragon
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: paragon
+  careers_url: https://jobs.ashbyhq.com/paragon
+  enabled: true
+- name: SmartRecruiters
+  slug: smartrecruiters
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Smartrecruiters
+  careers_url: https://careers.smartrecruiters.com/Smartrecruiters
+  enabled: true
+- name: Turtlemint
+  slug: turtlemint
+  tier: 2
+  tag: Fintech
+  ats: smartrecruiters
+  ats_config:
+    company_id: Turtlemint
+  careers_url: https://careers.smartrecruiters.com/Turtlemint
+  enabled: true
+- name: Unit
+  slug: unit
+  tier: 2
+  tag: Fintech
+  ats: ashby
+  ats_config:
+    site: unit
+  careers_url: https://jobs.ashbyhq.com/unit
+  enabled: true
+- name: Upstox
+  slug: upstox
+  tier: 2
+  tag: Fintech
+  ats: smartrecruiters
+  ats_config:
+    company_id: Upstox
+  careers_url: https://careers.smartrecruiters.com/Upstox
+  enabled: true
+- name: Vector
+  slug: vector
+  tier: 2
+  tag: SaaS
+  ats: ashby
+  ats_config:
+    site: vector
+  careers_url: https://jobs.ashbyhq.com/vector
+  enabled: true
+- name: Wayfair
+  slug: wayfair
+  tier: 2
+  tag: Consumer
+  ats: smartrecruiters
+  ats_config:
+    company_id: Wayfair
+  careers_url: https://careers.smartrecruiters.com/Wayfair
+  enabled: true
+- name: Whatfix
+  slug: whatfix
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Whatfix
+  careers_url: https://careers.smartrecruiters.com/Whatfix
+  enabled: true
+- name: ZingHR
+  slug: zinghr
+  tier: 2
+  tag: SaaS
+  ats: smartrecruiters
+  ats_config:
+    company_id: Zinghr
+  careers_url: https://careers.smartrecruiters.com/Zinghr
   enabled: true
