@@ -596,10 +596,21 @@ export const staticApi = {
   },
   schedulerStatus: async () => ({ data: (await loadAll()).scheduler }),
   toggleScheduler: async () => ({ data: (await loadAll()).scheduler }),
-  runSchedulerNow: async () => ({ data: { started: false, reason: 'Static Space updates every 12h via GitHub Actions (11 AM & 11 PM IST).' } }),
+  runSchedulerNow: async () => ({
+    data: {
+      started: false,
+      reason:
+        'Static hosting has no backend server. Auto-scrapes run every 12h (11 AM & 11 PM IST) on GitHub Actions.',
+    },
+  }),
   scrapeRuns: async () => ({ data: (await loadAll()).runs }),
   triggerScrape: async () => ({
-    data: { started: false, reason: 'Static Space mode — run locally for live on-demand scraping.', active: { running: false, run_id: null } },
+    data: {
+      started: false,
+      reason:
+        'Static hosting has no backend server. Click the button to run a fresh scrape directly on GitHub Actions.',
+      active: { running: false, run_id: null },
+    },
   }),
   aiStatus: async (): Promise<{ data: OllamaStatus }> => {
     const byok = Boolean(getByokGroqKey());

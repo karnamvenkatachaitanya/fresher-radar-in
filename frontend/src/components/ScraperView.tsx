@@ -91,6 +91,8 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
   );
   const [customLocation, setCustomLocation] = useState('India');
   const [resultsWanted, setResultsWanted] = useState(15);
+  const [actionBanner, setActionBanner] = useState<{ type: 'ok' | 'info' | 'err'; text: string; linkUrl?: string; linkLabel?: string } | null>(null);
+  const isStatic = import.meta.env.VITE_STATIC_MODE === 'true';
 
   // Add Custom Career Page form
   const [newName, setNewName] = useState('');
@@ -132,19 +134,42 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
 
   async function trigger(group: string) {
     setStarting(group);
+    setActionBanner(null);
     try {
       const queries = customQuery
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-      await api.triggerScrape(group, {
+      const res = await api.triggerScrape(group, {
         unstopPages: 2,
         queries: queries.length ? queries : undefined,
         resultsWanted,
         location: customLocation || 'India',
       });
+      if (!res.data.started) {
+        setActionBanner({
+          type: 'info',
+          text:
+            res.data.reason ||
+            'Could not start scrape right now. Try again shortly.',
+          linkUrl: isStatic
+            ? 'https://github.com/karnamvenkatachaitanya/fresher-radar-in/actions/workflows/scrape.yml'
+            : undefined,
+          linkLabel: isStatic ? 'Open GitHub Actions → Run Workflow' : undefined,
+        });
+      } else {
+        setActionBanner({
+          type: 'ok',
+          text: `Started '${group}' scrape! Live progress & logs are streaming below.`,
+        });
+      }
       await loadAll();
       onRefreshGlobal();
+    } catch (err) {
+      setActionBanner({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to start scrape.',
+      });
     } finally {
       setStarting(null);
     }
@@ -152,15 +177,52 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
 
   async function handleToggleScheduler() {
     if (!scheduler) return;
+    setActionBanner(null);
     const res = await api.toggleScheduler(!scheduler.enabled);
     setScheduler(res.data);
+    if (isStatic) {
+      setActionBanner({
+        type: 'info',
+        text: 'Schedule runs on GitHub Actions at 11:00 AM & 11:00 PM IST. Manage or trigger it directly in GitHub Actions.',
+        linkUrl: 'https://github.com/karnamvenkatachaitanya/fresher-radar-in/actions/workflows/scrape.yml',
+        linkLabel: 'Open GitHub Actions',
+      });
+    }
     onRefreshGlobal();
   }
 
   async function handleRunScheduledNow() {
-    await api.runSchedulerNow();
-    await loadAll();
-    onRefreshGlobal();
+    setActionBanner(null);
+    setStarting('scheduled_all');
+    try {
+      const res = await api.runSchedulerNow();
+      if (!res.data.started) {
+        setActionBanner({
+          type: 'info',
+          text:
+            res.data.reason ||
+            'Static hosting has no backend server. Auto-scrapes run every 12h (11 AM & 11 PM IST) via GitHub Actions.',
+          linkUrl: isStatic
+            ? 'https://github.com/karnamvenkatachaitanya/fresher-radar-in/actions/workflows/scrape.yml'
+            : undefined,
+          linkLabel: isStatic ? 'Trigger Fresh Scrape on GitHub Actions' : undefined,
+        });
+      } else {
+        setActionBanner({
+          type: 'ok',
+          text: 'Full 12-hour IT + Non-IT scrape cycle started! Watch live logs below.',
+        });
+      }
+      await loadAll();
+      onRefreshGlobal();
+    } catch (err) {
+      setActionBanner({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Could not trigger full scrape cycle.',
+      });
+    } finally {
+      setStarting(null);
+    }
   }
 
   async function handleAddCustom(e: React.FormEvent) {
@@ -238,6 +300,30 @@ export default function ScraperView({ health, onRefreshGlobal }: ScraperViewProp
 
   return (
     <div className="space-y-6">
+      {actionBanner && (
+        <div
+          className={`px-4 py-3 rounded-[16px] border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${
+            actionBanner.type === 'ok'
+              ? 'bg-[#E8F6EE] border-[#B6E0C6] text-[#14533C]'
+              : actionBanner.type === 'info'
+                ? 'bg-[#FDF4DE] border-[#E7CFA0] text-[#6B4E08]'
+                : 'bg-[#FDECE9] border-[#F2C5BC] text-[#A12B1C]'
+          }`}
+        >
+          <span>{actionBanner.text}</span>
+          {actionBanner.linkUrl && (
+            <a
+              href={actionBanner.linkUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1A442F] text-[#FFFEFA] text-xs font-bold hover:bg-[#103020] transition shrink-0"
+            >
+              {actionBanner.linkLabel || 'Open Link'} <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+      )}
+
       {/* Row 1: 12-Hour Scheduler + Ollama Status */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2 bg-gradient-to-br from-[#07140D] to-[#0E261B] text-white rounded-[22px] p-5 shadow-md flex flex-col justify-between gap-4">
