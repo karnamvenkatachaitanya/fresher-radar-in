@@ -182,14 +182,39 @@ def extract_salary(
     return None, None, None, None, None
 
 
-def extract_experience(title: str, description: str | None = None) -> tuple[int | None, int | None]:
-    text = f"{title}\n{(description or '')[:1200]}"
+_URL_EXP_RANGE_RE = re.compile(r"[-/](\d{1,2})-to-(\d{1,2})-years?(?:[-/?#]|$)", re.IGNORECASE)
+_URL_EXP_MIN_RE = re.compile(r"[-/](\d{1,2})-years?-plus(?:[-/?#]|$)", re.IGNORECASE)
+
+
+def extract_experience(
+    title: str,
+    description: str | None = None,
+    url: str | None = None,
+) -> tuple[int | None, int | None]:
+    # 1. URL slug (Naukri encodes exact range like "-6-to-11-years-" even when description is empty)
+    if url:
+        mu = _URL_EXP_RANGE_RE.search(url)
+        if mu:
+            lo, hi = int(mu.group(1)), int(mu.group(2))
+            if 0 <= lo <= hi <= 40:
+                return lo, hi
+        mu2 = _URL_EXP_MIN_RE.search(url)
+        if mu2:
+            lo = int(mu2.group(1))
+            if 0 <= lo <= 40:
+                return lo, None
+
+    text = f"{title}\n{(description or '')[:1500]}"
     m = _EXP_RANGE_RE.search(text)
     if m:
-        return int(m.group(1)), int(m.group(2))
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if 0 <= lo <= hi <= 40:
+            return lo, hi
     m2 = _EXP_MIN_RE.search(text)
     if m2:
-        return int(m2.group(1)), None
+        lo = int(m2.group(1))
+        if 0 <= lo <= 40:
+            return lo, None
     if re.search(r"\b(?:fresher|no experience|0 exp|zero experience|entry[- ]level)\b", text, re.I):
         return 0, 1
     return None, None
@@ -216,6 +241,7 @@ def enrich_posting(
     is_remote: bool,
     work_mode: WorkMode,
     role_type: str,
+    url: str | None = None,
     salary_min: int | None = None,
     salary_max: int | None = None,
     salary_currency: str | None = None,
@@ -228,7 +254,7 @@ def enrich_posting(
     sal_min, sal_max, sal_curr, sal_period, sal_label = extract_salary(
         description, salary_min, salary_max, salary_currency, salary_period
     )
-    exp_min, exp_max = extract_experience(title, description)
+    exp_min, exp_max = extract_experience(title, description, url)
     mode = infer_work_mode(locations, title, is_remote, work_mode)
     skills = extract_skills(f"{title}\n{description or ''}")
 

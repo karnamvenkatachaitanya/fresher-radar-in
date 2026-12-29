@@ -36,6 +36,41 @@ def test_role_type_and_early_career_gate():
     intern = RawPosting(company_slug="x", source="unstop", external_id="3", title="Frontend Developer Intern", employment_type="internship", url="https://unstop.com/3")
     assert is_early_career(intern)
 
+    # Naukri URL-encoded high-experience range (even with empty description) must be blocked
+    naukri_senior = RawPosting(
+        company_slug="symphoni",
+        source="naukri",
+        external_id="4",
+        title="Artificial Intelligence Engineer",
+        description=None,
+        url="https://www.naukri.com/job-listings-ai-engineer-symphoni-6-to-11-years-291226024556",
+    )
+    assert not is_early_career(naukri_senior)
+
+    leader = RawPosting(company_slug="x", source="naukri", external_id="5", title="Software Engineering Leader", url="https://www.naukri.com/x-15-to-22-years-1")
+    assert not is_early_career(leader)
+
+    naukri_fresher = RawPosting(
+        company_slug="acme",
+        source="naukri",
+        external_id="6",
+        title="Software Developer Trainee",
+        description="Experience: 0-2 Yrs",
+        url="https://www.naukri.com/job-listings-dev-trainee-acme-0-to-2-years-291226024557",
+    )
+    assert is_early_career(naukri_fresher)
+
+    enr_url = enrich_posting(
+        title="Artificial Intelligence Engineer",
+        description=None,
+        locations=["Bengaluru, India"],
+        is_remote=False,
+        work_mode=WorkMode.unknown,
+        role_type="fresher",
+        url="https://www.naukri.com/job-listings-ai-engineer-symphoni-6-to-11-years-291226024556",
+    )
+    assert (enr_url["experience_min"], enr_url["experience_max"]) == (6, 11)
+
 
 def test_enrichment_extracts_batches_degrees_salary_skills():
     enr = enrich_posting(

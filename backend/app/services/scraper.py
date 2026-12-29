@@ -24,8 +24,11 @@ from app.services.filters import (
     classify_category,
     classify_domain,
     classify_role_type,
+    has_high_experience,
     is_early_career,
     is_india_location,
+    SENIORITY_BLOCK,
+    INTERN_LAST,
 )
 from app.services.ghost import crosscheck_aggregator_batch
 
@@ -114,6 +117,7 @@ def _process_raw_posting(
         is_remote=raw.is_remote,
         work_mode=raw.work_mode,
         role_type=role_type,
+        url=raw.url,
         salary_min=raw.salary_min,
         salary_max=raw.salary_max,
         salary_currency=raw.salary_currency,
@@ -343,7 +347,14 @@ async def run_scrape(
                         kept = 0
                         with get_conn(DB_PATH) as conn:
                             for r in raw_items:
-                                if label == "Instahyre" or is_early_career(r):
+                                if label == "Instahyre":
+                                    if has_high_experience(r.title, r.description, r.url) or (SENIORITY_BLOCK.search(r.title) and not INTERN_LAST.search(r.title)):
+                                        continue
+                                    kept += 1
+                                    job = _process_raw_posting(r, r.company_name or r.company_slug, "Startup", today_iso, now_iso)
+                                    outcome = upsert_job(conn, job)
+                                    stats[f"{outcome}_jobs"] += 1
+                                elif is_early_career(r):
                                     kept += 1
                                     job = _process_raw_posting(r, r.company_name or r.company_slug, "Startup", today_iso, now_iso)
                                     outcome = upsert_job(conn, job)
@@ -375,6 +386,11 @@ async def run_scrape(
                         with get_conn(DB_PATH) as conn:
                             for r in raw_js:
                                 if site != "linkedin" and not is_india_location(r.locations, r.is_remote) and "india" not in location.lower():
+                                    continue
+                                # Hard gate: NEVER allow 3+ yr or senior/manager/leader roles through from JobSpy/Naukri
+                                if has_high_experience(r.title, r.description, r.url):
+                                    continue
+                                if SENIORITY_BLOCK.search(r.title) and not INTERN_LAST.search(r.title):
                                     continue
                                 if not is_early_career(r) and not any(k in r.title.lower() for k in ("intern", "fresher", "trainee", "graduate", "junior", "associate", "sde", "analyst", "developer", "engineer", "marketing", "finance", "hr", "sales", "operations", "executive", "coordinator")):
                                     continue

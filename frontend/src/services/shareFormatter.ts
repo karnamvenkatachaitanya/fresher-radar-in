@@ -15,17 +15,48 @@ function formatQualification(job: Job): string {
     : 'Final-year students or recent graduates (B.Tech / B.E. / MCA or equivalent)';
 }
 
-function formatExperience(job: Job): string {
-  if (job.experience_min !== null && job.experience_max !== null) {
-    return `${job.experience_min}-${job.experience_max} year${job.experience_max === 1 ? '' : 's'}`;
+/**
+ * Parse true experience range from structured fields, URL slug (Naukri), or text.
+ */
+export function getExperienceDisplay(job: Job): { min: number | null; max: number | null; label: string | null } {
+  let min = job.experience_min;
+  let max = job.experience_max;
+
+  if (min === null && job.url) {
+    const mu = job.url.match(/[-/](\d{1,2})-to-(\d{1,2})-years?(?:[-/?#]|$)/i);
+    if (mu) {
+      min = Number(mu[1]);
+      max = Number(mu[2]);
+    }
   }
-  if (job.experience_min !== null) {
-    return `${job.experience_min}+ years`;
+  if (min === null) {
+    const blob = `${job.title || ''}\n${(job.description || '').slice(0, 1200)}`;
+    const m = blob.match(/experience\s*[:\-]\s*(\d{1,2})\s*(?:[-–to]+\s*(\d{1,2}))?\s*\+?\s*(?:yrs?|years?)/i);
+    if (m) {
+      min = Number(m[1]);
+      max = m[2] ? Number(m[2]) : null;
+    }
+  }
+
+  if (min !== null && max !== null) {
+    return { min, max, label: `${min}–${max} ${max === 1 ? 'yr' : 'yrs'}` };
+  }
+  if (min !== null) {
+    return { min, max: null, label: `${min}+ ${min === 1 ? 'yr' : 'yrs'}` };
   }
   if (job.role_type === 'internship' || job.role_type === 'undergrad') {
-    return '0-1 year (Freshers / Interns)';
+    return { min: 0, max: 1, label: '0–1 yr · Intern' };
   }
-  return '0-1 year';
+  if (job.role_type === 'fresher' || job.role_type === 'apprentice') {
+    return { min: 0, max: 1, label: '0–1 yr · Fresher' };
+  }
+  return { min: null, max: null, label: null };
+}
+
+function formatExperience(job: Job): string {
+  const exp = getExperienceDisplay(job);
+  if (exp.label) return exp.label;
+  return 'Not specified';
 }
 
 function formatPackage(job: Job): string {
@@ -135,22 +166,21 @@ export function formatLocationShort(job: Job): { primary: string; extra: number;
 }
 
 const SENIOR_TITLE_RE =
-  /\b(?:head of|vp\b|vice president|director|distinguished|principal|staff engineer|staff software|staff developer|senior\b|sr\.?\s|chief\b|avp\b|general manager|senior manager|regional manager|finance controller|architect\b|lead engineer|tech lead|engineering lead|team lead|country head|founding engineer)\b/i;
+  /\b(?:head of|vp\b|vice president|director|distinguished|principal|staff engineer|staff software|staff developer|senior\b|sr\.?\s|chief\b|avp\b|general manager|senior manager|regional manager|finance controller|architect\b|lead engineer|tech lead|engineering lead|team lead|country head|founding engineer|leader\b)\b/i;
 
 const EARLY_ALLOW_RE = /\b(?:intern|internship|trainee|apprentice|fresher|new grad|graduate|undergrad|campus)\b/i;
 
 /**
- * Exclude senior/executive roles from curated fresher/early-career collections.
+ * Exclude senior/executive & 3+ year roles from curated fresher/early-career collections.
  */
 export function isEarlyCareerRole(job: Job): boolean {
+  const exp = getExperienceDisplay(job);
+  if (exp.min !== null && exp.min >= 3) return false;
+  if (SENIOR_TITLE_RE.test(job.title || '')) return false;
   if (EARLY_ALLOW_RE.test(job.title || '')) return true;
   if (job.role_type === 'internship' || job.role_type === 'fresher' || job.role_type === 'graduate' || job.role_type === 'undergrad' || job.role_type === 'apprentice') {
-    if (SENIOR_TITLE_RE.test(job.title || '')) return false;
-    if (job.experience_min !== null && job.experience_min >= 3) return false;
     return true;
   }
-  if (SENIOR_TITLE_RE.test(job.title || '')) return false;
-  if (job.experience_min !== null && job.experience_min >= 3) return false;
   return true;
 }
 

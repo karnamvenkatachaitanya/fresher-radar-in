@@ -184,6 +184,7 @@ SENIORITY_BLOCK = _words(
     "staff",
     "principal",
     "lead",
+    "leader",
     "team lead",
     "tech lead",
     "manager",
@@ -198,7 +199,12 @@ SENIORITY_BLOCK = _words(
 )
 
 HIGH_EXP_RE = re.compile(
-    r"\b(?:[3-9]|1[0-9])\s*\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp)\b",
+    r"\b(?:[3-9]|[1-3]\d)\s*\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp)\b",
+    re.IGNORECASE,
+)
+URL_HIGH_EXP_RE = re.compile(r"[-/](?:[3-9]|[1-3]\d)-to-\d+-years?(?:[-/?#]|$)", re.IGNORECASE)
+EXPERIENCE_FIELD_RE = re.compile(
+    r"experience\s*[:\-]\s*(\d{1,2})\s*(?:[-–to]+\s*(\d{1,2}))?\s*(?:\+)?\s*(?:yrs?|years?)",
     re.IGNORECASE,
 )
 
@@ -477,20 +483,32 @@ def classify_role_type(
     return RoleType.other
 
 
+def has_high_experience(title: str, description: str | None = None, url: str | None = None) -> bool:
+    """True when posting explicitly requires >= 3 years experience (URL slug, Experience field, or text)."""
+    if url and URL_HIGH_EXP_RE.search(url):
+        return True
+    blob = f"{title}\n{(description or '')[:2000]}"
+    m = EXPERIENCE_FIELD_RE.search(blob)
+    if m and int(m.group(1)) >= 3:
+        return True
+    if HIGH_EXP_RE.search(blob):
+        return True
+    return False
+
+
 def is_early_career(posting: RawPosting) -> bool:
     """True if posting targets Indian interns, apprentices, freshers, graduates, or undergrads."""
     title = posting.title
     # Block clearly senior titles unless explicitly closing with "Intern"
     if SENIORITY_BLOCK.search(title) and not INTERN_LAST.search(title):
         return False
+    # Hard experience gate: reject 3+ year roles even if title says "Trainee"/"Developer"/"Engineer"
+    if has_high_experience(title, posting.description, posting.url):
+        return False
     if posting.employment_type == "internship":
         return True
     role_type = classify_role_type(title, posting.description, posting.employment_type)
     if role_type != RoleType.other:
-        # Guard against postings that say "Graduate" in boilerplate while demanding 5+ yrs exp
-        if role_type in (RoleType.graduate, RoleType.undergrad) and posting.description:
-            if HIGH_EXP_RE.search(posting.description[:2000]):
-                return False
         return True
     return False
 

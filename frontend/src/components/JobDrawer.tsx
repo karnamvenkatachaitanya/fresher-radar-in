@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../services/api';
-import { inferWorkMode, shareJob } from '../services/shareFormatter';
+import { getExperienceDisplay, inferWorkMode, shareJob } from '../services/shareFormatter';
 import type { AIAdvice, ApplicationStage, Job } from '../types';
 import { CATEGORY_LABELS, FitScoreBadge, GhostBadge, RoleBadge, SourceBadge, WorkModeBadge } from './badges';
 import RoleOverview from './RoleOverview';
@@ -196,6 +196,14 @@ export default function JobDrawer({ jobId, onClose, onChanged, onGoProfile }: Jo
                   <div className="font-medium text-[#1E1D1A]">
                     {job.eligible_batches.length ? job.eligible_batches.join(', ') : 'Any'}
                     {job.duration_months ? ` · ${job.duration_months} mo` : ''}
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F6F4EE] border border-[#141414]/10">
+                  <div className="text-xs text-[#7A766E] flex items-center gap-1 mb-0.5">
+                    <Briefcase className="w-3.5 h-3.5" /> Experience
+                  </div>
+                  <div className={`font-semibold ${(getExperienceDisplay(job).min ?? 0) >= 3 ? 'text-rose-700' : 'text-[#1E1D1A]'}`}>
+                    {getExperienceDisplay(job).label || 'Not specified'}
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-[#F6F4EE] border border-[#141414]/10">

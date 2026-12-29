@@ -121,6 +121,18 @@ def _row_to_raw(row: dict[str, Any], default_site: str) -> RawPosting | None:
     if desc:
         desc = _WS_RE.sub(" ", desc).strip()
 
+    # Preserve Naukri/JobSpy structured experience_range & job_level even when description is empty
+    exp_range = _clean_str(row.get("experience_range"))
+    job_level = _clean_str(row.get("job_level"))
+    meta_parts = []
+    if exp_range:
+        meta_parts.append(f"Experience: {exp_range}")
+    if job_level:
+        meta_parts.append(f"Level: {job_level}")
+    if meta_parts:
+        prefix = " · ".join(meta_parts)
+        desc = f"{prefix}\n\n{desc}" if desc else prefix
+
     return RawPosting(
         company_slug=_slugify(company),
         company_name=company,

@@ -26,6 +26,7 @@ import type { Facets, HealthSummary, Job, RecommendationsData } from '../types';
 import {
   annualizeSalaryINR,
   formatLocationShort,
+  getExperienceDisplay,
   inferWorkMode,
   isEarlyCareerRole,
   isTopMNC,
@@ -453,6 +454,7 @@ export default function DiscoverView({
           {items.map((job) => {
             const loc = formatLocationShort(job);
             const wm = inferWorkMode(job);
+            const exp = getExperienceDisplay(job);
             return (
               <article
                 key={`${key}-${job.id}`}
@@ -494,6 +496,15 @@ export default function DiscoverView({
                     {job.stipend_label && (
                       <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-2 py-0.5 rounded-full">
                         {job.stipend_label}
+                      </span>
+                    )}
+                    {exp.label && (
+                      <span className={`font-semibold px-2 py-0.5 rounded-full ${
+                        (exp.min ?? 0) >= 3
+                          ? 'bg-rose-50 text-rose-700'
+                          : 'bg-[#F2EFE8] text-[#4A4741]'
+                      }`}>
+                        {exp.label}
                       </span>
                     )}
                   </div>
@@ -1074,6 +1085,7 @@ export default function DiscoverView({
             {jobs.map((job) => {
               const loc = formatLocationShort(job);
               const wm = inferWorkMode(job);
+              const exp = getExperienceDisplay(job);
               return (
                 <article
                   key={job.id}
@@ -1117,6 +1129,15 @@ export default function DiscoverView({
                       {job.stipend_label && (
                         <span className="font-bold text-[#14533C] bg-[#E8F6EE] px-2 py-0.5 rounded-full">
                           {job.stipend_label}
+                        </span>
+                      )}
+                      {exp.label && (
+                        <span className={`font-semibold px-2 py-0.5 rounded-full ${
+                          (exp.min ?? 0) >= 3
+                            ? 'bg-rose-50 text-rose-700'
+                            : 'bg-[#F2EFE8] text-[#4A4741]'
+                        }`}>
+                          {exp.label}
                         </span>
                       )}
                       {job.eligible_batches.length > 0 && (
