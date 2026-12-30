@@ -1,6 +1,6 @@
 # Clean-room public ATS company registry for FresherRadar IN.
-# 500+ live-verified public ATS boards across global MNCs, AI/SaaS leaders, and Indian startups.
-# Every entry passed a live HTTP-200 probe with active open roles before inclusion.
+# 549 live-verified public ATS boards across global MNCs, AI/SaaS leaders, and Indian startups (incl. Hyderabad PDF).
+# Every entry passed a live HTTP-200 probe before inclusion.
 # Users can submit additional career URLs in the SOURCES tab (auto-verified via GitHub Actions).
 
 companies:
@@ -4896,4 +4896,112 @@ companies:
   ats_config:
     company_id: Zinghr
   careers_url: https://careers.smartrecruiters.com/Zinghr
+  enabled: true
+- name: Appnovation Technology
+  slug: appnovation-technology
+  tier: 2
+  tag: Hyderabad
+  ats: greenhouse
+  ats_config:
+    board_token: appnovation
+  careers_url: https://boards.greenhouse.io/appnovation
+  enabled: true
+- name: Awfis
+  slug: awfis
+  tier: 2
+  tag: Hyderabad
+  ats: keka
+  ats_config:
+    host: awfis.keka.com
+  careers_url: https://awfis.keka.com/careers
+  enabled: true
+- name: Bolt.Earth
+  slug: bolt-earth
+  tier: 2
+  tag: Hyderabad
+  ats: keka
+  ats_config:
+    host: bolt.keka.com
+  careers_url: https://bolt.keka.com/careers
+  enabled: true
+- name: Dhruvsoft Services
+  slug: dhruvsoft-services
+  tier: 2
+  tag: Hyderabad
+  ats: zoho_recruit
+  ats_config:
+    host: dhruvsoft.zohorecruit.com
+  careers_url: https://dhruvsoft.zohorecruit.com/jobs/Careers
+  enabled: true
+- name: DrinkPrime
+  slug: drinkprime
+  tier: 2
+  tag: Hyderabad
+  ats: zoho_recruit
+  ats_config:
+    host: drinkprime.zohorecruit.in
+  careers_url: https://drinkprime.zohorecruit.in/jobs/Careers
+  enabled: true
+- name: GHX
+  slug: ghx
+  tier: 2
+  tag: Hyderabad
+  ats: greenhouse
+  ats_config:
+    board_token: globalhealthcareexchangeinc
+  careers_url: https://boards.greenhouse.io/globalhealthcareexchangeinc
+  enabled: true
+- name: Mobikon
+  slug: mobikon
+  tier: 2
+  tag: Hyderabad
+  ats: smartrecruiters
+  ats_config:
+    company_id: Mobikon
+  careers_url: https://careers.smartrecruiters.com/Mobikon
+  enabled: true
+- name: Pennant Technologies
+  slug: pennant-technologies
+  tier: 2
+  tag: Hyderabad
+  ats: keka
+  ats_config:
+    host: pennanttech.keka.com
+  careers_url: https://pennanttech.keka.com/careers
+  enabled: true
+- name: SatSure
+  slug: satsure
+  tier: 2
+  tag: Hyderabad
+  ats: keka
+  ats_config:
+    host: satsure.keka.com
+  careers_url: https://satsure.keka.com/careers
+  enabled: true
+- name: Signzy
+  slug: signzy
+  tier: 2
+  tag: Hyderabad
+  ats: keka
+  ats_config:
+    host: signzy.keka.com
+  careers_url: https://signzy.keka.com/careers
+  enabled: true
+- name: Skyroot Aerospace
+  slug: skyroot-aerospace
+  tier: 2
+  tag: Hyderabad
+  ats: zoho_recruit
+  ats_config:
+    host: skyroot.zohorecruit.in
+  careers_url: https://skyroot.zohorecruit.in/jobs/Careers
+  enabled: true
+- name: Yubi
+  slug: yubi
+  tier: 2
+  tag: Hyderabad
+  ats: zoho_recruit
+  ats_config:
+    host: go-yubi.zohorecruit.in
+  careers_url: https://go-yubi.zohorecruit.in/jobs/Careers
   enabled: true

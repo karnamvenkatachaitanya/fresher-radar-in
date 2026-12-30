@@ -300,48 +300,65 @@ async def run_scrape(
                     stats["done"] += 1
                     _CURRENT_RUN["done"] = stats["done"]
 
-            # 1aa. Fetch user-added custom career pages
-            for src in custom_rows:
-                try:
-                    postings, mode_used = await fetch_custom_career_page(
-                        client,
-                        name=src["name"],
-                        url=src["url"],
-                        ats_hint=src.get("ats_hint") or "auto",
-                    )
-                    stats["raw_fetched"] += len(postings)
-                    kept = 0
-                    with get_conn(DB_PATH) as conn:
-                        for r in postings:
-                            kept += 1
-                            job = _process_raw_posting(
-                                r,
-                                src["name"],
-                                src.get("tag") or "Custom",
-                                today_iso,
-                                now_iso,
-                                domain_override=src["domain"] if src.get("domain") in ("IT", "Non-IT") else None,
+            # 1aa. Fetch user-added & verified community career pages concurrently (bounded semaphore)
+            if custom_rows:
+                custom_sem = asyncio.Semaphore(14)
+
+                async def _fetch_custom_one(src: dict[str, Any]) -> None:
+                    async with custom_sem:
+                        try:
+                            postings, mode_used = await asyncio.wait_for(
+                                fetch_custom_career_page(
+                                    client,
+                                    name=src["name"],
+                                    url=src["url"],
+                                    ats_hint=src.get("ats_hint") or "auto",
+                                ),
+                                timeout=18.0,
                             )
-                            outcome = upsert_job(conn, job)
-                            stats[f"{outcome}_jobs"] += 1
-                        conn.execute(
-                            "UPDATE custom_sources SET detected_ats = ?, last_scraped_at = ?, last_count = ?, last_error = NULL WHERE id = ?",
-                            (mode_used, now_iso, kept, src["id"]),
-                        )
-                    stats["kept_india"] += kept
-                    _append_log(run_id, f"Custom '{src['name']}' ({mode_used}): {kept} roles", logs)
-                except Exception as exc:
-                    stats["errors"] += 1
-                    err_txt = str(exc)[:200]
-                    with get_conn(DB_PATH) as conn:
-                        conn.execute(
-                            "UPDATE custom_sources SET last_scraped_at = ?, last_error = ? WHERE id = ?",
-                            (now_iso, err_txt, src["id"]),
-                        )
-                    _append_log(run_id, f"Custom '{src['name']}' FAILED: {err_txt}", logs)
-                finally:
-                    stats["done"] += 1
-                    _CURRENT_RUN["done"] = stats["done"]
+                            stats["raw_fetched"] += len(postings)
+                            kept = 0
+                            with get_conn(DB_PATH) as conn:
+                                for r in postings:
+                                    # Enforce strict 0–2 yr & seniority gate on community/custom portals too
+                                    if has_high_experience(r.title, r.description, r.url):
+                                        continue
+                                    if SENIORITY_BLOCK.search(r.title) and not INTERN_LAST.search(r.title):
+                                        continue
+                                    job = _process_raw_posting(
+                                        r,
+                                        src["name"],
+                                        src.get("tag") or "Custom",
+                                        today_iso,
+                                        now_iso,
+                                        domain_override=src["domain"] if src.get("domain") in ("IT", "Non-IT") else None,
+                                    )
+                                    if _is_high_exp_job(job):
+                                        continue
+                                    kept += 1
+                                    outcome = upsert_job(conn, job)
+                                    stats[f"{outcome}_jobs"] += 1
+                                conn.execute(
+                                    "UPDATE custom_sources SET detected_ats = ?, last_scraped_at = ?, last_count = ?, last_error = NULL WHERE id = ?",
+                                    (mode_used, now_iso, kept, src["id"]),
+                                )
+                            stats["kept_india"] += kept
+                            if kept > 0:
+                                _append_log(run_id, f"Custom '{src['name']}' ({mode_used}): {kept} roles", logs)
+                        except Exception as exc:
+                            err_txt = str(exc)[:200] or type(exc).__name__
+                            with get_conn(DB_PATH) as conn:
+                                conn.execute(
+                                    "UPDATE custom_sources SET last_scraped_at = ?, last_error = ? WHERE id = ?",
+                                    (now_iso, err_txt, src["id"]),
+                                )
+                            stats["errors"] += 1
+                            _append_log(run_id, f"Custom '{src['name']}' FAILED: {err_txt}", logs)
+                        finally:
+                            stats["done"] += 1
+                            _CURRENT_RUN["done"] = stats["done"]
+
+                await asyncio.gather(*[_fetch_custom_one(src) for src in custom_rows])
 
             # 1b. Fetch Startup & Remote feeds (Instahyre, Remotive, RemoteOK)
             if include_startups:
