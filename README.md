@@ -10,8 +10,8 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-chaitanya.qzz.io-141414?style=for-the-badge)](https://chaitanya.qzz.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/venkata-chaitanya-karnam-5849322ba/)
 
-[![Verified ATS Boards](https://img.shields.io/badge/Verified_ATS_Boards-537-1A442F?style=flat-square)](backend/data/companies.yaml)
-[![Active Platforms](https://img.shields.io/badge/Active_Platforms-12-1A5D47?style=flat-square)](https://careers.chaitanya.qzz.io/)
+[![Verified Career Portals](https://img.shields.io/badge/Verified_Career_Portals-720-1A442F?style=flat-square)](backend/data/companies.yaml)
+[![Active Platforms](https://img.shields.io/badge/Active_Platforms-13-1A5D47?style=flat-square)](https://careers.chaitanya.qzz.io/)
 [![Strict Experience Gate](https://img.shields.io/badge/Experience_Gate-0%E2%80%932_Yrs_Only-0B3D2E?style=flat-square)](backend/app/services/filters.py)
 [![Auto Sync](https://img.shields.io/badge/GitHub_Actions-11_AM_%26_11_PM_IST-2DC68F?style=flat-square)](.github/workflows/scrape.yml)
 [![Python 3.13](https://img.shields.io/badge/FastAPI-Python_3.13-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
@@ -21,7 +21,7 @@
 
 ---
 
-**Aggregates Indian IT & Non-IT internships, fresher, graduate, and apprentice roles from 537 live-verified official company ATS boards and 12 active platforms — strictly filtered to 0–2 years, deduplicated, trust-scored, and matched 100% privately inside the visitor's own browser.**
+**Aggregating Indian IT & Non-IT internships, fresher, graduate, and apprentice roles from 720 live-verified official career portals (549 direct ATS boards + 171 verified HTML/JSON-LD pages) and 13 active platforms — strictly filtered to 0–2 years, deduplicated, trust-scored, and matched 100% privately inside the visitor's own browser.**
 
 **IT Track** · **Non-IT Track** · **Zero Login** · **100% Browser-Private Profiles**
 
@@ -417,7 +417,7 @@ flowchart TD
 | Check / Verification | Live Result | Source / Command |
 |---|---|---|
 | **Verified Public ATS Boards** | **`537`** HTTP-200 boards (`0` dead 404s) | [`backend/data/companies.yaml`](backend/data/companies.yaml) |
-| **Strict `3+ Yr` Leak Audit** | **`0` leaks** across `697` live roles | Live audit of `/static-data/jobs.json` |
+| **Strict `3+ Yr` Leak Audit** | **`0` leaks** across `926` live roles | Live audit of `/static-data/jobs.json` |
 | **Backend Test Suite** | **`14 passed`** (filters, exp gate, dedup, ghost, AI router, verifier agent) | `cd backend && pytest -v` |
 | **Frontend Static & Default Builds** | **`tsc -b && vite build`** clean (0 errors) | `cd frontend && npm run build` |
 | **Scheduled CI Reliability** | **`0` errors**, ~`4m` full 537-board scrape & deploy | [`.github/workflows/scrape.yml`](.github/workflows/scrape.yml) |

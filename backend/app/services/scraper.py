@@ -302,7 +302,7 @@ async def run_scrape(
 
             # 1aa. Fetch user-added & verified community career pages concurrently (bounded semaphore)
             if custom_rows:
-                custom_sem = asyncio.Semaphore(14)
+                custom_sem = asyncio.Semaphore(8)
 
                 async def _fetch_custom_one(src: dict[str, Any]) -> None:
                     async with custom_sem:

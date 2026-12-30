@@ -777,12 +777,6 @@ sources:
   tag: Hyderabad
   detected_ats: html_links
   verified_at: '2026-12-30'
-- name: Solenis
-  url: https://www.solenis.com/en/careers/
-  domain: IT
-  tag: Hyderabad
-  detected_ats: html_links
-  verified_at: '2026-12-30'
 - name: Stellapps
   url: https://www.stellapps.com/career/
   domain: IT
@@ -983,12 +977,6 @@ sources:
   verified_at: '2026-12-30'
 - name: Xiaomi India
   url: https://www.mi.com/in/errors/404
-  domain: IT
-  tag: Hyderabad
-  detected_ats: html_links
-  verified_at: '2026-12-30'
-- name: YASH Technologies
-  url: https://www.yash.com/about-us/career/
   domain: IT
   tag: Hyderabad
   detected_ats: html_links
